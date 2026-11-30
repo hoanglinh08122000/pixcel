@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Hồ Sơ Dị Án · Bàn dựng</title>
+<style>
+:root{--bg:#101311;--panel:#191d19;--panel2:#22271f;--line:#343b30;--ink:#e9ebdf;--muted:#a0ab97;--gold:#e3bc69;--green:#b3cf8a;--red:#ed9b89;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button,a,input,select,textarea{outline-offset:4px}button{cursor:pointer;color:var(--ink);border:1px solid var(--line);background:var(--panel2);border-radius:5px;padding:9px 14px;transition:background .15s,border-color .15s}button:hover{border-color:#87916e;background:#30382b}button:disabled{opacity:.45;cursor:not-allowed}button.active,.primary{color:#171a12;background:var(--gold);border-color:var(--gold);font-weight:650}.primary:hover{background:#f0ce88}.ghost{background:transparent}.danger{color:var(--red)}.good{color:var(--green)}input,select,textarea{background:#111610;border:1px solid var(--line);border-radius:4px;color:var(--ink);padding:10px 12px;max-width:100%}select{appearance:none;padding-right:35px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='m3 5 4 4 4-4' fill='none' stroke='%23a0ab97' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}input[type=checkbox]{accent-color:var(--gold);width:18px;height:18px;padding:0;cursor:pointer}textarea{width:100%;resize:vertical;line-height:1.65}a{color:var(--gold)}h1,h2,h3,p{margin:0}h1{font-size:30px;letter-spacing:-1px;line-height:1.25}h2{font-size:22px}h3{font-size:16px}small,.small{font-size:14px;color:var(--muted)}.mono{font-family:var(--mono)}.muted{color:var(--muted)}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between{justify-content:space-between}.stack{display:grid;gap:14px}.hidden,[hidden]{display:none!important}
+.sidebar{position:fixed;inset:0 auto 0 0;width:226px;border-right:1px solid var(--line);padding:30px 20px;background:#141913;display:flex;flex-direction:column;z-index:5}.brand{display:flex;gap:12px;align-items:center;margin-bottom:42px}.seal{width:38px;height:42px;border:2px solid var(--gold);box-shadow:inset 0 0 0 4px #141913,inset 0 0 0 5px #806d45;display:grid;place-items:center;color:var(--gold);font-family:serif;font-size:23px}.brand strong{font-size:16px;letter-spacing:1px}.brand small{display:block;font-size:12px;letter-spacing:2px;margin-top:3px}.nav-label{font-size:12px;letter-spacing:1.7px;color:var(--muted);margin:0 12px 12px}.nav{display:grid;gap:7px}.nav button{text-align:left;background:transparent;border-color:transparent;padding:12px 14px;display:flex;align-items:center;gap:12px}.nav button.active{background:#2c3324;color:var(--gold);border-color:#455136}.nav-count{margin-left:auto;font:13px var(--mono);opacity:.8}.nav-icon{width:20px;font-size:20px}.side-bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:20px;font-size:14px;color:var(--muted)}.online{color:var(--green)}.sidebar .caption{margin-top:10px;font-size:12px}.workspace{margin-left:226px;min-height:100vh;padding-bottom:190px}.topbar{height:68px;border-bottom:1px solid var(--line);padding:0 34px;display:flex;align-items:center;justify-content:space-between;font-size:14px}.episode{display:flex;gap:13px;align-items:center}.episode b{color:var(--gold);font-family:var(--mono);font-size:12px;letter-spacing:1px;border:1px solid #5d5034;padding:3px 7px}.content{padding:30px 34px}.page-heading{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:24px}.page-heading p{margin-top:8px;color:var(--muted);font-size:14px}.progress-strip{display:flex;gap:24px;align-items:center;padding:17px 20px;background:var(--panel);border:1px solid var(--line);border-radius:6px;margin-bottom:24px}.progress-strip strong{color:var(--green);margin-right:5px}.progress-track{height:5px;flex:1;background:#343c2e;max-width:270px;margin-left:auto}.progress-track span{display:block;height:100%;background:var(--green)}.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}.filters input[type=search]{flex:1;min-width:170px}.filters select{max-width:235px}.toolbar{margin-bottom:16px;font-size:14px;min-height:36px}.toolbar label{display:flex;gap:9px;align-items:center}.toolbar button{font-size:14px;padding:6px 12px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}.card{border:1px solid var(--line);background:var(--panel);border-radius:7px;overflow:hidden;position:relative;transition:transform .15s,border-color .15s}.card:hover{border-color:#74805b;transform:translateY(-2px)}.card.selected{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}.card-open{display:block;text-align:left;border:0;padding:0;width:100%;background:transparent;border-radius:0}.card-open:hover{background:transparent}.thumb{aspect-ratio:16/9;position:relative;overflow:hidden;background:#20271d;background-image:linear-gradient(45deg,#252e2140 25%,transparent 25%,transparent 75%,#252e2140 75%),linear-gradient(45deg,#252e2140 25%,transparent 25%,transparent 75%,#252e2140 75%);background-size:24px 24px;background-position:0 0,12px 12px;display:grid;place-items:center}.thumb img{width:100%;height:100%;object-fit:cover;image-rendering:pixelated}.missing{display:grid;justify-items:center;gap:8px;color:#9ba78b;font-size:14px}.missing svg{width:32px;height:32px;opacity:.65}.card-body{padding:13px 14px}.card-title{font-size:16px;font-family:var(--mono);letter-spacing:.5px}.card-type{font-size:12px;color:var(--muted)}.card-meta{margin-top:9px;display:flex;align-items:center;justify-content:space-between;gap:6px}.badge{font-size:12px;border:1px solid #46503c;border-radius:3px;padding:2px 7px;color:#b8c3aa;background:#283022}.badge.approved{color:var(--green);border-color:#536b3b;background:#2c3a21}.badge.redo{color:var(--red);border-color:#795145;background:#3a2721}.badge.missing{color:#a7afa0;background:#22291e;border-color:#3c4535;display:inline}.clip-mark{font-size:12px;color:var(--muted)}.clip-mark.ready{color:var(--gold)}.card-check{position:absolute;top:10px;left:10px;z-index:1;display:grid;place-items:center;width:28px;height:28px;background:#11190fc9;border:1px solid #526044;border-radius:4px}.card-check input{margin:0}.ui-card{padding:18px;text-align:center;color:var(--gold);font-family:serif;width:85%;border:1px solid #6d6946;font-size:16px;max-height:90%;overflow:hidden}.ui-card small{display:block;font:12px system-ui;margin-top:6px}.empty{padding:70px 20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:6px;grid-column:1/-1}.asset-tabs{margin-bottom:20px}.asset-tabs button{font-size:14px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:20px 0}.stat{padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:6px}.stat strong{display:block;font:32px var(--mono);color:var(--gold);margin-top:8px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:22px}.overview-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.overview-grid dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:14px}.overview-grid dd{margin:0;overflow-wrap:anywhere}.overview-grid dt{color:var(--muted)}
+.log-dock{position:fixed;bottom:0;left:226px;right:0;background:#10160f;border-top:1px solid #48523c;z-index:10;box-shadow:0 -10px 30px #0003}.log-header{height:43px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-size:14px}.log-header button{padding:3px 9px;font-size:12px}.log-body{display:grid;grid-template-columns:290px 1fr;height:115px;border-top:1px solid var(--line)}.queue-list{overflow:auto;border-right:1px solid var(--line);padding:9px 16px;font-size:12px}.queue-item{display:flex;justify-content:space-between;gap:8px;margin-bottom:7px}.queue-item span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.log-output{margin:0;overflow:auto;padding:10px 18px;font:12px/1.65 var(--mono);color:#c0c9b7;white-space:pre-wrap;overflow-wrap:anywhere}.log-dock.collapsed .log-body{display:none}
+dialog{color:var(--ink);background:var(--bg);border:1px solid #596346;border-radius:8px;padding:0;max-height:92vh;box-shadow:0 25px 100px #0008}dialog::backdrop{background:#050905c9;backdrop-filter:blur(4px)}#detail-dialog{width:1180px;max-width:95vw}.dialog-header{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;background:#1c2319;position:sticky;top:0;z-index:2}.dialog-header button{padding:5px 12px}.detail-body{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr);gap:24px;padding:24px}.detail-media{min-width:0}.image-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}.image-tabs button{padding:6px 11px;font:14px var(--mono)}.preview{aspect-ratio:16/9;background:#080d08;border:1px solid var(--line);display:grid;place-items:center;position:relative;overflow:hidden}.preview>img{width:100%;height:100%;object-fit:contain}.preview.pixel>img{image-rendering:pixelated}.preview .ui-card{max-width:450px}.preview-tools{margin:12px 0 20px;justify-content:space-between;font-size:14px}.preview-tools label{display:flex;gap:8px;align-items:center}.refs{display:flex;gap:8px;overflow-x:auto;padding:10px 0 18px}.ref{min-width:104px;max-width:130px;font-size:12px;text-align:center;padding:0;border:1px solid var(--line);overflow:hidden}.ref img{width:100%;height:70px;object-fit:cover;display:block}.ref span{display:block;padding:5px;overflow:hidden;text-overflow:ellipsis}.ref .no-ref{height:70px;display:grid;place-items:center;background:#20271d}.edit-panel{display:grid;gap:18px;align-content:start}.field label{display:block;font-size:14px;margin-bottom:7px;color:var(--muted)}.field textarea{font-size:14px}.field button{margin-top:8px;font-size:14px}.fx-list{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.fx-list label{display:flex;align-items:center;gap:5px;font:12px var(--mono);padding:4px 7px;border:1px solid var(--line);border-radius:3px}.fx-list input{width:14px;height:14px}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{font-size:14px}.section-line{border:0;border-top:1px solid var(--line);margin:4px 0}.history{margin-top:22px}.history select{width:100%;margin:10px 0}.compare-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.compare-pair img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#080d08}.compare-pair figcaption{font-size:12px;color:var(--muted);margin-top:4px}.compare-pair figure{margin:0}.wipe{aspect-ratio:16/9;position:relative;background:#080d08;overflow:hidden}.wipe img{position:absolute;width:100%;height:100%;object-fit:contain;inset:0}.wipe .old{clip-path:inset(0 50% 0 0)}.wipe-line{position:absolute;inset:0 auto 0 50%;width:2px;background:var(--gold)}.history input[type=range]{width:100%;padding:8px 0;accent-color:var(--gold)}video{width:100%;max-height:360px;background:#080d08;border:1px solid var(--line);margin-top:10px}.shortcut-bar{border-top:1px solid var(--line);padding:12px 24px;font-size:12px;color:var(--muted);display:flex;gap:18px;flex-wrap:wrap}kbd{font-family:var(--mono);color:var(--ink);border:1px solid #4d5742;border-radius:3px;padding:1px 4px;margin-right:4px}.used-by{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.used-by button{font:12px var(--mono);padding:4px 8px}#confirm-dialog{width:520px;max-width:92vw;padding:26px}.confirm-cost{font:34px var(--mono);color:var(--gold);margin:12px 0}.confirm-ids{max-height:110px;overflow:auto;font:13px/1.7 var(--mono);background:var(--panel);padding:12px;border:1px solid var(--line);margin:12px 0}.warning{font-size:14px;color:var(--red);background:#382820;padding:12px;border:1px solid #68473a;margin:10px 0}.confirm-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}.toast{position:fixed;bottom:180px;left:50%;transform:translateX(-50%);z-index:100;background:#35442b;border:1px solid #a3bb7d;border-radius:6px;padding:12px 20px;box-shadow:0 8px 35px #0007;max-width:90vw}.toast.error{background:#462c24;border-color:var(--red)}
+@media(min-width:1600px){.grid{grid-template-columns:repeat(5,1fr)}}@media(max-width:1050px){.sidebar{width:190px;padding:25px 12px}.workspace{margin-left:190px}.log-dock{left:190px}.content{padding:24px}.detail-body{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.overview-grid{grid-template-columns:1fr}.progress-strip{gap:12px;font-size:14px}.progress-track{display:none}}@media(max-width:700px){.sidebar{position:static;width:100%;padding:12px 16px;border-right:0;border-bottom:1px solid var(--line)}.brand{margin-bottom:14px}.brand small,.nav-label,.side-bottom{display:none}.nav{display:flex}.nav button{padding:8px 11px;font-size:14px;flex:1}.nav-icon{display:none}.nav-count{display:none}.workspace{margin-left:0}.topbar{padding:0 18px;height:54px}.topbar>span{display:none}.content{padding:22px 16px}.page-heading{align-items:flex-start;flex-direction:column}.page-heading h1{font-size:27px}.progress-strip{flex-wrap:wrap;padding:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card-body{padding:10px}.card-title{font-size:14px}.card-meta{align-items:flex-start;flex-direction:column}.log-dock{left:0}.log-body{grid-template-columns:150px 1fr}.log-header{padding:0 12px}.detail-body{padding:16px;gap:18px}.dialog-header{padding:14px 16px}.dialog-header h2{font-size:18px}.stats{gap:10px}.stat{padding:16px}.filters select{flex:1;max-width:100%;min-width:130px}.toast{bottom:176px}.shortcut-bar{display:none}}
+
+#confirm-dialog{max-height:90dvh}
+.model-picker{display:grid;gap:8px;margin:16px 0}
+.model-picker select{width:100%;font-size:14px}
+.model-tools{justify-content:space-between;gap:8px}
+.model-tools button,.model-tools a{font-size:14px}
+.model-price-form{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.model-price-form input{width:140px}
+.model-price-form button{font-size:14px}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><div class="seal" aria-hidden="true">H</div><div><strong>HỒ SƠ DỊ ÁN</strong><small>PHÒNG SẢN XUẤT</small></div></div>
+  <p class="nav-label">KHÔNG GIAN LÀM VIỆC</p>
+  <nav class="nav" aria-label="Điều hướng chính">
+    <button class="active" data-page="scenes"><span class="nav-icon">▦</span>Cảnh <span id="scene-nav-count" class="nav-count">—</span></button>
+    <button data-page="assets"><span class="nav-icon">▧</span>Tài sản <span id="asset-nav-count" class="nav-count">—</span></button>
+    <button data-page="overview"><span class="nav-icon">◫</span>Tổng quan</button>
+  </nav>
+  <div class="side-bottom"><span id="connection" class="online">Đang kết nối…</span><p class="caption">BÀN DỰNG CỤC BỘ · v1.0</p></div>
+</aside>
+<main class="workspace">
+  <header class="topbar"><div class="episode"><b>TẬP 01</b><span>Cái giếng nuốt người</span></div><span class="muted">Ảnh · Duyệt · Dựng phim</span></header>
+  <div class="content">
+    <div class="page-heading"><div><h1 id="page-title">Bảng phân cảnh</h1><p id="page-subtitle">Từ từng khung hình đến một câu chuyện hoàn chỉnh.</p></div><button id="roughcut-button" class="primary">▸ &nbsp;Dựng bản nháp toàn tập</button></div>
+    <div id="progress" class="progress-strip"></div>
+    <section id="browse-view" aria-label="Thư viện">
+      <div id="asset-tabs" class="asset-tabs row hidden"><button data-kind="char" class="active">Nhân vật</button><button data-kind="loc">Địa điểm</button><button data-kind="view">Góc cận</button><button data-kind="prop">Đạo cụ</button></div>
+      <div class="filters">
+        <input id="search" type="search" placeholder="Tìm theo mã cảnh, tài sản…" aria-label="Tìm kiếm">
+        <select id="type-filter" aria-label="Lọc theo loại cảnh"><option value="">Tất cả loại cảnh</option></select>
+        <select id="status-filter" aria-label="Lọc theo trạng thái"><option value="">Tất cả trạng thái</option><option value="missing">Chưa có ảnh</option><option value="present">Có ảnh</option><option value="approved">Đạt</option><option value="redo">Làm lại</option></select>
+        <select id="base-filter" aria-label="Lọc theo địa điểm gốc"><option value="">Tất cả địa điểm gốc</option></select>
+      </div>
+      <div class="toolbar row between"><label><input id="select-all" type="checkbox"> <span id="result-count">Đang tải dữ liệu…</span></label><div class="row"><span id="selection-count" class="muted"></span><button id="clear-selection" class="ghost hidden">Bỏ chọn</button><button id="bulk-button" disabled>Tạo lại ảnh hàng loạt</button></div></div>
+      <div id="grid" class="grid" aria-live="polite"></div>
+    </section>
+    <section id="overview-view" class="hidden" aria-label="Tổng quan sản xuất"></section>
+  </div>
+</main>
+<section class="log-dock" id="log-dock" aria-label="Hàng đợi và nhật ký">
+  <div class="log-header"><div class="row"><strong>Hàng đợi & nhật ký</strong><span id="queue-count" class="badge">0 tác vụ</span></div><div class="row"><button id="dry-run-button">Chạy thử miễn phí</button><button id="toggle-log" aria-expanded="true">Thu gọn</button></div></div>
+  <div class="log-body"><div id="queue-list" class="queue-list muted">Chưa có tác vụ. Các lệnh sẽ chạy lần lượt.</div><pre id="log-output" class="log-output" role="log" aria-live="off">Sẵn sàng. Chọn một cảnh để bắt đầu duyệt.</pre></div>
+</section>
+<dialog id="detail-dialog" aria-labelledby="detail-title">
+  <div class="dialog-header"><div class="row"><h2 id="detail-title">Chi tiết cảnh</h2><span id="detail-badge"></span></div><div class="row"><button id="previous" aria-label="Cảnh trước">Trước</button><button id="next" aria-label="Cảnh tiếp theo">Tiếp</button><button id="close-detail" aria-label="Đóng chi tiết">✕</button></div></div>
+  <div id="detail-content"></div>
+  <div class="shortcut-bar"><span><kbd>←</kbd><kbd>→</kbd>Chuyển cảnh</span><span><kbd>A</kbd>Đạt</span><span><kbd>R</kbd>Làm lại</span><span><kbd>P</kbd>Xem pixel</span><span><kbd>Esc</kbd>Đóng</span></div>
+</dialog>
+<dialog id="confirm-dialog" aria-labelledby="confirm-title"><h2 id="confirm-title">Xác nhận tạo ảnh</h2><div id="confirm-body"></div><div class="confirm-actions"><button id="cancel-confirm">Hủy</button><button id="accept-confirm" class="primary">Xác nhận và xếp hàng</button></div></dialog>
+<div id="toast" class="toast hidden" role="status"></div>
+<script>
+'use strict';
+const $ = (s,root=document) => root.querySelector(s);
+const $$ = (s,root=document) => [...root.querySelectorAll(s)];
+const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = value => value == null ? 'Chưa có giá' :
+  Number(value).toLocaleString('vi-VN',{minimumFractionDigits:2,maximumFractionDigits:6})+' USD';
+const priceSources = {public:'Bảng giá công khai',snapshot:'Giá tham khảo đã ghi nhận',config:'Giá trong cấu hình',manual:'Giá bạn đã lưu'};
+let imageModels;
+const types = {'NỀN':'Nền','HĐ':'Hành động','TƯ THẾ':'Tư thế','LD':'Linh dị','CẬN':'Cận cảnh','UI':'Giao diện'};
+const kindNames = {char:'Nhân vật',loc:'Địa điểm',view:'Góc cận',prop:'Đạo cụ'};
+const taskNames = {pending:'Chờ chạy',running:'Đang chạy',done:'Hoàn tất',failed:'Có lỗi'};
+const state = {catalog:{scenes:[],assets:[],fx:[]},overview:{},page:'scenes',kind:'char',selected:new Set(),visible:[],detail:null,image:null,pixel:false,plan:null,confirmAction:null,detailRequest:0,dirty:false};
+let toastTimer,refreshTimer,confirmVersion=0;
+function toast(message,error=false){const el=$('#toast');const host=$('#confirm-dialog').open?$('#confirm-dialog'):$('#detail-dialog').open?$('#detail-dialog'):document.body;host.appendChild(el);el.textContent=message;el.className='toast'+(error?' error':'');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.add('hidden'),5500);}
+async function api(path, method = 'GET', body) {
+  const response = await fetch('/api' + path, {
+    method,
+    headers: body === undefined ? {} : {'Content-Type': 'application/json'},
+    body: body === undefined ? undefined : JSON.stringify(body)
+  });
+  if (response.ok) return response.json();
+  if (response.status === 404 && path.startsWith('/image-models')) {
+    throw new Error('Server trên cổng 8800 chưa có API cài đặt tạo ảnh. Hãy dừng server bằng Ctrl+C, chạy lại ui/app.py rồi tải lại trang.');
+  }
+  let data;
+  try { data = await response.json(); } catch {}
+  throw new Error(typeof data?.detail === 'string' ? data.detail : 'Không thể thực hiện thao tác. Kiểm tra dữ liệu hoặc kết nối.');
+}
+function action(fn){return async event=>{try{await fn(event)}catch(error){toast(error.message,true)}}}
+function missingIcon(){return '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7h24v19H4zM4 22l8-9 6 6 4-4 6 7"/><path d="M22 10h2v2h-2z"/></svg>'}
+function badge(item){let status=item.status;const exists=item.ready??item.exists;let label=status==='approved'?'Đạt':status==='redo'?'Làm lại':exists?'Có ảnh':'Chưa có ảnh';if(item.ui&&status==='unreviewed')label='Vẽ bằng code';return `<span class="badge ${status==='unreviewed'?(exists?'':'missing'):escapeHTML(status)}">${label}</span>`}
+function uiPreview(scene){return `<div class="ui-card">${escapeHTML(scene.ui.title)}<small>${escapeHTML(scene.ui.sub||scene.ui.lines?.[0]||'Giao diện dựng bằng code')}</small></div>`}
+function thumbnail(item){return item.url?`<img src="${escapeHTML(item.url)}" alt="${escapeHTML(item.id)}" loading="lazy">`:item.ui?uiPreview(item):`<div class="missing">${missingIcon()}<span>Chưa có ảnh</span></div>`}
+function idsFor(item){return state.page==='scenes'?item.images.map(i=>i.id).filter(id=>state.catalog.assets.find(a=>a.id===id)?.editable!==false):item.editable?[item.id]:[]}
+function renderProgress(){const o=state.overview;$('#progress').innerHTML=`<span><strong>${o.approved||0}/${o.scene_count||0}</strong> cảnh đã duyệt</span><span class="muted">${o.clips||0} clip đã dựng</span><span class="muted">${o.redo||0} cảnh cần làm lại</span><div class="progress-track" aria-hidden="true"><span style="width:${(o.approved||0)/Math.max(1,o.scene_count||0)*100}%"></span></div>`;}
+function renderGrid(){let items=state.page==='scenes'?state.catalog.scenes:state.catalog.assets.filter(a=>a.kind===state.kind);const query=$('#search').value.toLowerCase().trim(),type=$('#type-filter').value,status=$('#status-filter').value,base=$('#base-filter').value;
+ items=items.filter(i=>(!query||i.id.toLowerCase().includes(query))&&(state.page!=='scenes'||!type||i.type===type)&&(state.page!=='scenes'||!base||i.bases.includes(base))&&(!status||(status==='missing'?!(i.ready??i.exists):status==='present'?(i.ready??i.exists):i.status===status)));
+ state.visible=items;$('#result-count').textContent=`${items.length} ${state.page==='scenes'?'cảnh':'tài sản'}`;
+ $('#grid').innerHTML=items.length?items.map(item=>`<article class="card ${state.selected.has(item.id)?'selected':''}"><label class="card-check"><input type="checkbox" data-select="${escapeHTML(item.id)}" aria-label="Chọn ${escapeHTML(item.id)}" ${state.selected.has(item.id)?'checked':''} ${idsFor(item).length?'':'disabled'}></label><button class="card-open" data-open="${escapeHTML(item.id)}"><div class="thumb">${thumbnail(item)}</div><div class="card-body"><div class="row between"><strong class="card-title">${escapeHTML(item.id)}</strong><span class="card-type">${escapeHTML(types[item.type]||kindNames[item.kind])}${item.duration?' · '+item.duration+'s':''}</span></div><div class="card-meta">${badge(item)}<span class="clip-mark ${item.clip?'ready':''}">${state.page==='scenes'?(item.clip?'▸ Có clip':'Chưa dựng'):(item.editable?'Có prompt':'Tài sản nhập sẵn')}</span></div></div></button></article>`).join(''):'<div class="empty">Không có kết quả phù hợp. Thử thay đổi bộ lọc.</div>';
+ updateSelection();
+}
+function updateSelection(){const n=state.selected.size;$('#selection-count').textContent=n?`Đã chọn ${n}`:'';$('#bulk-button').disabled=!n;$('#clear-selection').classList.toggle('hidden',!n);const available=state.visible.filter(i=>idsFor(i).length);$('#select-all').checked=available.length>0&&available.every(i=>state.selected.has(i.id));$('#select-all').indeterminate=available.some(i=>state.selected.has(i.id))&&!$('#select-all').checked;}
+function renderOverview(){const o=state.overview;$('#overview-view').innerHTML=`<div class="stats"><div class="stat"><small>Ảnh đã có</small><strong>${o.existing_images}/${o.total_images}</strong></div><div class="stat"><small>Ảnh còn thiếu</small><strong>${o.total_images-o.existing_images}</strong></div><div class="stat"><small>Cảnh đạt / cần làm lại</small><strong>${o.approved} / ${o.redo}</strong></div><div class="stat"><small>Clip đã dựng</small><strong>${o.clips}/${o.scene_count}</strong></div></div><div class="overview-grid"><div class="panel"><div class="row between"><h3>Nhà cung cấp & chi phí</h3><button type="button" data-model-settings>Cài đặt tạo ảnh</button></div><dl><dt>Nhà cung cấp</dt><dd class="mono">${escapeHTML(o.provider)}</dd><dt>Model tạo ảnh mặc định</dt><dd class="mono">${escapeHTML(o.model)}</dd><dt>Đơn giá dự kiến</dt><dd>${o.unit_price == null ? 'Chưa có giá' : money(o.unit_price)+'/ảnh'}</dd><dt>Lượt tạo được ghi lại</dt><dd>${o.logged_generations}</dd><dt>Thành công / lỗi</dt><dd>${o.successful_generations} / ${o.errors}</dd><dt>Chi phí ước tính</dt><dd class="good">${money(o.estimated_cost)}</dd></dl><p class="small">Nhật ký chỉ ghi kết quả cuối của mỗi việc, không ghi từng lần gọi lại API. Dự toán cộng đơn giá từng ảnh thành công. Nhật ký cũ dùng đơn giá mặc định trong cấu hình.</p></div><div class="panel stack"><h3>Bản nháp toàn tập</h3>${o.roughcut?`<video controls preload="metadata" src="${escapeHTML(o.roughcut)}"></video>`:'<p class="muted">Chưa có bản nháp. Duyệt hình ảnh, dựng các clip rồi ghép tập phim tại đây.</p>'}<p class="small">Ảnh nền được thu về lưới 320 × 180, sau đó phóng lên 1920 × 1080. Giọng đọc lấy từ đường dẫn trong cấu hình.</p><button data-roughcut class="primary">Dựng bản nháp toàn tập</button></div></div>`;}
+async function refresh(){const [catalog,overview]=await Promise.all([api('/catalog'),api('/overview')]);state.catalog=catalog;state.overview=overview;$('#scene-nav-count').textContent=catalog.scenes.length;$('#asset-nav-count').textContent=catalog.assets.length;for(const [selector,values,label] of [['#type-filter',[...new Set(catalog.scenes.map(s=>s.type))],'Tất cả loại cảnh'],['#base-filter',[...new Set(catalog.scenes.flatMap(s=>s.bases))].sort(),'Tất cả địa điểm gốc']]){const select=$(selector),old=select.value;select.innerHTML=`<option value="">${label}</option>`+values.map(v=>`<option value="${escapeHTML(v)}">${escapeHTML(types[v]||v)}</option>`).join('');select.value=old;}renderProgress();if(state.page==='overview')renderOverview();else renderGrid();}
+function setPage(page){state.page=page;state.selected.clear();$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('#page-title').textContent={scenes:'Bảng phân cảnh',assets:'Thư viện tài sản',overview:'Tổng quan sản xuất'}[page];$('#page-subtitle').textContent={scenes:'Từ từng khung hình đến một câu chuyện hoàn chỉnh.',assets:'Giữ nhân vật, bối cảnh và đạo cụ nhất quán trong từng cảnh.',overview:'Theo dõi tiến độ, lượt tạo ảnh và bản dựng của tập phim.'}[page];$('#browse-view').classList.toggle('hidden',page==='overview');$('#overview-view').classList.toggle('hidden',page!=='overview');$('#asset-tabs').classList.toggle('hidden',page!=='assets');$('#type-filter').classList.toggle('hidden',page!=='scenes');$('#base-filter').classList.toggle('hidden',page!=='scenes');page==='overview'?renderOverview():renderGrid();}
+function canLeave(){return !state.dirty||window.confirm('Bạn có thay đổi chưa lưu. Bỏ thay đổi và tiếp tục?')}
+async function openDetail(id,imageId=null,force=false){if(!force&&!canLeave())return;const request=++state.detailRequest;const scene=state.catalog.scenes.find(s=>s.id===id);const asset=state.catalog.assets.find(a=>a.id===id);if(!scene&&!asset)return;state.detail={id,scene,asset};state.image=imageId||(scene?scene.images[0]?.id:id)||null;state.dirty=false;const dialog=$('#detail-dialog');if(!dialog.open)dialog.showModal();$('#detail-title').textContent=scene?`Cảnh ${id}`:id;$('#detail-badge').innerHTML=badge(scene||asset);$('#previous').hidden=!scene;$('#next').hidden=!scene;$('#detail-content').innerHTML='<div class="empty">Đang mở hồ sơ…</div>';const data=state.image?await api('/images/'+encodeURIComponent(state.image)):null;if(request!==state.detailRequest)return;state.detail.data=data;renderDetail();}
+function renderDetail(){const {scene,asset,data}=state.detail;const ui=scene?.ui;const ids=scene?scene.images.map(i=>i.id):[asset.id];const image=data?.url;const refs=data?.references||[];
+ $('#detail-content').innerHTML=`<div class="detail-body"><div class="detail-media"><div class="image-tabs">${ids.map(i=>`<button data-image="${escapeHTML(i)}" class="${state.image===i?'active':''}">${escapeHTML(i)}</button>`).join('')}</div><div class="preview ${state.pixel?'pixel':''}" id="image-preview">${image?`<img src="${escapeHTML(image+(state.pixel?'&pixel=true':''))}" alt="${escapeHTML(state.image)}">`:ui?uiPreview(scene):`<div class="missing">${missingIcon()}<span>Chưa có ảnh. Tạo ảnh để bắt đầu duyệt.</span></div>`}</div><div class="row preview-tools"><label><input id="pixel-toggle" type="checkbox" ${state.pixel?'checked':''} ${image?'':'disabled'}>Xem dạng pixel cuối</label><span class="small">${ui?'Dựng trực tiếp từ nội dung':'320 × 180 · Nearest Neighbor'}</span></div>${refs.length?`<h3>Ảnh tham chiếu đã dùng</h3><div class="refs">${refs.map(r=>`<button class="ref" data-reference="${escapeHTML(r.id)}" title="${escapeHTML(r.id)}">${r.url?`<img src="${escapeHTML(r.url)}" alt="${escapeHTML(r.id)}">`:'<span class="no-ref">Chưa có ảnh</span>'}<span>${escapeHTML(r.id)}</span></button>`).join('')}</div>`:''}${scene?`<h3>Clip của cảnh</h3>${scene.clip?`<video controls preload="metadata" src="${escapeHTML(scene.clip)}"></video>`:'<p class="small" style="margin:10px 0">Chưa có clip. Lưu hiệu ứng rồi chọn “Dựng lại clip”.</p>'}`:''}${data?`<div class="history"><h3>Lịch sử & so sánh <span class="muted">(${data.history.length})</span>${data.history.length?`<select id="history-select" aria-label="Chọn phiên bản cũ"><option value="">Chọn một phiên bản để so sánh</option>${data.history.map((h,i)=>`<option value="${i}">${escapeHTML(h.filename)}</option>`).join('')}</select><div id="comparison"></div>`:'<p class="small" style="margin-top:10px">Ảnh hiện tại sẽ được giữ lại trước mỗi lần tạo mới hoặc khôi phục.</p>'}</div>`:''}</div><div class="edit-panel"><div class="actions"><button id="approve" class="good" ${!image&&!ui?'disabled':''}>✓ Đạt <small>A</small></button><button id="redo" class="danger">Làm lại <small>R</small></button></div><div class="field"><label for="note">Ghi chú duyệt${state.image?' · '+escapeHTML(state.image):''}</label><textarea id="note" rows="2" placeholder="Chi tiết cần giữ lại hoặc chỉnh sửa…">${escapeHTML(data?.note||scene?.note||'')}</textarea><button id="save-note" class="ghost">Lưu ghi chú</button></div><hr class="section-line">${data?`<div class="field"><label for="prompt">Nội dung tạo ảnh · ${escapeHTML(state.image)}</label><textarea id="prompt" rows="9" spellcheck="false" placeholder="Nhập mô tả để tạo lại tài sản này…">${escapeHTML(data.job?.prompt||'')}</textarea>${!data.job?'<p class="small">Tài sản nhập sẵn chưa có prompt. Lưu mô tả để thêm công việc tạo ảnh.</p>':''}<button id="save-prompt">Lưu prompt</button></div><button id="generate-image" class="primary" ${data.job?'':'disabled'}>Tạo lại ảnh</button>`:`<p class="small">Cảnh giao diện được vẽ bằng code, không gọi API tạo ảnh.</p><div class="panel"><h3>${escapeHTML(ui?.title)}</h3><p class="small">${(ui?.lines||[ui?.sub||'']).map(escapeHTML).join('<br>')}</p></div>`}${scene?`<hr class="section-line"><div class="field"><label for="duration">Thời lượng cảnh (giây)</label><input id="duration" type="number" min="0.01" max="3600" step="0.1" value="${scene.duration}"></div><div><h3>Hiệu ứng</h3><div class="fx-list">${state.catalog.fx.map(f=>`<label><input type="checkbox" name="fx" value="${f}" ${(scene.fx||[]).includes(f)?'checked':''}>${f}</label>`).join('')}</div><div class="actions"><button id="save-effects">Lưu hiệu ứng</button><button id="render-clip">Dựng lại clip</button></div></div>`:''}${data?.used_by.length?`<hr class="section-line"><div><h3>Các cảnh sử dụng tài sản / ảnh này</h3><div class="used-by">${data.used_by.map(i=>`<button data-used="${i}">${i}</button>`).join('')}</div></div>`:''}</div></div>`;
+ $('#detail-content').oninput=e=>{if(e.target.matches('#prompt,#duration,[name=fx],#note'))state.dirty=true;};
+ $('#pixel-toggle')?.addEventListener('change',togglePixel);
+ $('#save-prompt')?.addEventListener('click',action(async()=>{await api(`/images/${state.image}/prompt`,'PUT',{prompt:$('#prompt').value});state.detail.data.job={...(state.detail.data.job||{}),prompt:$('#prompt').value};$('#generate-image').disabled=false;state.dirty=hasUnsavedChanges();await refresh();toast('Đã lưu prompt và tạo bản sao lưu.');}));
+ $('#save-effects')?.addEventListener('click',action(async()=>{const patch={duration:Number($('#duration').value),fx:$$('[name=fx]:checked').map(i=>i.value)};await api(`/scenes/${scene.id}/effects`,'PUT',patch);Object.assign(state.detail.scene,patch);state.dirty=hasUnsavedChanges();await refresh();toast('Đã lưu hiệu ứng và tạo bản sao lưu.');}));
+ $('#save-note').onclick=action(()=>saveReview(data?.status||scene?.status||'unreviewed'));
+ $('#approve').onclick=action(()=>saveReview('approved'));$('#redo').onclick=action(()=>saveReview('redo'));
+ $('#generate-image')?.addEventListener('click',action(()=>{if(state.dirty)throw new Error('Hãy lưu các thay đổi trước khi tạo ảnh.');return confirmGeneration([state.image])}));
+ $('#render-clip')?.addEventListener('click',action(async()=>{if(state.dirty)throw new Error('Hãy lưu các thay đổi trước khi dựng clip.');await enqueue('clip',scene.id)}));
+ $('#history-select')?.addEventListener('change',renderComparison);
+ $$('[data-image]').forEach(b=>b.onclick=action(()=>openDetail(state.detail.id,b.dataset.image)));
+ $$('[data-used]').forEach(b=>b.onclick=action(()=>openDetail(b.dataset.used)));
+ $$('[data-reference]').forEach(b=>b.onclick=action(async()=>{const id=b.dataset.reference;const target=state.catalog.assets.find(a=>a.id===id)||state.catalog.scenes.find(s=>s.images.some(i=>i.id===id));if(target)await openDetail(target.id,id);else toast('Ảnh tham chiếu chưa có công việc hoặc tệp trên ổ đĩa.',true)}));
+}
+function hasUnsavedChanges(){const d=state.detail;return ($('#prompt')&&$('#prompt').value!==(d.data?.job?.prompt||''))||($('#note')&&$('#note').value!==(d.data?.note||d.scene?.note||''))||($('#duration')&&(Number($('#duration').value)!==d.scene.duration||JSON.stringify($$('[name=fx]:checked').map(i=>i.value).sort())!==JSON.stringify([...(d.scene.fx||[])].sort())));}
+function togglePixel(){state.pixel=$('#pixel-toggle').checked;const preview=$('#image-preview');preview.classList.toggle('pixel',state.pixel);const img=$('img',preview);if(img&&state.detail.data?.url)img.src=state.detail.data.url+(state.pixel?'&pixel=true':'');}
+async function saveReview(status){const id=state.image||state.detail.id;const note=$('#note').value;await api('/review/'+id,'PUT',{status,note});if(state.detail.data)Object.assign(state.detail.data,{status,note});else Object.assign(state.detail.scene,{status,note});state.dirty=hasUnsavedChanges();$('#detail-badge').innerHTML=badge(state.detail.data||state.detail.scene);await refresh();toast(status==='approved'?'Đã đánh dấu Đạt.':status==='redo'?'Đã đánh dấu Làm lại.':'Đã lưu ghi chú.');}
+function renderComparison(){const value=$('#history-select').value,area=$('#comparison');if(value===''){area.innerHTML='';return}const old=state.detail.data.history[Number(value)],current=state.detail.data.url;area.innerHTML=`<div class="compare-pair"><figure>${current?`<img src="${escapeHTML(current)}" alt="Ảnh hiện tại">`:'<p>Chưa có ảnh hiện tại</p>'}<figcaption>Hiện tại</figcaption></figure><figure><img src="${escapeHTML(old.url)}" alt="Phiên bản cũ"><figcaption>Phiên bản cũ</figcaption></figure></div>${current?`<div class="wipe"><img src="${escapeHTML(current)}" alt="Ảnh hiện tại để so sánh"><img class="old" src="${escapeHTML(old.url)}" alt="Phiên bản cũ để so sánh"><span class="wipe-line"></span></div><label class="small" for="compare-range">Kéo để so sánh · trái: bản cũ / phải: hiện tại</label><input id="compare-range" type="range" min="0" max="100" value="50">`:''}<button id="restore-image">Khôi phục bản này</button>`;$('#compare-range')?.addEventListener('input',e=>{$('.wipe .old').style.clipPath=`inset(0 ${100-e.target.value}% 0 0)`;$('.wipe-line').style.left=e.target.value+'%'});$('#restore-image').onclick=action(()=>showConfirm('Khôi phục ảnh',`<p>Bản hiện tại của <strong>${escapeHTML(state.image)}</strong> sẽ được sao lưu trước khi khôi phục.</p>`,async()=>{if(!canLeave())return;await api('/images/'+state.image+'/restore','POST',{filename:old.filename});await refresh();await openDetail(state.detail.id,state.image,true);toast('Đã khôi phục ảnh; bản trước được giữ trong lịch sử.');},'Khôi phục'));}
+function showConfirm(title,html,callback,label='Xác nhận'){state.confirmAction=callback;$('#confirm-title').textContent=title;$('#confirm-body').innerHTML=html;$('#accept-confirm').textContent=label;$('#accept-confirm').disabled=!callback;if(!$('#confirm-dialog').open)$('#confirm-dialog').showModal();}
+
+function showModelLoadError(message, retry) {
+  $('#confirm-body').innerHTML = `<p class="warning" role="alert">${escapeHTML(message)}</p>
+    <button type="button" id="retry-models">Thử lại</button>`;
+  $('#accept-confirm').disabled = true;
+  $('#retry-models').onclick = action(retry);
+}
+
+function renderShopAIKeyChecks(checks) {
+  if (!checks) return '';
+  const routes = [['openai', 'Danh sách chung'], ['gemini', 'Gemini Image']];
+  const rows = routes.map(([id, label]) => {
+    const check = checks[id];
+    if (!check) return '';
+    const statuses = {offline: 'Không kết nối được', invalid: 'Phản hồi không đúng định dạng', no_key: 'Chưa nạp key'};
+    let result = statuses[check.status];
+    if (check.status === 'ok') result = `Kết nối được · ${check.image_models} model tạo ảnh trong danh sách`;
+    if (check.status === 'http_error') {
+      result = `ShopAIKey trả HTTP ${check.http_status}`;
+      if ([401, 403].includes(check.http_status)) result += ' · Từ chối xác thực hoặc quyền truy cập';
+    }
+    return `<li>${label}: ${escapeHTML(result)}</li>`;
+  }).join('');
+  if (!rows) return '';
+  return `<div class="small" aria-label="Kết quả kiểm tra kết nối">
+    <ul>${rows}</ul>
+    <p>Nano Banana dùng đường tạo ảnh riêng. Nếu model không hiện trong danh sách, đối chiếu gói của key trên ShopAIKey.</p>
+  </div>`;
+}
+
+function renderModelPicker(modelId, label, showKey = false) {
+  const selected = imageModels.models.find(m => m.id === modelId);
+  const options = imageModels.models.map(m => {
+    let price = m.unit_price == null ? 'Chưa có giá' : money(m.unit_price) + '/ảnh';
+    if (m.price_group) price += ' (' + m.price_group + ')';
+    let keyStatus = '';
+    if (imageModels.shopaikey) {
+      keyStatus = m.unavailable ? ' · Gói hiện tại không có kênh' :
+        m.verified ? ' · Có trong danh sách của key' : ' · Chưa xác minh với key';
+    }
+    return `<option value="${escapeHTML(m.id)}" ${m.id === modelId ? 'selected' : ''} ${m.unavailable ? 'disabled' : ''}>${escapeHTML(m.id)} · ${escapeHTML(price)}${keyStatus}</option>`;
+  }).join('');
+  return `<div class="model-picker">
+    <label for="generation-model">${label}</label>
+    <select id="generation-model">${options}</select>
+    ${selected?.unavailable ? '<p class="warning">ShopAIKey vừa báo model này không có kênh trong gói của key. Hãy chọn model khác có trong danh sách của key. Sau khi đổi gói, bấm Tải lại danh sách.</p>' : ''}
+    ${showKey && imageModels.shopaikey ? `<p class="small">API key ShopAIKey · ${imageModels.key_configured ? 'Đã nạp' : 'Chưa nạp. Kiểm tra .env.local hoặc SHOPAIKEY_API_KEY.'}</p>` : ''}
+    ${showKey && imageModels.shopaikey ? renderShopAIKeyChecks(imageModels.connection_checks) : ''}
+    ${imageModels.notice ? `<p class="small">${escapeHTML(imageModels.notice)}</p>` : ''}
+    ${imageModels.shopaikey ? `<div class="row model-tools">
+      <a href="${escapeHTML(imageModels.price_url)}" target="_blank" rel="noopener noreferrer">Bảng giá ShopAIKey</a>
+      <button id="refresh-models" type="button">Tải lại danh sách</button>
+    </div>
+    <details ${selected?.unit_price == null ? 'open' : ''}>
+      <summary class="small">Đơn giá theo gói của tôi</summary>
+      <form id="model-price-form" class="model-price-form">
+        <input id="model-unit-price" aria-label="USD mỗi ảnh" type="number" min="0" max="1000" step="any" required value="${selected?.unit_price ?? ''}">
+        <span class="small">USD/ảnh</span>
+        <button type="submit">Lưu giá</button>
+        ${selected?.price_source === 'manual' ? '<button id="reset-model-price" type="button">Bỏ giá đã lưu</button>' : ''}
+      </form>
+    </details>` : ''}
+  </div>`;
+}
+
+function connectPriceEditor(model, rerender, version) {
+  async function savePrice(unitPrice) {
+    const next = await api('/image-models/' + encodeURIComponent(model) + '/price', 'PUT', {unit_price:unitPrice});
+    if (confirmVersion !== version || !$('#confirm-dialog').open) return;
+    imageModels = next;
+    await rerender();
+    toast(unitPrice == null ? 'Đã bỏ đơn giá riêng.' : 'Đã lưu đơn giá.');
+  }
+  $('#model-price-form')?.addEventListener('submit', action(event => {
+    event.preventDefault();
+    return savePrice($('#model-unit-price').valueAsNumber);
+  }));
+  $('#reset-model-price')?.addEventListener('click', action(() => savePrice(null)));
+}
+
+async function openImageSettings(model, reload = false) {
+  const version = ++confirmVersion;
+  const dialog = $('#confirm-dialog');
+  if (!dialog.open || reload) {
+    showConfirm('Cài đặt tạo ảnh', '<p role="status">Đang tải danh sách model và đơn giá…</p>', null, 'Lưu model mặc định');
+  }
+  $('#accept-confirm').disabled = true;
+  try {
+    if (!imageModels || reload || model === undefined) {
+      const next = await api('/image-models' + (reload ? '?refresh=true' : ''));
+      if (version !== confirmVersion || !dialog.open) return;
+      imageModels = next;
+    }
+    if (!imageModels.models.some(m => m.id === model)) model = imageModels.default;
+    const selected = imageModels.models.find(m => m.id === model);
+    const source = priceSources[selected?.price_source];
+    const group = selected?.price_group ? ` · Nhóm ${escapeHTML(selected.price_group)}` : '';
+    const priceStatus = source ? `${money(selected.unit_price)}/ảnh · ${source}${group}` : 'Chưa có đơn giá cho model này.';
+    const content = renderModelPicker(model, 'Model mặc định', true) + `<p class="small">${priceStatus}</p>`;
+    showConfirm('Cài đặt tạo ảnh', content, async () => {
+      imageModels = await api('/image-models/default', 'PUT', {model});
+      await refresh();
+      toast('Đã lưu model mặc định.');
+    }, 'Lưu model mặc định');
+    $('#accept-confirm').disabled = !imageModels.shopaikey || !model || selected?.unavailable || model === imageModels.default;
+    $('#generation-model').onchange = action(event => openImageSettings(event.target.value));
+    $('#refresh-models')?.addEventListener('click', action(() => openImageSettings(model, true)));
+    connectPriceEditor(model, async () => {
+      await openImageSettings(model);
+      await refresh();
+    }, version);
+  } catch (error) {
+    if (version === confirmVersion && dialog.open) {
+      showModelLoadError(error.message, () => openImageSettings(model, true));
+    }
+  }
+}
+
+async function confirmGeneration(ids, include = false, model, reload = false) {
+  const version = ++confirmVersion;
+  const dialog = $('#confirm-dialog');
+  if (!dialog.open) {
+    showConfirm('Xác nhận tạo ảnh', '<p role="status">Đang tải danh sách model và đơn giá…</p>', null);
+  }
+  $('#accept-confirm').disabled = true;
+  const picker = $('#generation-model');
+  if (picker) picker.disabled = true;
+  try {
+    if (!imageModels || reload || model === undefined) {
+      const next = await api('/image-models' + (reload ? '?refresh=true' : ''));
+      if (version !== confirmVersion) return;
+      imageModels = next;
+    }
+    if (!imageModels.models.some(m => m.id === model)) model = imageModels.default;
+    const plan = await api('/generation/preview', 'POST', {ids, include_dependents: include, model});
+    if (version !== confirmVersion) return;
+
+    const source = priceSources[plan.price_source];
+    const group = plan.price_group ? ` · Nhóm ${escapeHTML(plan.price_group)}` : '';
+    const modelPicker = renderModelPicker(plan.model, 'Model tạo ảnh');
+    const warnings = [];
+    if (plan.dependents.length) warnings.push(`<div class="warning">${plan.dependents.length} ảnh phụ thuộc có thể không còn khớp: ${plan.dependents.map(escapeHTML).join(', ')}.</div>
+      <label class="row small"><input id="include-dependents" type="checkbox" ${include ? 'checked' : ''}>Tạo lại cả ảnh phụ thuộc</label>`);
+    if (plan.missing.length) warnings.push(`<div class="warning">Cần tạo ảnh tham chiếu trước: ${plan.missing.map(escapeHTML).join(', ')}.</div>`);
+    if (plan.too_many_refs.length) {
+      const items = plan.too_many_refs.map(r => `${escapeHTML(r.id)} (${r.count} ảnh)`).join(', ');
+      warnings.push(`<div class="warning">Model này hỗ trợ tối đa ${plan.max_references} ảnh tham chiếu. Hãy chọn model khác cho ${items}.</div>`);
+    }
+    showConfirm('Xác nhận tạo ảnh', `${modelPicker}<p>Dự toán cho <strong>${plan.count} ảnh</strong></p>
+      <div class="confirm-cost">${money(plan.cost)}</div>
+      <p class="small">${source ? money(plan.unit_price) + '/ảnh · ' + source + group : 'Lưu đơn giá để tính tổng chi phí.'}
+        ${imageModels.shopaikey ? ' Giá công khai có thể khác theo gói. Nhà cung cấp có thể tính phí khi gọi lại.' : ''}</p>
+      <div class="confirm-ids">${plan.ids.map(escapeHTML).join(', ')}</div>
+      ${plan.implicit.length ? `<p class="small">Đã tính cả ảnh phụ: ${plan.implicit.map(escapeHTML).join(', ')}.</p>` : ''}
+      ${warnings.join('')}
+      <p class="small" style="margin-top:12px">Ảnh cũ được sao lưu vào lịch sử trước khi chạy.</p>`,
+    async () => {
+      await api('/generation/confirm', 'POST', {token:plan.token});
+      state.selected.clear();
+      renderGrid();
+      await loadQueue();
+      toast('Đã xếp hàng tạo ảnh với ' + plan.model + '.');
+    }, 'Xác nhận và xếp hàng');
+    $('#accept-confirm').disabled = Boolean(plan.model_unavailable) || plan.unit_price == null || plan.missing.length > 0 || plan.too_many_refs.length > 0;
+    $('#generation-model').onchange = action(e => confirmGeneration(ids, include, e.target.value));
+    $('#refresh-models')?.addEventListener('click', action(() => confirmGeneration(ids, include, plan.model, true)));
+    $('#include-dependents')?.addEventListener('change', action(e => confirmGeneration(ids, e.target.checked, plan.model)));
+    connectPriceEditor(plan.model, () => confirmGeneration(ids, include, plan.model), version);
+  } catch (error) {
+    if (version === confirmVersion) {
+      showModelLoadError(error.message, () => confirmGeneration(ids, include, model, true));
+    }
+  }
+}
+
+async function enqueue(kind,scene){await api('/queue','POST',{kind,scene});await loadQueue();toast('Đã thêm tác vụ vào hàng đợi.');}
+function confirmRoughcut(){showConfirm('Dựng bản nháp toàn tập','<p>Dựng các clip còn thiếu rồi ghép với giọng đọc. Các cảnh thiếu ảnh sẽ được báo trong nhật ký; bản nháp có thể chưa đủ cảnh.</p>',()=>enqueue('roughcut'),'Xếp hàng dựng bản nháp');}
+async function loadQueue(){const tasks=await api('/queue');const active=tasks.filter(t=>['running','pending'].includes(t.status)).length;$('#queue-count').textContent=active?`${active} đang chạy / chờ`:`${tasks.length} tác vụ`;$('#queue-list').innerHTML=tasks.length?[...tasks].reverse().map(t=>`<div class="queue-item"><span title="${escapeHTML([t.model,...t.images].filter(Boolean).join(' · '))}">${escapeHTML(t.label)} ${escapeHTML(t.scene||'')}${t.images.length?' · '+t.images.length+' ảnh':''}${t.model?' · '+escapeHTML(t.model):''}</span><span class="${t.status==='failed'?'danger':t.status==='done'?'good':'muted'}">${taskNames[t.status]}</span></div>`).join(''):'Chưa có tác vụ. Các lệnh sẽ chạy lần lượt.';}
+function navigate(delta){const list=state.catalog.scenes;const index=list.findIndex(s=>s.id===state.detail?.id);if(index>=0&&list[index+delta])return openDetail(list[index+delta].id);}
+function closeDetail(){if(canLeave()){state.detailRequest++;$('#detail-dialog').close();state.detail=null;state.image=null;state.dirty=false;}}
+$$('[data-page]').forEach(b=>b.onclick=()=>setPage(b.dataset.page));
+$$('[data-kind]').forEach(b=>b.onclick=()=>{state.kind=b.dataset.kind;$$('[data-kind]').forEach(t=>t.classList.toggle('active',t===b));renderGrid()});
+['#search','#type-filter','#status-filter','#base-filter'].forEach(id=>$(id).addEventListener('input',renderGrid));
+$('#grid').addEventListener('click',action(async e=>{const button=e.target.closest('[data-open]');if(button)await openDetail(button.dataset.open)}));
+$('#grid').addEventListener('change',e=>{const id=e.target.dataset.select;if(!id)return;e.target.checked?state.selected.add(id):state.selected.delete(id);e.target.closest('.card').classList.toggle('selected',e.target.checked);updateSelection()});
+$('#select-all').onchange=e=>{state.visible.filter(i=>idsFor(i).length).forEach(i=>e.target.checked?state.selected.add(i.id):state.selected.delete(i.id));renderGrid()};
+$('#clear-selection').onclick=()=>{state.selected.clear();renderGrid()};
+$('#bulk-button').onclick=action(()=>{const source=state.page==='scenes'?state.catalog.scenes:state.catalog.assets;const ids=[...new Set(source.filter(i=>state.selected.has(i.id)).flatMap(idsFor))];return confirmGeneration(ids)});
+$('#close-detail').onclick=closeDetail;$('#detail-dialog').addEventListener('cancel',e=>{e.preventDefault();closeDetail()});
+$('#previous').onclick=action(()=>navigate(-1));$('#next').onclick=action(()=>navigate(1));
+$('#roughcut-button').onclick=confirmRoughcut;
+$('#overview-view').onclick = action(async event => {
+  if (event.target.closest('[data-roughcut]')) confirmRoughcut();
+  if (event.target.closest('[data-model-settings]')) await openImageSettings();
+});
+$('#dry-run-button').onclick=action(()=>enqueue('dry-run'));
+$('#toggle-log').onclick=()=>{const collapsed=$('#log-dock').classList.toggle('collapsed');$('#toggle-log').textContent=collapsed?'Mở nhật ký':'Thu gọn';$('#toggle-log').setAttribute('aria-expanded',String(!collapsed))};
+$('#cancel-confirm').onclick=()=>{confirmVersion++;$('#confirm-dialog').close()};
+$('#confirm-dialog').addEventListener('cancel',()=>confirmVersion++);
+for(const selector of ['#confirm-dialog','#detail-dialog']){$(selector).addEventListener('close',()=>{const el=$('#toast');if(el.parentElement===$(selector)){const host=$('#detail-dialog').open?$('#detail-dialog'):document.body;host.appendChild(el);}})}
+$('#accept-confirm').onclick=action(async()=>{const button=$('#accept-confirm');button.disabled=true;try{await state.confirmAction();$('#confirm-dialog').close()}finally{button.disabled=false}});
+document.addEventListener('keydown',action(async e=>{if(!$('#detail-dialog').open||$('#confirm-dialog').open||e.target.matches('input,textarea,select')||e.ctrlKey||e.metaKey||e.altKey)return;const key=e.key.toLowerCase();if(['arrowleft','arrowright','a','r','p'].includes(key))e.preventDefault();if(key==='arrowleft')await navigate(-1);if(key==='arrowright')await navigate(1);if(key==='a'&&!$('#approve').disabled)await saveReview('approved');if(key==='r')await saveReview('redo');if(key==='p'&&!$('#pixel-toggle').disabled){$('#pixel-toggle').checked=!state.pixel;togglePixel()}}));
+window.addEventListener('beforeunload',e=>{if(state.dirty){e.preventDefault();e.returnValue=''}});
+const stream=new EventSource('/api/events');stream.onopen=()=>{$('#connection').textContent='● Đã kết nối cục bộ';$('#connection').className='online'};stream.onerror=()=>{$('#connection').textContent='Đang kết nối lại…';$('#connection').className='danger'};
+stream.addEventListener('log',e=>{const data=JSON.parse(e.data),el=$('#log-output');const bottom=el.scrollTop+el.clientHeight>=el.scrollHeight-30;el.textContent=(el.textContent+'\n'+data.text).split('\n').slice(-700).join('\n');if(bottom)el.scrollTop=el.scrollHeight});
+stream.addEventListener('queue',action(loadQueue));stream.addEventListener('refresh',()=>{clearTimeout(refreshTimer);refreshTimer=setTimeout(action(async()=>{await refresh();if($('#detail-dialog').open&&!state.dirty&&!$('#confirm-dialog').open)await openDetail(state.detail.id,state.image,true)}),250)});
+action(async()=>{await refresh();await loadQueue()})();
+</script>
+</body>
+</html>

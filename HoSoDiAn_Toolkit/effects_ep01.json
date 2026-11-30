@@ -1,0 +1,1031 @@
+{
+ "fps": 12,
+ "scenes": [
+  {
+   "scene": "S01",
+   "type": "NỀN",
+   "duration": 9,
+   "fx": [
+    "mist",
+    "lights"
+   ],
+   "seq": [
+    [
+     "S01",
+     1
+    ]
+   ]
+  },
+  {
+   "scene": "S02",
+   "type": "HĐ",
+   "duration": 7,
+   "seq": [
+    [
+     "S02",
+     0.5
+    ],
+    [
+     "S02_end",
+     0.5
+    ]
+   ],
+   "fx": []
+  },
+  {
+   "scene": "S03",
+   "type": "NỀN",
+   "duration": 9,
+   "fx": [
+    "mist"
+   ],
+   "seq": [
+    [
+     "S03",
+     1
+    ]
+   ]
+  },
+  {
+   "scene": "S04",
+   "type": "LD",
+   "duration": 6,
+   "seq": [
+    [
+     "VIEW_WELL_TOP",
+     1
+    ]
+   ],
+   "fx": [
+    "cold",
+    "ripple"
+   ]
+  },
+  {
+   "scene": "S05",
+   "type": "UI",
+   "duration": 4,
+   "ui": {
+    "style": "title",
+    "title": "HỒ SƠ DỊ ÁN",
+    "sub": "Tập 01: Cái giếng nuốt người"
+   },
+   "fx": []
+  },
+  {
+   "scene": "S06",
+   "type": "NỀN",
+   "duration": 8,
+   "seq": [
+    [
+     "LOC_01A_SANG",
+     1
+    ]
+   ],
+   "fx": [
+    "mist",
+    "sway"
+   ]
+  },
+  {
+   "scene": "S07",
+   "type": "NỀN",
+   "duration": 13,
+   "fx": [
+    "lights",
+    "dust"
+   ],
+   "seq": [
+    [
+     "S07",
+     1
+    ]
+   ]
+  },
+  {
+   "scene": "S08",
+   "type": "CẬN",
+   "duration": 9,
+   "seq": [
+    [
+     "PROP_BOARD",
+     1
+    ]
+   ],
+   "fx": [
+    "lights"
+   ]
+  },
+  {
+   "scene": "S09",
+   "type": "NỀN",
+   "duration": 18,
+   "fx": [
+    "sway"
+   ],
+   "dialog": [
+    "Bà Nhàn",
+    "Làng Đông Lũy sắp lấp giếng rồi anh Khang ạ. Lấp rồi thì ba con người ấy coi như chôn luôn dưới đấy."
+   ],
+   "seq": [
+    [
+     "S09",
+     1
+    ]
+   ]
+  },
+  {
+   "scene": "S10",
+   "type": "TƯ THẾ",
+   "duration": 13,
+   "fx": [
+    "sway"
+   ],
+   "seq": [
+    [
+     "S10",
+     1
+    ]
+   ]
+  },
+  {
+   "scene": "S11",
+   "type": "TƯ THẾ",
+   "duration": 9,
+   "seq": [
+    [
+     "S11",
+     0.5
+    ],
+    [
+     "S11_b",
+     0.5
+    ]
+   ],
+   "fx": []
+  },
+  {
+   "scene": "S12",
+   "type": "UI",
+   "duration": 9,
+   "ui": {
+    "style": "card",
+    "title": "HỒ SƠ SỐ 01",
+    "lines": [
+     "Vụ án: Cái giếng nuốt người",
+     "Ngày 12 tháng Bảy năm Giáp Tuất",
+     "Địa điểm: Làng Đông Lũy",
+     "Người mất tích: 3"
+    ]
+   },
+   "fx": []
+  },
+  {
+   "scene": "S13",
+   "type": "NỀN",
+   "duration": 7,
+   "fx": [
+    "sway"
+   ],
+   "seq": [
+    [
+     "S13",
+     1
+    ]
+   ]
+  },
+  {
+   "scene": "S14",
+   "type": "HĐ",
+   "duration": 12,
+   "seq": [
+    [
+     "LOC_05D",
+     0.35
+    ],
+    [
+     "S14",
+     0.65
+    ]
+   ],
+   "fx": [
+    "sway"
+   ]
+  },
+  {
+   "scene": "S15",
+   "type": "NỀN",
+   "duration": 16,
+   "fx": [
+    "smoke",
+    "sway"
+   ],
+   "dialog": [
+    "Thầy Tự",
+    "Giếng này phạm vào tháng cô hồn. Đêm rằm làm lễ giải hạn, sáng mười sáu lấp đất."
+   ],
+   "seq": [
+    [
+     "S15",
+     1
+    ]
+   ]
+  },
+  {
+   "scene": "S16",
+   "type": "CẬN",
+   "duration": 8,
+   "fx": [
+    "smoke"
+   ],
+   "seq": [
+    [
+     "S16",
+     1
+    ]
+   ]
+  },
+  {
+   "scene": "S17",
+   "type": "HĐ",
+   "duration": 12,
+   "seq": [
+    [
+     "S13",
+     0.35
+    ],
+    [
+     "S17",
+     0.65
+    ]
+   ],
+   "fx": [
+    "sway"
+   ]
+  },
+  {
+   "scene": "S18",
+   "type": "TƯ THẾ",
+   "duration": 12,
+   "fx": [
+    "smoke"
+   ],
+   "seq": [
+    [
+     "S18",
+     1
+    ]
+   ]
+  },
+  {
+   "scene": "S19",
+   "type": "NỀN",
+   "duration": 7,
+   "fx": [
+    "sway"
+   ],
+   "seq": [
+    [
+     "S19",
+     1
+    ]
+   ]
+  },
+  {
+   "scene": "S20",
+   "type": "CẬN",
+   "duration": 16,
+   "seq": [
+    [
+     "VIEW_WELL_WALL",
+     1
+    ]
+   ],
+   "fx": [
+    "glint"
+   ],
+   "clue": "Vệt nước trên thành giếng"
+  },
+  {
+   "scene": "S21",
+   "type": "NỀN",
+   "duration": 12,
+   "fx": [
+    "sway2",
+    "cold"
+   ],
+   "seq": [
+    [
+     "S21",
+     1
+    ]
+   ]
+  },
+  {
+   "scene": "S22",
+   "type": "LD",
+   "duration": 12,
+   "seq": [
+    [
+     "VIEW_WELL_TOP",
+     1
+    ]
+   ],
+   "fx": [
+    "cold",
+    "ripple3"
+   ],
+   "clue": "Tiếng gõ dưới giếng"
+  },
+  {
+   "scene": "S23",
+   "type": "TƯ THẾ",
+   "duration": 12,
+   "fx": [
+    "sway"
+   ],
+   "seq": [
+    [
+     "S23",
+     1
+    ]
+   ]
+  },
+  {
+   "scene": "S24",
+   "type": "UI",
+   "duration": 16,
+   "ui": {
+    "style": "card",
+    "title": "NGHI PHẠM",
+    "lines": [
+     "1. Lão Hớn – thương lái gạo",
+     "2. Anh Toản – chồng chị Mến",
+     "3. ??? – Ma giếng"
+    ]
+   },
+   "fx": []
+  },
+  {
+   "scene": "S25",
+   "type": "CẬN",
+   "duration": 10,
+   "seq": [
+    [
+     "PROP_PHOTOS",
+     1
+    ]
+   ],
+   "fx": [
+    "lights"
+   ]
+  },
+  {
+   "scene": "S26",
+   "type": "NỀN",
+   "duration": 15,
+   "fx": [
+    "smoke",
+    "sway"
+   ],
+   "seq": [
+    [
+     "S26",
+     1
+    ]
+   ]
+  },
+  {
+   "scene": "S27",
+   "type": "CẬN",
+   "duration": 11,
+   "seq": [
+    [
+     "VIEW_DINH_FLOOR",
+     1
+    ]
+   ],
+   "fx": [
+    "dust"
+   ],
+   "clue": "Tiếng người dưới nền đình"
+  },
+  {
+   "scene": "S28",
+   "type": "NỀN",
+   "duration": 18,
+   "fx": [
+    "sway"
+   ],
+   "seq": [
+    [
+     "S28",
+     1
+    ]
+   ]
+  },
+  {
+   "scene": "S29",
+   "type": "UI",
+   "duration": 11,
+   "ui": {
+    "style": "card",
+    "title": "NGHI PHẠM",
+    "lines": [
+     "1. Lão Hớn – thương lái gạo",
+     "2. Anh Toản – LOẠI: say ở quán cả đêm",
+     "3. ??? – Ma giếng"
+    ]
+   },
+   "fx": []
+  },
+  {
+   "scene": "S30",
+   "type": "TƯ THẾ",
+   "duration": 10,
+   "seq": [
+    [
+     "S30",
+     0.5
+    ],
+    [
+     "S30_b",
+     0.5
+    ]
+   ],
+   "fx": [
+    "sway"
+   ]
+  },
+  {
+   "scene": "S31",
+   "type": "CẬN",
+   "duration": 11,
+   "seq": [
+    [
+     "PROP_DEP",
+     1
+    ]
+   ],
+   "clue": "Chiếc dép dính đất đỏ",
+   "fx": []
+  },
+  {
+   "scene": "S32",
+   "type": "NỀN",
+   "duration": 11,
+   "fx": [
+    "sway"
+   ],
+   "seq": [
+    [
+     "S32",
+     1
+    ]
+   ]
+  },
+  {
+   "scene": "S33",
+   "type": "CẬN",
+   "duration": 7,
+   "seq": [
+    [
+     "VIEW_TRACKS",
+     1
+    ]
+   ],
+   "clue": "Vệt bánh xe và hạt gạo",
+   "fx": []
+  },
+  {
+   "scene": "S34",
+   "type": "NỀN",
+   "duration": 7,
+   "fx": [
+    "sway"
+   ],
+   "seq": [
+    [
+     "S34",
+     1
+    ]
+   ]
+  },
+  {
+   "scene": "S35",
+   "type": "NỀN",
+   "duration": 11,
+   "seq": [
+    [
+     "S35",
+     0.3
+    ],
+    [
+     "S35_b",
+     0.7
+    ]
+   ],
+   "fx": [
+    "smoke"
+   ]
+  },
+  {
+   "scene": "S36",
+   "type": "NỀN",
+   "duration": 8,
+   "seq": [
+    [
+     "FLASH_1972",
+     1
+    ]
+   ],
+   "fx": [
+    "lights",
+    "grain"
+   ],
+   "clue": "Đường hầm năm 1972"
+  },
+  {
+   "scene": "S37",
+   "type": "HĐ",
+   "duration": 9,
+   "seq": [
+    [
+     "LOC_10_DEM",
+     0.4
+    ],
+    [
+     "S37",
+     0.6
+    ]
+   ],
+   "fx": []
+  },
+  {
+   "scene": "S38",
+   "type": "CẬN",
+   "duration": 6,
+   "seq": [
+    [
+     "VIEW_PADLOCK",
+     1
+    ]
+   ],
+   "fx": [
+    "glint"
+   ],
+   "clue": "Nắp hầm trong nhà kho"
+  },
+  {
+   "scene": "S39",
+   "type": "NỀN",
+   "duration": 9,
+   "seq": [
+    [
+     "LOC_10B",
+     1
+    ]
+   ],
+   "fx": [
+    "dust"
+   ]
+  },
+  {
+   "scene": "S40",
+   "type": "HĐ",
+   "duration": 9,
+   "seq": [
+    [
+     "S37",
+     0.3
+    ],
+    [
+     "S40",
+     0.7
+    ]
+   ],
+   "fx": [
+    "lights",
+    "shake_cut"
+   ]
+  },
+  {
+   "scene": "S41",
+   "type": "HĐ",
+   "duration": 6,
+   "seq": [
+    [
+     "S41",
+     0.5
+    ],
+    [
+     "S41_end",
+     0.5
+    ]
+   ],
+   "fx": []
+  },
+  {
+   "scene": "S42",
+   "type": "NỀN",
+   "duration": 9,
+   "fx": [
+    "sway"
+   ],
+   "dialog": [
+    "Lão Hớn",
+    "Anh Khang thôi làm công an rồi thì về nghỉ cho khỏe. Chuyện ma chuyện quỷ, để thầy lo."
+   ],
+   "seq": [
+    [
+     "S42",
+     1
+    ]
+   ]
+  },
+  {
+   "scene": "S43",
+   "type": "TƯ THẾ",
+   "duration": 9,
+   "dialog": [
+    "Khang",
+    "Quá nửa đêm không thấy tôi về, bà lên công an huyện tìm ông Đức."
+   ],
+   "seq": [
+    [
+     "S43",
+     1
+    ]
+   ],
+   "fx": []
+  },
+  {
+   "scene": "S44",
+   "type": "NỀN",
+   "duration": 6,
+   "fx": [
+    "smoke",
+    "lights"
+   ],
+   "seq": [
+    [
+     "S44",
+     1
+    ]
+   ]
+  },
+  {
+   "scene": "S45",
+   "type": "TƯ THẾ",
+   "duration": 6,
+   "seq": [
+    [
+     "S45",
+     0.5
+    ],
+    [
+     "S45_b",
+     0.5
+    ]
+   ],
+   "fx": [
+    "lights"
+   ]
+  },
+  {
+   "scene": "S46",
+   "type": "UI",
+   "duration": 6,
+   "ui": {
+    "style": "card",
+    "title": "BẠN ĐÃ ĐỦ MANH MỐI",
+    "lines": [
+     "Ai đứng sau những vụ mất tích?",
+     "Ba người đã đi đâu?",
+     "Hãy để lại câu trả lời trước khi xem tiếp."
+    ]
+   },
+   "fx": []
+  },
+  {
+   "scene": "S47",
+   "type": "HĐ",
+   "duration": 15,
+   "seq": [
+    [
+     "S47",
+     0.5
+    ],
+    [
+     "S47_end",
+     0.5
+    ]
+   ],
+   "fx": [
+    "drip"
+   ]
+  },
+  {
+   "scene": "S48",
+   "type": "CẬN",
+   "duration": 18,
+   "fx": [
+    "lights",
+    "drip"
+   ],
+   "seq": [
+    [
+     "S48",
+     1
+    ]
+   ]
+  },
+  {
+   "scene": "S49",
+   "type": "UI",
+   "duration": 31,
+   "ui": {
+    "style": "card",
+    "title": "SUY LUẬN",
+    "lines": [
+     "Vệt nước + Tiếng gõ → có lối thông dưới giếng",
+     "Tiếng người dưới đình + Hầm 1972 → đường hầm cũ",
+     "Dép đất đỏ + Bánh xe + Nắp hầm → Nhà kho Lão Hớn"
+    ]
+   },
+   "fx": []
+  },
+  {
+   "scene": "S50",
+   "type": "NỀN",
+   "duration": 15,
+   "fx": [
+    "drip",
+    "lights"
+   ],
+   "seq": [
+    [
+     "S50",
+     1
+    ]
+   ]
+  },
+  {
+   "scene": "S51",
+   "type": "LD",
+   "duration": 12,
+   "fx": [
+    "cold",
+    "lights"
+   ],
+   "seq": [
+    [
+     "S51",
+     1
+    ]
+   ]
+  },
+  {
+   "scene": "S52",
+   "type": "TƯ THẾ",
+   "duration": 8,
+   "fx": [
+    "cold",
+    "shake"
+   ],
+   "dialog": [
+    "Lành",
+    "Anh Khang! Rẽ trái!"
+   ],
+   "seq": [
+    [
+     "S52",
+     1
+    ]
+   ]
+  },
+  {
+   "scene": "S53",
+   "type": "NỀN",
+   "duration": 15,
+   "fx": [
+    "lights"
+   ],
+   "seq": [
+    [
+     "S53",
+     1
+    ]
+   ]
+  },
+  {
+   "scene": "S54",
+   "type": "CẬN",
+   "duration": 12,
+   "seq": [
+    [
+     "VIEW_HAT",
+     1
+    ]
+   ],
+   "fx": [
+    "dim"
+   ]
+  },
+  {
+   "scene": "S55",
+   "type": "HĐ",
+   "duration": 8,
+   "seq": [
+    [
+     "LOC_09",
+     0.4
+    ],
+    [
+     "S55",
+     0.6
+    ]
+   ],
+   "fx": [
+    "lights"
+   ]
+  },
+  {
+   "scene": "S56",
+   "type": "NỀN",
+   "duration": 7,
+   "fx": [
+    "lights"
+   ],
+   "dialog": [
+    "Lão Hớn",
+    "Tôi đã bảo anh để thầy lo rồi mà."
+   ],
+   "seq": [
+    [
+     "S56",
+     1
+    ]
+   ]
+  },
+  {
+   "scene": "S57",
+   "type": "HĐ",
+   "duration": 12,
+   "seq": [
+    [
+     "LOC_10_DEM",
+     0.3
+    ],
+    [
+     "S57",
+     0.7
+    ]
+   ],
+   "fx": [
+    "lights",
+    "shake_cut"
+   ]
+  },
+  {
+   "scene": "S58",
+   "type": "TƯ THẾ",
+   "duration": 8,
+   "fx": [
+    "shake"
+   ],
+   "seq": [
+    [
+     "S58",
+     1
+    ]
+   ]
+  },
+  {
+   "scene": "S59",
+   "type": "NỀN",
+   "duration": 12,
+   "fx": [
+    "sway",
+    "lights"
+   ],
+   "dialog": [
+    "Ông Đức",
+    "Vụ này là buôn lậu. Khép lại ở đây. Anh đừng đào thêm."
+   ],
+   "seq": [
+    [
+     "S59",
+     1
+    ]
+   ]
+  },
+  {
+   "scene": "S60",
+   "type": "LD",
+   "duration": 18,
+   "fx": [
+    "cold",
+    "mist"
+   ],
+   "seq": [
+    [
+     "S60",
+     1
+    ]
+   ]
+  },
+  {
+   "scene": "S61",
+   "type": "CẬN",
+   "duration": 13,
+   "seq": [
+    [
+     "PROP_HAIR",
+     1
+    ]
+   ],
+   "fx": [
+    "drip",
+    "cold"
+   ]
+  },
+  {
+   "scene": "S62",
+   "type": "CẬN",
+   "duration": 12,
+   "fx": [
+    "drip"
+   ],
+   "clue": "Đồng xu buộc chỉ đỏ",
+   "seq": [
+    [
+     "S62",
+     1
+    ]
+   ]
+  },
+  {
+   "scene": "S63",
+   "type": "NỀN",
+   "duration": 19,
+   "fx": [
+    "lights"
+   ],
+   "dialog": [
+    "Lành",
+    "Còn cái giọng dưới giếng, anh giải thích thế nào?"
+   ],
+   "seq": [
+    [
+     "S63",
+     1
+    ]
+   ]
+  },
+  {
+   "scene": "S64",
+   "type": "CẬN",
+   "duration": 6,
+   "fx": [
+    "lights"
+   ],
+   "seq": [
+    [
+     "S64",
+     1
+    ]
+   ]
+  },
+  {
+   "scene": "S65",
+   "type": "LD",
+   "duration": 6,
+   "fx": [
+    "drip",
+    "cold"
+   ],
+   "seq": [
+    [
+     "S65",
+     1
+    ]
+   ]
+  },
+  {
+   "scene": "S66",
+   "type": "UI",
+   "duration": 10,
+   "ui": {
+    "style": "end",
+    "title": "HẾT TẬP 01",
+    "lines": [
+     "Câu chuyện hoàn toàn hư cấu. Mọi nhân vật, địa danh và sự kiện đều không có thật.",
+     "Một số chi tiết được lấy cảm hứng từ văn hóa dân gian.",
+     "Hình ảnh được tạo với sự hỗ trợ của AI."
+    ]
+   },
+   "fx": []
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+HoSoDiAn_Toolkit/.env.local
+HoSoDiAn_Toolkit/ui-jobs-*.json

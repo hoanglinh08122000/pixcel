@@ -1,0 +1,16 @@
+{
+  "CHAR_TOAN": {
+    "status": "unreviewed",
+    "note": "",
+    "updated": "2026-11-30T15:08:33"
+  },
+  "CHAR_TAO": {
+    "status": "unreviewed"
+  },
+  "CHAR_MEN": {
+    "status": "unreviewed"
+  },
+  "CHAR_HON": {
+    "status": "unreviewed"
+  }
+}

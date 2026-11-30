@@ -1,0 +1,324 @@
+"""
+Dựng clip pixel từ ảnh tĩnh bằng code (không dùng Veo).
+
+Ví dụ:
+  python make_video.py                    # dựng mọi cảnh còn thiếu clip
+  python make_video.py --scenes S13,S14   # dựng lại vài cảnh
+  python make_video.py --force            # dựng lại tất cả
+  python make_video.py --roughcut         # ghép toàn bộ clip + giọng đọc thành bản dựng nháp
+
+Hiệu ứng (khai báo trong effects_ep01.json, mục "fx"):
+  lights  đèn/nến/đèn pin chập chờn (tự dò vùng sáng ấm)   mist   sương trôi sát đất
+  smoke   khói hương bay lên            dust   bụi lơ lửng           sway / sway2  lá cây lay (nhẹ / mạnh)
+  drip    nước nhỏ giọt                 ripple / ripple3  vòng nước loang (1 lần / 3 nhịp)
+  glint   điểm sáng lấp lánh            cold   tông xanh lạnh khi có linh dị
+  grain   hạt phim (hồi ức)             dim    tối dần             shake / shake_cut  rung khung (đầu cảnh / lúc chuyển ảnh)
+Ngoài ra: "seq" (chuỗi ảnh và tỷ lệ thời lượng), "dialog" [tên, lời], "clue" (ô manh mối mới), "ui" (màn hình game).
+"""
+import argparse, json, subprocess, sys, math, zlib
+from pathlib import Path
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = Path(__file__).parent
+CFG = json.load(open(ROOT / "config.json", encoding="utf-8"))
+W, H = 320, 180          # lưới pixel gốc
+OW, OH = 960, 540        # khung vẽ chữ (x3), ffmpeg phóng tiếp x2 lên 1920x1080
+SEARCH = ["out/images", "assets/characters", "assets/locations", "assets/views", "assets/props"]
+WARM = np.array([255, 170, 80], np.float32)
+
+
+def font(size):
+    for p in [ROOT / "assets/fonts/DejaVuSans-Bold.ttf", "C:/Windows/Fonts/arialbd.ttf",
+              "/System/Library/Fonts/Supplemental/Arial Bold.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"]:
+        if Path(p).exists():
+            return ImageFont.truetype(str(p), size)
+    return ImageFont.load_default()
+
+
+def load(img_id):
+    for d in SEARCH:
+        p = ROOT / d / f"{img_id}.png"
+        if p.exists():
+            im = Image.open(p).convert("RGB")
+            if CFG.get("remove_corner_logo"):
+                im = remove_logo(im)
+            return np.array(im.resize((W, H), Image.BOX)).astype(np.float32)
+    raise FileNotFoundError(img_id)
+
+
+def remove_logo(im):
+    """Xóa logo ngôi sao góc phải dưới (chỉ cần với ảnh tải từ Flow/Gemini app)."""
+    try:
+        import cv2
+    except ImportError:
+        return im
+    a = cv2.cvtColor(np.array(im), cv2.COLOR_RGB2BGR)
+    h, w = a.shape[:2]
+    m = np.zeros((h, w), np.uint8)
+    cv2.circle(m, (int(w * 1247 / 1376), int(h * 640 / 768)), int(w * 33 / 1376), 255, -1)
+    return Image.fromarray(cv2.cvtColor(cv2.inpaint(a, m, 7, cv2.INPAINT_TELEA), cv2.COLOR_BGR2RGB))
+
+
+def box_blur(m, r):
+    k = np.ones(2 * r + 1) / (2 * r + 1)
+    m = np.apply_along_axis(lambda v: np.convolve(v, k, "same"), 0, m)
+    return np.apply_along_axis(lambda v: np.convolve(v, k, "same"), 1, m)
+
+
+class Scene:
+    def __init__(self, img, seed):
+        self.base = img
+        self.rng = np.random.default_rng(seed)
+        r, g, b = img[..., 0], img[..., 1], img[..., 2]
+        lum = 0.3 * r + 0.59 * g + 0.11 * b
+        self.light = box_blur(((lum > 150) & (r > b + 25)).astype(np.float32), 3)
+        self.light = np.clip(self.light * 3, 0, 1)
+        self.green = (g > r * 1.05) & (g > b * 0.95) & (lum < 170)
+        self.bright = lum > np.percentile(lum, 97)
+        yy, xx = np.mgrid[0:H, 0:W]
+        self.yy, self.xx = yy, xx
+        self.p_smoke = self.rng.random((26, 3))
+        self.p_dust = self.rng.random((30, 3))
+        self.p_drip = self.rng.random((5, 2))
+        tile = self.rng.random((12, 40))
+        self.mist_tile = np.array(Image.fromarray((tile * 255).astype(np.uint8)).resize((W, 36), Image.BICUBIC)) / 255.0
+        bayer = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16.0
+        self.bayer = np.tile(bayer, (H // 4 + 1, W // 4 + 1))[:H, :W]
+
+
+def apply_fx(sc, img, fx, t, T, local_t):
+    yy, xx = sc.yy, sc.xx
+    for f in fx:
+        if f == "lights":
+            fl = 0.8 + 0.12 * math.sin(2 * math.pi * 3 * t) + 0.08 * math.sin(2 * math.pi * 7.3 * t + 1)
+            img += sc.light[..., None] * WARM * 0.35 * (fl - 0.8) * 4
+        elif f in ("sway", "sway2"):
+            amp = 1 if f == "sway" else 2
+            off = np.round(amp * np.sin(2 * math.pi * 0.6 * t + yy[:, :1] * 0.22)).astype(int)
+            idx = np.clip(xx + off, 0, W - 1)
+            src = np.take_along_axis(img, idx[..., None].repeat(3, 2), 1)
+            srcg = np.take_along_axis(sc.green, idx, 1)
+            m = sc.green & srcg
+            img[m] = src[m]
+        elif f == "mist":
+            shift = int(t * 8) % W
+            band = np.zeros((H, W))
+            band[114:150] = sc.mist_tile
+            band = np.roll(band, shift, 1) * np.clip((yy - 110) / 30, 0, 1) * np.clip((176 - yy) / 20, 0, 1)
+            dots = (band ** 2.2) * 0.9 > sc.bayer
+            img[dots] = img[dots] * 0.75 + np.array([120, 135, 150]) * 0.25
+        elif f == "smoke":
+            for (px, py, ph) in sc.p_smoke:
+                y = int((1 - ((py + t * 0.08 + ph) % 1)) * H * 0.8)
+                x = int(px * W + 2 * math.sin(t * 2 + ph * 6))
+                if 0 <= x < W and 0 <= y < H:
+                    img[y, x] = img[y, x] * 0.5 + np.array([190, 190, 185]) * 0.5
+        elif f == "dust":
+            for (px, py, ph) in sc.p_dust:
+                x = int((px * W + t * 3) % W)
+                y = int((py * H + 4 * math.sin(t + ph * 6)) % H)
+                if (t * 2 + ph) % 1 > 0.3:
+                    img[y, x] = img[y, x] * 0.6 + np.array([220, 210, 180]) * 0.4
+        elif f == "drip":
+            for (px, ph) in sc.p_drip:
+                x = int(px * W)
+                y = int(((t * 0.9 + ph) % 1) * H)
+                img[y:y + 2, x] = img[y:y + 2, x] * 0.4 + np.array([170, 200, 230]) * 0.6
+        elif f in ("ripple", "ripple3"):
+            cx, cy = W / 2, H / 2
+            n = 1 if f == "ripple" else 3
+            for k in range(n):
+                start = T * (0.25 + 0.2 * k) if n == 3 else T * 0.5
+                age = local_t - start
+                if 0 < age < 1.6:
+                    rad = 4 + age * 30
+                    ring = np.abs(np.hypot(xx - cx, (yy - cy) * 1.4) - rad) < 0.8
+                    fade = 1 - age / 1.6
+                    img[ring] = img[ring] * (1 - 0.45 * fade) + np.array([150, 180, 210]) * 0.45 * fade
+        elif f == "glint":
+            ys, xs = np.nonzero(sc.bright)
+            if len(ys):
+                r = np.random.default_rng(int(t * 4))
+                for i in r.choice(len(ys), min(6, len(ys)), replace=False):
+                    img[ys[i], xs[i]] = [255, 255, 235]
+        elif f == "cold":
+            g = img.mean(axis=2, keepdims=True)
+            img[:] = (img * 0.55 + g * 0.45) * np.array([0.82, 0.95, 1.18])
+        elif f == "grain":
+            img += np.random.default_rng(int(t * 12)).normal(0, 6, img.shape)
+        elif f == "dim":
+            img *= max(0.25, 1 - 0.6 * local_t / T)
+    return img
+
+
+def shake_offset(t):
+    return int(round(2 * math.sin(t * 90))), int(round(1 * math.cos(t * 70)))
+
+
+def draw_box(d, x0, y0, x1, y1):
+    d.rectangle([x0, y0, x1, y1], fill=(18, 22, 40))
+    d.rectangle([x0, y0, x1, y1], outline=(230, 220, 190), width=3)
+    d.rectangle([x0 + 6, y0 + 6, x1 - 6, y1 - 6], outline=(110, 100, 80), width=2)
+
+
+def wrap(text, f, maxw, d):
+    words, lines, cur = text.split(), [], ""
+    for w_ in words:
+        test = (cur + " " + w_).strip()
+        if d.textlength(test, font=f) <= maxw:
+            cur = test
+        else:
+            lines.append(cur)
+            cur = w_
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def overlay(frame, e, local_t, T):
+    im = Image.fromarray(frame)
+    d = ImageDraw.Draw(im)
+    cps = CFG.get("text_chars_per_sec", 30)
+    if e.get("dialog"):
+        name, text = e["dialog"]
+        shown = text[: int(local_t * cps)]
+        f, fn = font(24), font(22)
+        draw_box(d, 40, 380, OW - 40, OH - 24)
+        d.rectangle([60, 360, 60 + d.textlength(name, font=fn) + 30, 396], fill=(120, 40, 30), outline=(230, 220, 190), width=2)
+        d.text((75, 365), name, font=fn, fill=(255, 235, 200))
+        for i, line in enumerate(wrap(shown, f, OW - 140, d)[:3]):
+            d.text((70, 410 + i * 34), line, font=f, fill=(245, 240, 225))
+    if e.get("clue") and local_t > 0.4:
+        f = font(22)
+        txt = "MANH MỐI MỚI: " + e["clue"]
+        wdt = d.textlength(txt, font=f) + 50
+        slide = min(1, (local_t - 0.4) / 0.25)
+        x0 = int(OW - wdt * slide - 20)
+        draw_box(d, x0, 24, x0 + wdt, 74)
+        d.text((x0 + 25, 36), txt, font=f, fill=(255, 220, 120))
+    return np.array(im)
+
+
+def ui_frame(e, local_t):
+    u = e["ui"]
+    im = Image.new("RGB", (OW, OH), (10, 12, 22))
+    d = ImageDraw.Draw(im)
+    cps = CFG.get("text_chars_per_sec", 30)
+    if u["style"] == "title":
+        ft, fs = font(64), font(30)
+        tw = d.textlength(u["title"], font=ft)
+        d.text(((OW - tw) / 2, 190), u["title"], font=ft, fill=(230, 60, 50))
+        sub = u.get("sub", "")[: int(max(0, local_t - 0.6) * cps)]
+        sw = d.textlength(u.get("sub", ""), font=fs)
+        d.text(((OW - sw) / 2, 290), sub, font=fs, fill=(235, 225, 200))
+    else:
+        draw_box(d, 60, 50, OW - 60, OH - 50)
+        ft, fl = font(40 if u["style"] != "end" else 36), font(24 if u["style"] != "end" else 20)
+        tw = d.textlength(u["title"], font=ft)
+        d.text(((OW - tw) / 2, 90), u["title"], font=ft, fill=(255, 210, 110) if u["style"] != "end" else (230, 60, 50))
+        budget = int(local_t * cps)
+        y = 180
+        for line in u.get("lines", []):
+            shown = line[: max(0, budget)]
+            budget -= len(line)
+            for sub in wrap(shown, fl, OW - 200, d) if shown else []:
+                d.text((100, y), sub, font=fl, fill=(240, 235, 220))
+                y += 38
+            y += 14
+    return np.array(im)
+
+
+def render(e, fps, out):
+    T = float(e["duration"])
+    n = max(1, int(round(T * fps)))
+    seq = e.get("seq", [])
+    scenes = []
+    if "ui" not in e:
+        acc = 0
+        for k, (img_id, frac) in enumerate(seq):
+            scenes.append((acc, acc + frac, Scene(load(img_id), seed=zlib.crc32(img_id.encode()) % 1000)))
+            acc += frac
+    cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{OW}x{OH}", "-r", str(fps), "-i", "-",
+           "-vf", "scale=1920:1080:flags=neighbor", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", "-r", "24", str(out)]
+    p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    fx = e.get("fx", [])
+    for i in range(n):
+        lt = i / fps
+        if "ui" in e:
+            frame = ui_frame(e, lt)
+        else:
+            u = lt / T
+            idx = next((k for k, (a, b, _) in enumerate(scenes) if a <= u < b), len(scenes) - 1)
+            a, b, sc = scenes[idx]
+            img = apply_fx(sc, sc.base.copy(), fx, lt, T, lt)
+            dx = dy = 0
+            if "shake" in fx and lt < 0.4:
+                dx, dy = shake_offset(lt)
+            if "shake_cut" in fx and idx > 0 and 0 <= (u - a) * T < 0.4:
+                dx, dy = shake_offset(lt)
+            if dx or dy:
+                img = np.roll(np.roll(img, dx, 1), dy, 0)
+            small = np.clip(img, 0, 255).astype(np.uint8)
+            frame = np.array(Image.fromarray(small).resize((OW, OH), Image.NEAREST))
+            frame = overlay(frame, e, lt, T)
+        if e.get("fade_in") and lt < 0.5:
+            frame = (frame * (lt / 0.5)).astype(np.uint8)
+        p.stdin.write(frame.astype(np.uint8).tobytes())
+    p.stdin.close()
+    p.wait()
+
+
+def roughcut(spec, clips):
+    lst = ROOT / "out/clips/list.txt"
+    lst.write_text("".join(f"file '{c.name}'\n" for c in clips), encoding="utf-8")
+    video = ROOT / "out/_video_only.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(video)], check=True)
+    out = ROOT / "out/roughcut_ep01.mp4"
+    audio = ROOT / CFG.get("narration", "audio/narration.mp3")
+    if audio.exists():
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-i", str(audio), "-map", "0:v", "-map", "1:a",
+                        "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", str(out)], check=True)
+        video.unlink()
+    else:
+        video.rename(out)
+    print("Bản dựng nháp:", out)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--effects", default="effects_ep01.json")
+    ap.add_argument("--scenes")
+    ap.add_argument("--force", action="store_true")
+    ap.add_argument("--roughcut", action="store_true")
+    a = ap.parse_args()
+    spec = json.load(open(ROOT / a.effects, encoding="utf-8"))
+    fps = spec.get("fps", 12)
+    outdir = ROOT / "out/clips"
+    outdir.mkdir(parents=True, exist_ok=True)
+    want = {s.strip() for s in a.scenes.split(",")} if a.scenes else None
+    clips, missing = [], []
+    for e in spec["scenes"]:
+        out = outdir / f"{e['scene']}.mp4"
+        clips.append(out)
+        if want and e["scene"] not in want:
+            continue
+        if out.exists() and not a.force and not want:
+            continue
+        try:
+            render(e, fps, out)
+            print(f"[OK] {e['scene']} ({e['duration']}s)")
+        except FileNotFoundError as err:
+            missing.append(f"{e['scene']} (thiếu ảnh {err})")
+            print(f"[BỎ QUA] {e['scene']}: thiếu ảnh {err}")
+    if missing:
+        print(f"\n{len(missing)} cảnh chưa dựng được vì thiếu ảnh.")
+    if a.roughcut:
+        have = [c for c in clips if c.exists()]
+        if len(have) < len(clips):
+            print(f"Cảnh báo: mới có {len(have)}/{len(clips)} clip; bản nháp sẽ thiếu các cảnh chưa dựng.")
+        roughcut(spec, have)
+
+
+if __name__ == "__main__":
+    main()

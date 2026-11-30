@@ -1,0 +1,19 @@
+{
+  "provider": "shopaikey_native",
+  "shopaikey": {
+    "base_url": "https://api.shopaikey.com",
+    "key_env": "SHOPAIKEY_API_KEY",
+    "native_model": "gemini-nano-banana-2.1",
+    "rest_model": "nano-banana-2.1",
+    "image_size": "1K",
+    "timeout_sec": 300,
+    "api_version": "v1beta"
+  },
+  "image_model": "gemini-nano-banana-2.1",
+  "price_per_image_usd": 0.21,
+  "aspect_ratio": "16:9",
+  "delay_between_calls_sec": 1,
+  "remove_corner_logo": false,
+  "text_chars_per_sec": 30,
+  "narration": "audio/narration.mp3"
+}

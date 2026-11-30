@@ -1,0 +1,691 @@
+{
+ "note": "Tệp prompt tập 01. Thứ tự chạy: assets trước, rồi scenes theo số cảnh. 'base' = ảnh được chỉnh sửa (đặt đầu tiên), 'refs' = ảnh tham chiếu thêm, 'chars' = bảng nhân vật đính kèm để giữ nhất quán.",
+ "roles": {
+  "KHANG": "the tall thin man",
+  "LANH": "the small young woman",
+  "THAY_TU": "the old man in the black robe",
+  "BA_NHAN": "the old woman in the headscarf",
+  "ONG_DUC": "the heavy police officer",
+  "HON": "the stocky man",
+  "MEN": "the village woman",
+  "TAO": "the young farmhand",
+  "TOAN": "the unshaven man",
+  "NGAN": "the ghost girl"
+ },
+ "assets": [
+  {
+   "id": "CHAR_HON",
+   "kind": "char",
+   "prompt": "Authentic retro 16-bit pixel art character sheet, Vietnamese folk horror detective RPG, chunky visible square pixels, strict pixel grid, limited 32-color palette, hard pixel edges, flat color clusters, simple sprite, minimal facial details, muted earthy colors. Vietnamese man 50, stocky, slicked-back black hair, white short-sleeve shirt tucked into dark trousers, gold wristwatch, brown leather sandals, smug smile. Front, side and back views standing in a row, full body, plain grey background, no anti-aliasing, no smooth gradients, no photorealism, no 3D, no text, no watermark."
+  },
+  {
+   "id": "CHAR_MEN",
+   "kind": "char",
+   "prompt": "Authentic retro 16-bit pixel art character sheet, Vietnamese folk horror detective RPG, chunky visible square pixels, strict pixel grid, limited 32-color palette, hard pixel edges, flat color clusters, simple sprite, minimal facial details, muted earthy colors. Vietnamese village woman 35, thin, short black hair tied back, faded blue blouse, black trousers, plastic sandals. Front, side and back views standing in a row, full body, plain grey background, no anti-aliasing, no smooth gradients, no photorealism, no 3D, no text, no watermark."
+  },
+  {
+   "id": "CHAR_TAO",
+   "kind": "char",
+   "prompt": "Authentic retro 16-bit pixel art character sheet, Vietnamese folk horror detective RPG, chunky visible square pixels, strict pixel grid, limited 32-color palette, hard pixel edges, flat color clusters, simple sprite, minimal facial details, muted earthy colors. Vietnamese farmhand 30, lean and muscular, short messy hair, sleeveless grey undershirt, rolled-up brown trousers, barefoot. Front, side and back views standing in a row, full body, plain grey background, no anti-aliasing, no smooth gradients, no photorealism, no 3D, no text, no watermark."
+  },
+  {
+   "id": "CHAR_TOAN",
+   "kind": "char",
+   "prompt": "Authentic retro 16-bit pixel art character sheet, Vietnamese folk horror detective RPG, chunky visible square pixels, strict pixel grid, limited 32-color palette, hard pixel edges, flat color clusters, simple sprite, minimal facial details, muted earthy colors. Vietnamese man 38, unshaven, tired red eyes, dirty white undershirt, black trousers, rubber sandals. Front, side and back views standing in a row, full body, plain grey background, no anti-aliasing, no smooth gradients, no photorealism, no 3D, no text, no watermark."
+  },
+  {
+   "id": "LOC_05B",
+   "kind": "loc",
+   "base": "LOC_05",
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image: same place before dawn, deep blue pre-dawn light, thin mist over the ground, moon low and pale, lantern still lit. Keep every object in the same position. No anti-aliasing, no smooth gradients, no photorealism, no 3D, no text, no watermark."
+  },
+  {
+   "id": "LOC_05D",
+   "kind": "loc",
+   "base": "LOC_05",
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image: same place in overcast daytime, a rope cordon on wooden stakes around the well, a pile of earth and stones beside it, lantern unlit. Keep every object in the same position. No anti-aliasing, no smooth gradients, no photorealism, no 3D, no text, no watermark."
+  },
+  {
+   "id": "LOC_01A_SANG",
+   "kind": "loc",
+   "base": "LOC_01A",
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image: same house in soft early morning light, light mist in the courtyard, window lamp off. Keep every object in the same position. No anti-aliasing, no smooth gradients, no photorealism, no 3D, no text, no watermark."
+  },
+  {
+   "id": "LOC_02",
+   "kind": "loc",
+   "prompt": "Authentic retro 16-bit pixel art, Vietnamese folk horror detective RPG, native 320x180 pixel canvas aesthetic, chunky visible square pixels, strict pixel grid, limited 32-color palette, hard pixel edges, flat color clusters, light dithering, rural northern Vietnam in 1994, muted earthy colors, deep charcoal blue, moss green, dim amber lamp light, ominous restrained atmosphere, strong silhouettes, widescreen 16:9. Rural district market with rows of corrugated tin roof stalls, a haberdashery stall hung with threads, combs and mirrors, a roadside green tea stand with low wooden benches and a clay teapot, bicycles parked along the dirt path, early morning mist, empty scene with no people. No anti-aliasing, no smooth gradients, no photorealism, no 3D, no text, no watermark."
+  },
+  {
+   "id": "LOC_02_HOANGHON",
+   "kind": "loc",
+   "base": "LOC_02",
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image: same market at dusk, orange sunset light, most stalls closed, the tea stand still open. Keep every object in the same position. No anti-aliasing, no smooth gradients, no photorealism, no 3D, no text, no watermark."
+  },
+  {
+   "id": "LOC_09",
+   "kind": "loc",
+   "prompt": "Authentic retro 16-bit pixel art, Vietnamese folk horror detective RPG, native 320x180 pixel canvas aesthetic, chunky visible square pixels, strict pixel grid, limited 32-color palette, hard pixel edges, flat color clusters, light dithering, rural northern Vietnam in 1994, muted earthy colors, deep charcoal blue, moss green, dim amber lamp light, ominous restrained atmosphere, strong silhouettes, widescreen 16:9. Narrow wartime brick-lined tunnel underground, low arched ceiling, damp red clay floor with shallow water, wooden crates stacked along the walls, a small side alcove behind a bamboo screen, darkness beyond, dim light, empty scene with no people. No anti-aliasing, no smooth gradients, no photorealism, no 3D, no text, no watermark."
+  },
+  {
+   "id": "LOC_10_NGAY",
+   "kind": "loc",
+   "prompt": "Authentic retro 16-bit pixel art, Vietnamese folk horror detective RPG, native 320x180 pixel canvas aesthetic, chunky visible square pixels, strict pixel grid, limited 32-color palette, hard pixel edges, flat color clusters, light dithering, rural northern Vietnam in 1994, muted earthy colors, deep charcoal blue, moss green, dim amber lamp light, ominous restrained atmosphere, strong silhouettes, widescreen 16:9. Old abandoned agricultural cooperative warehouse at the edge of a village, long low brick building with a corrugated roof, rotten wooden double doors, a dirt path with cart tracks leading to it, bamboo around, overcast daytime, empty scene with no people. No anti-aliasing, no smooth gradients, no photorealism, no 3D, no text, no watermark."
+  },
+  {
+   "id": "LOC_10_DEM",
+   "kind": "loc",
+   "base": "LOC_10_NGAY",
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image: same place at night under moonlight, dark blue tones, no lights. Keep every object in the same position. No anti-aliasing, no smooth gradients, no photorealism, no 3D, no text, no watermark."
+  },
+  {
+   "id": "LOC_10B",
+   "kind": "loc",
+   "prompt": "Authentic retro 16-bit pixel art, Vietnamese folk horror detective RPG, native 320x180 pixel canvas aesthetic, chunky visible square pixels, strict pixel grid, limited 32-color palette, hard pixel edges, flat color clusters, light dithering, rural northern Vietnam in 1994, muted earthy colors, deep charcoal blue, moss green, dim amber lamp light, ominous restrained atmosphere, strong silhouettes, widescreen 16:9. Interior of an old cooperative warehouse, tall stacks of rice sacks, a square wooden hatch in the floor behind the sacks, thin light through gaps in the walls, empty scene with no people. No anti-aliasing, no smooth gradients, no photorealism, no 3D, no text, no watermark."
+  },
+  {
+   "id": "LOC_11_NGAY",
+   "kind": "loc",
+   "prompt": "Authentic retro 16-bit pixel art, Vietnamese folk horror detective RPG, native 320x180 pixel canvas aesthetic, chunky visible square pixels, strict pixel grid, limited 32-color palette, hard pixel edges, flat color clusters, light dithering, rural northern Vietnam in 1994, muted earthy colors, deep charcoal blue, moss green, dim amber lamp light, ominous restrained atmosphere, strong silhouettes, widescreen 16:9. Courtyard of an old northern Vietnamese communal house (dinh) with a curved tiled roof, red wooden pillars, stone steps, a big banyan tree, an incense altar in the yard, daytime, empty scene with no people. No anti-aliasing, no smooth gradients, no photorealism, no 3D, no text, no watermark."
+  },
+  {
+   "id": "LOC_11_DEM",
+   "kind": "loc",
+   "base": "LOC_11_NGAY",
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image: same courtyard at night, many candles lit on the altar, incense smoke, warm candle light. Keep every object in the same position. No anti-aliasing, no smooth gradients, no photorealism, no 3D, no text, no watermark."
+  },
+  {
+   "id": "LOC_12",
+   "kind": "loc",
+   "prompt": "Authentic retro 16-bit pixel art, Vietnamese folk horror detective RPG, native 320x180 pixel canvas aesthetic, chunky visible square pixels, strict pixel grid, limited 32-color palette, hard pixel edges, flat color clusters, light dithering, rural northern Vietnam in 1994, muted earthy colors, deep charcoal blue, moss green, dim amber lamp light, ominous restrained atmosphere, strong silhouettes, widescreen 16:9. Small thatched-roof village house at the end of a lane, mud walls, wooden doorstep, a yard with chickens, banana trees, daytime, empty scene with no people. No anti-aliasing, no smooth gradients, no photorealism, no 3D, no text, no watermark."
+  },
+  {
+   "id": "VIEW_WELL_TOP",
+   "kind": "view",
+   "prompt": "Authentic retro 16-bit pixel art, Vietnamese folk horror detective RPG, native 320x180 pixel canvas aesthetic, chunky visible square pixels, strict pixel grid, limited 32-color palette, hard pixel edges, flat color clusters, light dithering, rural northern Vietnam in 1994, muted earthy colors, deep charcoal blue, moss green, dim amber lamp light, ominous restrained atmosphere, strong silhouettes, widescreen 16:9. Top-down view into an old round stone well, mossy rim, still black water deep below reflecting a pale moon. No anti-aliasing, no smooth gradients, no photorealism, no 3D, no text, no watermark."
+  },
+  {
+   "id": "VIEW_WELL_WALL",
+   "kind": "view",
+   "prompt": "Authentic retro 16-bit pixel art, Vietnamese folk horror detective RPG, native 320x180 pixel canvas aesthetic, chunky visible square pixels, strict pixel grid, limited 32-color palette, hard pixel edges, flat color clusters, light dithering, rural northern Vietnam in 1994, muted earthy colors, deep charcoal blue, moss green, dim amber lamp light, ominous restrained atmosphere, strong silhouettes, widescreen 16:9. Inside view of an old stone well wall near the water, a dark wet band of stone with fresh green moss above the black water line. No anti-aliasing, no smooth gradients, no photorealism, no 3D, no text, no watermark."
+  },
+  {
+   "id": "VIEW_WELL_SHAFT",
+   "kind": "view",
+   "prompt": "Authentic retro 16-bit pixel art, Vietnamese folk horror detective RPG, native 320x180 pixel canvas aesthetic, chunky visible square pixels, strict pixel grid, limited 32-color palette, hard pixel edges, flat color clusters, light dithering, rural northern Vietnam in 1994, muted earthy colors, deep charcoal blue, moss green, dim amber lamp light, ominous restrained atmosphere, strong silhouettes, widescreen 16:9. Cutaway side view cross-section of a deep stone well shaft like a retro RPG map, rope hanging down, black water at the bottom, a dark opening in the wall near the water. No anti-aliasing, no smooth gradients, no photorealism, no 3D, no text, no watermark."
+  },
+  {
+   "id": "VIEW_DINH_FLOOR",
+   "kind": "view",
+   "prompt": "Authentic retro 16-bit pixel art, Vietnamese folk horror detective RPG, native 320x180 pixel canvas aesthetic, chunky visible square pixels, strict pixel grid, limited 32-color palette, hard pixel edges, flat color clusters, light dithering, rural northern Vietnam in 1994, muted earthy colors, deep charcoal blue, moss green, dim amber lamp light, ominous restrained atmosphere, strong silhouettes, widescreen 16:9. Close-up of old red brick floor tiles inside a communal house, dim light, one tile slightly raised. No anti-aliasing, no smooth gradients, no photorealism, no 3D, no text, no watermark."
+  },
+  {
+   "id": "VIEW_TRACKS",
+   "kind": "view",
+   "prompt": "Authentic retro 16-bit pixel art, Vietnamese folk horror detective RPG, native 320x180 pixel canvas aesthetic, chunky visible square pixels, strict pixel grid, limited 32-color palette, hard pixel edges, flat color clusters, light dithering, rural northern Vietnam in 1994, muted earthy colors, deep charcoal blue, moss green, dim amber lamp light, ominous restrained atmosphere, strong silhouettes, widescreen 16:9. Close-up of two deep cart wheel ruts in dark soil with scattered white rice grains. No anti-aliasing, no smooth gradients, no photorealism, no 3D, no text, no watermark."
+  },
+  {
+   "id": "VIEW_PADLOCK",
+   "kind": "view",
+   "prompt": "Authentic retro 16-bit pixel art, Vietnamese folk horror detective RPG, native 320x180 pixel canvas aesthetic, chunky visible square pixels, strict pixel grid, limited 32-color palette, hard pixel edges, flat color clusters, light dithering, rural northern Vietnam in 1994, muted earthy colors, deep charcoal blue, moss green, dim amber lamp light, ominous restrained atmosphere, strong silhouettes, widescreen 16:9. Close-up of a shiny new padlock on an old rotten wooden door, moonlight. No anti-aliasing, no smooth gradients, no photorealism, no 3D, no text, no watermark."
+  },
+  {
+   "id": "VIEW_HAT",
+   "kind": "view",
+   "prompt": "Authentic retro 16-bit pixel art, Vietnamese folk horror detective RPG, native 320x180 pixel canvas aesthetic, chunky visible square pixels, strict pixel grid, limited 32-color palette, hard pixel edges, flat color clusters, light dithering, rural northern Vietnam in 1994, muted earthy colors, deep charcoal blue, moss green, dim amber lamp light, ominous restrained atmosphere, strong silhouettes, widescreen 16:9. An old worn conical farmer's hat lying alone on a damp tunnel floor in darkness, edge of a flashlight beam. No anti-aliasing, no smooth gradients, no photorealism, no 3D, no text, no watermark."
+  },
+  {
+   "id": "VIEW_FIELD_NIGHT",
+   "kind": "view",
+   "prompt": "Authentic retro 16-bit pixel art, Vietnamese folk horror detective RPG, native 320x180 pixel canvas aesthetic, chunky visible square pixels, strict pixel grid, limited 32-color palette, hard pixel edges, flat color clusters, light dithering, rural northern Vietnam in 1994, muted earthy colors, deep charcoal blue, moss green, dim amber lamp light, ominous restrained atmosphere, strong silhouettes, widescreen 16:9. Narrow dirt path through rice paddies at night under a full moon, bamboo line in the distance, empty scene with no people. No anti-aliasing, no smooth gradients, no photorealism, no 3D, no text, no watermark."
+  },
+  {
+   "id": "FLASH_1972",
+   "kind": "view",
+   "prompt": "Authentic retro 16-bit pixel art, Vietnamese folk horror detective RPG, native 320x180 pixel canvas aesthetic, chunky visible square pixels, strict pixel grid, limited 32-color palette, hard pixel edges, flat color clusters, light dithering, rural northern Vietnam in 1994, muted earthy colors, deep charcoal blue, moss green, dim amber lamp light, ominous restrained atmosphere, strong silhouettes, widescreen 16:9. Flashback in sepia tones, villagers in 1970s clothes digging a narrow brick-lined tunnel by oil lamp light, a well shaft at the far end. No anti-aliasing, no smooth gradients, no photorealism, no 3D, no text, no watermark."
+  },
+  {
+   "id": "PROP_COIN",
+   "kind": "prop",
+   "prompt": "Authentic retro 16-bit pixel art, Vietnamese folk horror detective RPG, native 320x180 pixel canvas aesthetic, chunky visible square pixels, strict pixel grid, limited 32-color palette, hard pixel edges, flat color clusters, light dithering, rural northern Vietnam in 1994, muted earthy colors, deep charcoal blue, moss green, dim amber lamp light, ominous restrained atmosphere, strong silhouettes, widescreen 16:9. Close-up, old Vietnamese bronze coin with square hole, tied with frayed red thread, on wet dark soil. No anti-aliasing, no smooth gradients, no photorealism, no 3D, no text, no watermark."
+  },
+  {
+   "id": "PROP_BOARD",
+   "kind": "prop",
+   "prompt": "Authentic retro 16-bit pixel art, Vietnamese folk horror detective RPG, native 320x180 pixel canvas aesthetic, chunky visible square pixels, strict pixel grid, limited 32-color palette, hard pixel edges, flat color clusters, light dithering, rural northern Vietnam in 1994, muted earthy colors, deep charcoal blue, moss green, dim amber lamp light, ominous restrained atmosphere, strong silhouettes, widescreen 16:9. Close-up, cork board with pinned old photos, notes, a map, red string connecting clues, oil lamp glow. No anti-aliasing, no smooth gradients, no photorealism, no 3D, no text, no watermark."
+  },
+  {
+   "id": "PROP_DEP",
+   "kind": "prop",
+   "prompt": "Authentic retro 16-bit pixel art, Vietnamese folk horror detective RPG, native 320x180 pixel canvas aesthetic, chunky visible square pixels, strict pixel grid, limited 32-color palette, hard pixel edges, flat color clusters, light dithering, rural northern Vietnam in 1994, muted earthy colors, deep charcoal blue, moss green, dim amber lamp light, ominous restrained atmosphere, strong silhouettes, widescreen 16:9. Close-up, worn woman's plastic sandal with a broken strap lying in grass, sole caked with red clay. No anti-aliasing, no smooth gradients, no photorealism, no 3D, no text, no watermark."
+  },
+  {
+   "id": "PROP_HAIR",
+   "kind": "prop",
+   "prompt": "Authentic retro 16-bit pixel art, Vietnamese folk horror detective RPG, native 320x180 pixel canvas aesthetic, chunky visible square pixels, strict pixel grid, limited 32-color palette, hard pixel edges, flat color clusters, light dithering, rural northern Vietnam in 1994, muted earthy colors, deep charcoal blue, moss green, dim amber lamp light, ominous restrained atmosphere, strong silhouettes, widescreen 16:9. Close-up, a clump of long wet black hair caught on a mossy stone just above dark water, flashlight light. No anti-aliasing, no smooth gradients, no photorealism, no 3D, no text, no watermark."
+  },
+  {
+   "id": "PROP_PHOTOS",
+   "kind": "prop",
+   "prompt": "Authentic retro 16-bit pixel art, Vietnamese folk horror detective RPG, native 320x180 pixel canvas aesthetic, chunky visible square pixels, strict pixel grid, limited 32-color palette, hard pixel edges, flat color clusters, light dithering, rural northern Vietnam in 1994, muted earthy colors, deep charcoal blue, moss green, dim amber lamp light, ominous restrained atmosphere, strong silhouettes, widescreen 16:9. Three faded black-and-white ID photos pinned side by side on a cork board: an old man, a young farmhand, a woman with short hair. No anti-aliasing, no smooth gradients, no photorealism, no 3D, no text, no watermark."
+  }
+ ],
+ "scenes": [
+  {
+   "id": "S01",
+   "kind": "scene",
+   "base": "LOC_05B",
+   "refs": [],
+   "chars": [
+    "MEN"
+   ],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add the characters into it. The village woman has short black hair tied back and wears a faded blue blouse and black trousers. The village woman walks toward the well carrying two tin buckets on a bamboo shoulder pole, far side view, pre-dawn blue mist. Light falls on their clothes so the colors stay visible. Keep the background and lighting completely unchanged. Do not add anything that is not described here. No text, no watermark. No long hair on the village woman."
+  },
+  {
+   "id": "S02",
+   "kind": "scene",
+   "base": "LOC_05B",
+   "refs": [],
+   "chars": [
+    "MEN"
+   ],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add the characters into it. The village woman has short black hair tied back and wears a faded blue blouse and black trousers. Close-up of the well rim: the village woman's hands lower a rope and a wooden bucket into the dark well. Light falls on their clothes so the colors stay visible. Keep the background and lighting completely unchanged. Do not add anything that is not described here. No text, no watermark. No long hair on the village woman."
+  },
+  {
+   "id": "S02_end",
+   "kind": "scene",
+   "base": "S02",
+   "refs": [],
+   "chars": [
+    "MEN"
+   ],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image with one change only: the wooden bucket has disappeared down into the dark well; only the rope hangs taut over the rim, her hands still holding it. Everything else stays exactly the same. No text, no watermark."
+  },
+  {
+   "id": "S03",
+   "kind": "scene",
+   "base": "LOC_05B",
+   "refs": [],
+   "chars": [],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image: No people. Two tin buckets lie tipped over beside the well, a bamboo shoulder pole on the ground, a rope hangs over the rim. Keep everything else unchanged. No text, no watermark."
+  },
+  {
+   "id": "S07",
+   "kind": "scene",
+   "base": "LOC_01B",
+   "refs": [],
+   "chars": [
+    "KHANG"
+   ],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add the characters into it. The tall thin man wears a light olive green army shirt with rolled sleeves, light khaki trousers and black rubber sandals. The tall thin man stands in front of the cork board with his back to the camera, holding his brown notebook, soft morning light from the window. Light falls on their clothes so the colors stay visible. Keep the background and lighting completely unchanged. Do not add anything that is not described here. No text, no watermark. No jacket, no coat, no dark clothes on the tall man."
+  },
+  {
+   "id": "S09",
+   "kind": "scene",
+   "base": "LOC_01A_SANG",
+   "refs": [],
+   "chars": [
+    "KHANG",
+    "BA_NHAN"
+   ],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add the characters into it. The tall thin man wears a light olive green army shirt with rolled sleeves, light khaki trousers and black rubber sandals. The old woman wears a dark headscarf tied under her chin, a brown peasant blouse and black trousers. The old woman stands at the open wooden door talking to the tall thin man, who stands on the doorstep facing her. Light falls on their clothes so the colors stay visible. Keep the background and lighting completely unchanged. Do not add anything that is not described here. No text, no watermark. No jacket, no coat, no dark clothes on the tall man."
+  },
+  {
+   "id": "S10",
+   "kind": "scene",
+   "base": "S09",
+   "refs": [],
+   "chars": [
+    "LANH"
+   ],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image with one change only. The small young woman has a long single black braid and wears a light brown blouse, black trousers and a silver bracelet on her right wrist. Add the small young woman pushing an old bicycle loaded with bundles of goods into the courtyard behind the old woman. Everything else stays exactly the same. No purple, no dress, no skirt on the young woman. No text, no watermark."
+  },
+  {
+   "id": "S11",
+   "kind": "scene",
+   "base": null,
+   "refs": [],
+   "chars": [
+    "LANH"
+   ],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. The small young woman has a long single black braid and wears a light brown blouse, black trousers and a silver bracelet on her right wrist. Close-up of the small young woman's hands: her left hand rests on the silver bracelet on her right wrist, her face lowered, dim warm light. No purple, no dress, no skirt on the young woman. No text, no watermark."
+  },
+  {
+   "id": "S11_b",
+   "kind": "scene",
+   "base": "S11",
+   "refs": [],
+   "chars": [
+    "LANH"
+   ],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image with one change only: her fingers are now turning the silver bracelet around her wrist. Everything else stays exactly the same. No text, no watermark."
+  },
+  {
+   "id": "S13",
+   "kind": "scene",
+   "base": "LOC_05D",
+   "refs": [],
+   "chars": [],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image: Add small villager silhouettes gathered at a distance outside the rope cordon. No main characters. Keep everything else unchanged. No text, no watermark."
+  },
+  {
+   "id": "S14",
+   "kind": "scene",
+   "base": "LOC_05D",
+   "refs": [],
+   "chars": [
+    "KHANG",
+    "LANH"
+   ],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add the characters into it. The tall thin man wears a light olive green army shirt with rolled sleeves, light khaki trousers and black rubber sandals. The small young woman has a long single black braid and wears a light brown blouse, black trousers and a silver bracelet on her right wrist. The tall thin man has just stopped his old Honda Cub near the gate; the small young woman stops her bicycle behind him. Light falls on their clothes so the colors stay visible. Keep the background and lighting completely unchanged. Do not add anything that is not described here. No text, no watermark. No jacket, no coat, no dark clothes on the tall man. No purple, no dress, no skirt on the young woman."
+  },
+  {
+   "id": "S15",
+   "kind": "scene",
+   "base": "LOC_05D",
+   "refs": [],
+   "chars": [
+    "THAY_TU"
+   ],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add the characters into it. The old man wears a long black ao the robe, a black khan xep turban, and has a thin white beard. The old man stands beside a small table with a ritual tray next to the well, holding burning incense sticks. Light falls on their clothes so the colors stay visible. Keep the background and lighting completely unchanged. Do not add anything that is not described here. No text, no watermark. "
+  },
+  {
+   "id": "S16",
+   "kind": "scene",
+   "base": "S15",
+   "refs": [
+    "PROP_COIN"
+   ],
+   "chars": [],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image: Close-up of the ritual tray: fruit, an incense bowl, paper offerings, and an old bronze coin tied with red thread half hidden under the paper. Keep everything else unchanged. No text, no watermark."
+  },
+  {
+   "id": "S17",
+   "kind": "scene",
+   "base": "LOC_05D",
+   "refs": [],
+   "chars": [
+    "HON"
+   ],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add the characters into it. The stocky man wears a white short-sleeve shirt tucked into dark trousers, a gold wristwatch and brown leather sandals, with slicked-back hair. The stocky man sits on a plum-red Honda Dream motorbike, stopped beside the crowd near the well. Light falls on their clothes so the colors stay visible. Keep the background and lighting completely unchanged. Do not add anything that is not described here. No text, no watermark. "
+  },
+  {
+   "id": "S18",
+   "kind": "scene",
+   "base": "S15",
+   "refs": [],
+   "chars": [
+    "HON"
+   ],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image with one change only. The stocky man wears a white short-sleeve shirt tucked into dark trousers, a gold wristwatch and brown leather sandals, with slicked-back hair. Add the stocky man placing a thick stack of banknotes on the ritual tray in front of the old man. Everything else stays exactly the same. No text, no watermark."
+  },
+  {
+   "id": "S19",
+   "kind": "scene",
+   "base": "LOC_05D",
+   "refs": [],
+   "chars": [
+    "KHANG"
+   ],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add the characters into it. The tall thin man wears a light olive green army shirt with rolled sleeves, light khaki trousers and black rubber sandals. The tall thin man bends over the well rim looking down into it, one hand on the stone. Light falls on their clothes so the colors stay visible. Keep the background and lighting completely unchanged. Do not add anything that is not described here. No text, no watermark. No jacket, no coat, no dark clothes on the tall man."
+  },
+  {
+   "id": "S21",
+   "kind": "scene",
+   "base": "LOC_05D",
+   "refs": [],
+   "chars": [
+    "LANH"
+   ],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add the characters into it. The small young woman has a long single black braid and wears a light brown blouse, black trousers and a silver bracelet on her right wrist. The small young woman stands frozen a few steps behind the well, holding her conical hat in both hands, colors slightly cooler. Light falls on their clothes so the colors stay visible. Keep the background and lighting completely unchanged. Do not add anything that is not described here. No text, no watermark. No purple, no dress, no skirt on the young woman."
+  },
+  {
+   "id": "S23",
+   "kind": "scene",
+   "base": "S21",
+   "refs": [],
+   "chars": [],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image with one change only. Add an elderly village woman in dark clothes leaning toward the young woman and whispering behind her hand. Everything else stays exactly the same. No text, no watermark."
+  },
+  {
+   "id": "S26",
+   "kind": "scene",
+   "base": "LOC_11_NGAY",
+   "refs": [],
+   "chars": [
+    "KHANG"
+   ],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add the characters into it. The tall thin man wears a light olive green army shirt with rolled sleeves, light khaki trousers and black rubber sandals. The tall thin man listens to an elderly widow in a dark headscarf sitting on the stone steps of the communal house yard. Light falls on their clothes so the colors stay visible. Keep the background and lighting completely unchanged. Do not add anything that is not described here. No text, no watermark. No jacket, no coat, no dark clothes on the tall man."
+  },
+  {
+   "id": "S28",
+   "kind": "scene",
+   "base": "LOC_12",
+   "refs": [],
+   "chars": [
+    "TOAN",
+    "KHANG"
+   ],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add the characters into it. The unshaven man wears a dirty white undershirt and black trousers. The tall thin man wears a light olive green army shirt with rolled sleeves, light khaki trousers and black rubber sandals. The unshaven man sits slumped on the doorstep with a rice wine bottle beside him; the tall thin man stands in front of him. Light falls on their clothes so the colors stay visible. Keep the background and lighting completely unchanged. Do not add anything that is not described here. No text, no watermark. No jacket, no coat, no dark clothes on the tall man."
+  },
+  {
+   "id": "S30",
+   "kind": "scene",
+   "base": "LOC_05D",
+   "refs": [],
+   "chars": [
+    "LANH"
+   ],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add the characters into it. The small young woman has a long single black braid and wears a light brown blouse, black trousers and a silver bracelet on her right wrist. The small young woman walks along the dirt path behind the bamboo grove. Light falls on their clothes so the colors stay visible. Keep the background and lighting completely unchanged. Do not add anything that is not described here. No text, no watermark. No purple, no dress, no skirt on the young woman."
+  },
+  {
+   "id": "S30_b",
+   "kind": "scene",
+   "base": "S30",
+   "refs": [],
+   "chars": [
+    "LANH"
+   ],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image with one change only: the small young woman now crouches down on the path, looking at something in the grass. Everything else stays exactly the same. No text, no watermark."
+  },
+  {
+   "id": "S32",
+   "kind": "scene",
+   "base": "LOC_10_NGAY",
+   "refs": [],
+   "chars": [
+    "KHANG"
+   ],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add the characters into it. The tall thin man wears a light olive green army shirt with rolled sleeves, light khaki trousers and black rubber sandals. The tall thin man crouches on the dirt path in the foreground, studying two deep cart wheel tracks, the old warehouse in the distance. Light falls on their clothes so the colors stay visible. Keep the background and lighting completely unchanged. Do not add anything that is not described here. No text, no watermark. No jacket, no coat, no dark clothes on the tall man."
+  },
+  {
+   "id": "S34",
+   "kind": "scene",
+   "base": "LOC_10_NGAY",
+   "refs": [],
+   "chars": [],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image: No people. Add a shiny new padlock on the rotten wooden door and a plum-red Honda Dream motorbike parked outside. Keep everything else unchanged. No text, no watermark."
+  },
+  {
+   "id": "S35",
+   "kind": "scene",
+   "base": "LOC_02",
+   "refs": [],
+   "chars": [
+    "BA_NHAN",
+    "KHANG"
+   ],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add the characters into it. The old woman wears a dark headscarf tied under her chin, a brown peasant blouse and black trousers. The tall thin man wears a light olive green army shirt with rolled sleeves, light khaki trousers and black rubber sandals. Late afternoon at the roadside tea stand: the old woman pours tea from a clay teapot; the tall thin man sits on a low wooden bench. Light falls on their clothes so the colors stay visible. Keep the background and lighting completely unchanged. Do not add anything that is not described here. No text, no watermark. No jacket, no coat, no dark clothes on the tall man."
+  },
+  {
+   "id": "S35_b",
+   "kind": "scene",
+   "base": "S35",
+   "refs": [],
+   "chars": [
+    "LANH"
+   ],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add one character. The small young woman has a long single black braid and wears a light brown blouse, black trousers and a silver bracelet on her right wrist. She sits on the low wooden bench beside the tall thin man, holding a tea cup. Keep everything else exactly the same. No text, no watermark. No purple, no dress, no skirt on the young woman."
+  },
+  {
+   "id": "S37",
+   "kind": "scene",
+   "base": "LOC_10_DEM",
+   "refs": [],
+   "chars": [
+    "KHANG"
+   ],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add the characters into it. The tall thin man wears a light olive green army shirt with rolled sleeves, light khaki trousers and black rubber sandals. The tall thin man crouches beside the warehouse door at night. Light falls on their clothes so the colors stay visible. Keep the background and lighting completely unchanged. Do not add anything that is not described here. No text, no watermark. No jacket, no coat, no dark clothes on the tall man."
+  },
+  {
+   "id": "S40",
+   "kind": "scene",
+   "base": "S37",
+   "refs": [],
+   "chars": [],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image with one change only: the man is gone; bright flashlight beams now sweep across the warehouse wall and door. Everything else stays exactly the same. No text, no watermark."
+  },
+  {
+   "id": "S41",
+   "kind": "scene",
+   "base": "VIEW_FIELD_NIGHT",
+   "refs": [],
+   "chars": [
+    "KHANG"
+   ],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. The tall thin man wears a light olive green army shirt with rolled sleeves, light khaki trousers and black rubber sandals. The tall thin man pushes his old Honda Cub along a moonlit rice field path, on the left side of the frame. No jacket, no coat, no dark clothes on the tall man. No text, no watermark."
+  },
+  {
+   "id": "S41_end",
+   "kind": "scene",
+   "base": "S41",
+   "refs": [],
+   "chars": [
+    "KHANG"
+   ],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image with one change only: the man pushing the motorbike is now on the right side of the frame. Everything else stays exactly the same. No text, no watermark."
+  },
+  {
+   "id": "S42",
+   "kind": "scene",
+   "base": "LOC_05D",
+   "refs": [],
+   "chars": [
+    "HON",
+    "KHANG"
+   ],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add the characters into it. The stocky man wears a white short-sleeve shirt tucked into dark trousers, a gold wristwatch and brown leather sandals, with slicked-back hair. The tall thin man wears a light olive green army shirt with rolled sleeves, light khaki trousers and black rubber sandals. Morning: the stocky man sits on his plum-red Honda Dream, smiling and talking to the tall thin man, who stands with arms crossed. Light falls on their clothes so the colors stay visible. Keep the background and lighting completely unchanged. Do not add anything that is not described here. No text, no watermark. No jacket, no coat, no dark clothes on the tall man."
+  },
+  {
+   "id": "S43",
+   "kind": "scene",
+   "base": "LOC_02_HOANGHON",
+   "refs": [],
+   "chars": [
+    "KHANG",
+    "BA_NHAN"
+   ],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add the characters into it. The tall thin man wears a light olive green army shirt with rolled sleeves, light khaki trousers and black rubber sandals. The old woman wears a dark headscarf tied under her chin, a brown peasant blouse and black trousers. The tall thin man hands a folded piece of paper to the old woman in the orange dusk light. Light falls on their clothes so the colors stay visible. Keep the background and lighting completely unchanged. Do not add anything that is not described here. No text, no watermark. No jacket, no coat, no dark clothes on the tall man."
+  },
+  {
+   "id": "S44",
+   "kind": "scene",
+   "base": "LOC_11_DEM",
+   "refs": [],
+   "chars": [
+    "THAY_TU"
+   ],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add the characters into it. The old man wears a long black ao the robe, a black khan xep turban, and has a thin white beard. Night ritual: the old man chants before an altar with candles, many villager silhouettes kneeling behind him. Light falls on their clothes so the colors stay visible. Keep the background and lighting completely unchanged. Do not add anything that is not described here. No text, no watermark. "
+  },
+  {
+   "id": "S45",
+   "kind": "scene",
+   "base": "LOC_05",
+   "refs": [],
+   "chars": [
+    "KHANG",
+    "LANH"
+   ],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add the characters into it. The tall thin man wears a light olive green army shirt with rolled sleeves, light khaki trousers and black rubber sandals. The small young woman has a long single black braid and wears a light brown blouse, black trousers and a silver bracelet on her right wrist. Empty well yard under the full moon: the tall thin man ties a rope around a bamboo trunk; the small young woman holds the other end of the rope. Light falls on their clothes so the colors stay visible. Keep the background and lighting completely unchanged. Do not add anything that is not described here. No text, no watermark. No jacket, no coat, no dark clothes on the tall man. No purple, no dress, no skirt on the young woman."
+  },
+  {
+   "id": "S45_b",
+   "kind": "scene",
+   "base": "S45",
+   "refs": [],
+   "chars": [
+    "KHANG",
+    "LANH"
+   ],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image with one change only: the tall thin man now sits on the well rim with his legs inside the well, gripping the rope, ready to climb down; the woman still holds the rope. Everything else stays exactly the same. No text, no watermark."
+  },
+  {
+   "id": "S47",
+   "kind": "scene",
+   "base": "VIEW_WELL_SHAFT",
+   "refs": [],
+   "chars": [
+    "KHANG"
+   ],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add the characters into it. The tall thin man wears a light olive green army shirt with rolled sleeves, light khaki trousers and black rubber sandals. The tall thin man hangs on the rope near the top of the well shaft, a flashlight in his mouth. Light falls on their clothes so the colors stay visible. Keep the background and lighting completely unchanged. Do not add anything that is not described here. No text, no watermark. No jacket, no coat, no dark clothes on the tall man."
+  },
+  {
+   "id": "S47_end",
+   "kind": "scene",
+   "base": "S47",
+   "refs": [],
+   "chars": [
+    "KHANG"
+   ],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image with one change only: the man is now near the bottom of the shaft, just above the black water, beside the dark opening in the wall. Everything else stays exactly the same. No text, no watermark."
+  },
+  {
+   "id": "S48",
+   "kind": "scene",
+   "base": "VIEW_WELL_WALL",
+   "refs": [],
+   "chars": [],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image: A flashlight beam reveals a dark opening in the well wall just above the water, braced with fresh pale wood planks. Keep everything else unchanged. No text, no watermark."
+  },
+  {
+   "id": "S50",
+   "kind": "scene",
+   "base": "LOC_09",
+   "refs": [],
+   "chars": [
+    "KHANG"
+   ],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add the characters into it. The tall thin man wears a light olive green army shirt with rolled sleeves, light khaki trousers and black rubber sandals. The tall thin man stands in the tunnel holding a flashlight; some crates are opened, showing cigarette cartons and fabric rolls. Light falls on their clothes so the colors stay visible. Keep the background and lighting completely unchanged. Do not add anything that is not described here. No text, no watermark. No jacket, no coat, no dark clothes on the tall man."
+  },
+  {
+   "id": "S51",
+   "kind": "scene",
+   "base": "LOC_05",
+   "refs": [],
+   "chars": [
+    "LANH"
+   ],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add the characters into it. The small young woman has a long single black braid and wears a light brown blouse, black trousers and a silver bracelet on her right wrist. The small young woman leans over the well rim holding the rope, looking down, cold blue light reflecting on her face from below. Light falls on their clothes so the colors stay visible. Keep the background and lighting completely unchanged. Do not add anything that is not described here. No text, no watermark. No purple, no dress, no skirt on the young woman."
+  },
+  {
+   "id": "S52",
+   "kind": "scene",
+   "base": "S51",
+   "refs": [],
+   "chars": [],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image with one change only. She cups one hand around her mouth and shouts down into the well. Everything else stays exactly the same. No text, no watermark."
+  },
+  {
+   "id": "S53",
+   "kind": "scene",
+   "base": "LOC_09",
+   "refs": [],
+   "chars": [
+    "MEN",
+    "TAO"
+   ],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add the characters into it. The village woman has short black hair tied back and wears a faded blue blouse and black trousers. The young farmhand wears a sleeveless grey undershirt and rolled-up brown trousers, barefoot. Behind a bamboo screen in a small earthen alcove, the village woman and the young farmhand sit tied up with cloth gags, squinting at a flashlight beam coming from the left. Light falls on their clothes so the colors stay visible. Keep the background and lighting completely unchanged. Do not add anything that is not described here. No text, no watermark. No long hair on the village woman."
+  },
+  {
+   "id": "S55",
+   "kind": "scene",
+   "base": "LOC_09",
+   "refs": [],
+   "chars": [
+    "HON"
+   ],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add the characters into it. The stocky man wears a white short-sleeve shirt tucked into dark trousers, a gold wristwatch and brown leather sandals, with slicked-back hair. The stocky man stands in the tunnel holding a flashlight, two men in dark clothes behind him shown only as dark silhouettes. Light falls on their clothes so the colors stay visible. Keep the background and lighting completely unchanged. Do not add anything that is not described here. No text, no watermark. "
+  },
+  {
+   "id": "S56",
+   "kind": "scene",
+   "base": "LOC_09",
+   "refs": [],
+   "chars": [
+    "KHANG",
+    "HON"
+   ],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add the characters into it. The tall thin man wears a light olive green army shirt with rolled sleeves, light khaki trousers and black rubber sandals. The stocky man wears a white short-sleeve shirt tucked into dark trousers, a gold wristwatch and brown leather sandals, with slicked-back hair. Over-the-shoulder view: the tall thin man stands guarding the alcove holding only a flashlight, facing the stocky man several steps away. Light falls on their clothes so the colors stay visible. Keep the background and lighting completely unchanged. Do not add anything that is not described here. No text, no watermark. No jacket, no coat, no dark clothes on the tall man."
+  },
+  {
+   "id": "S57",
+   "kind": "scene",
+   "base": "LOC_10_DEM",
+   "refs": [],
+   "chars": [
+    "ONG_DUC",
+    "BA_NHAN"
+   ],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add the characters into it. The heavy man wears an olive yellow 1990s police uniform with a peaked cap and black-rimmed glasses. The old woman wears a dark headscarf tied under her chin, a brown peasant blouse and black trousers. The heavy police officer stands at the warehouse door holding a flashlight, the old woman beside him pointing at the door. Light falls on their clothes so the colors stay visible. Keep the background and lighting completely unchanged. Do not add anything that is not described here. No text, no watermark. "
+  },
+  {
+   "id": "S58",
+   "kind": "scene",
+   "base": "LOC_09",
+   "refs": [],
+   "chars": [
+    "HON",
+    "ONG_DUC"
+   ],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add the characters into it. The stocky man wears a white short-sleeve shirt tucked into dark trousers, a gold wristwatch and brown leather sandals, with slicked-back hair. The heavy man wears an olive yellow 1990s police uniform with a peaked cap and black-rimmed glasses. The stocky man stands with his hands cuffed behind his back, the heavy police officer holding his arm. Light falls on their clothes so the colors stay visible. Keep the background and lighting completely unchanged. Do not add anything that is not described here. No text, no watermark. "
+  },
+  {
+   "id": "S59",
+   "kind": "scene",
+   "base": "LOC_05",
+   "refs": [],
+   "chars": [
+    "ONG_DUC",
+    "KHANG"
+   ],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add the characters into it. The heavy man wears an olive yellow 1990s police uniform with a peaked cap and black-rimmed glasses. The tall thin man wears a light olive green army shirt with rolled sleeves, light khaki trousers and black rubber sandals. By the well under the full moon, the heavy police officer puts a hand on the tall thin man's shoulder, speaking quietly. Light falls on their clothes so the colors stay visible. Keep the background and lighting completely unchanged. Do not add anything that is not described here. No text, no watermark. No jacket, no coat, no dark clothes on the tall man."
+  },
+  {
+   "id": "S60",
+   "kind": "scene",
+   "base": "LOC_05",
+   "refs": [],
+   "chars": [
+    "LANH"
+   ],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add the characters into it. The small young woman has a long single black braid and wears a light brown blouse, black trousers and a silver bracelet on her right wrist. The small young woman stands alone at the well rim at night, looking down. Light falls on their clothes so the colors stay visible. Keep the background and lighting completely unchanged. Do not add anything that is not described here. No text, no watermark. No purple, no dress, no skirt on the young woman."
+  },
+  {
+   "id": "S62",
+   "kind": "scene",
+   "base": "PROP_COIN",
+   "refs": [],
+   "chars": [],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image: The old coin is now wrapped inside a clump of wet long black hair. Keep everything else unchanged. No text, no watermark."
+  },
+  {
+   "id": "S63",
+   "kind": "scene",
+   "base": "LOC_01B",
+   "refs": [],
+   "chars": [
+    "KHANG",
+    "LANH"
+   ],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add the characters into it. The tall thin man wears a light olive green army shirt with rolled sleeves, light khaki trousers and black rubber sandals. The small young woman has a long single black braid and wears a light brown blouse, black trousers and a silver bracelet on her right wrist. The tall thin man pins a small coin onto the cork board; the small young woman stands beside him with arms folded. Light falls on their clothes so the colors stay visible. Keep the background and lighting completely unchanged. Do not add anything that is not described here. No text, no watermark. No jacket, no coat, no dark clothes on the tall man. No purple, no dress, no skirt on the young woman."
+  },
+  {
+   "id": "S64",
+   "kind": "scene",
+   "base": "PROP_BOARD",
+   "refs": [],
+   "chars": [],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image: Add an old bronze coin tied with red thread pinned in the center of the board. Keep everything else unchanged. No text, no watermark."
+  },
+  {
+   "id": "S65",
+   "kind": "scene",
+   "base": null,
+   "refs": [
+    "LOC_01A"
+   ],
+   "chars": [],
+   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Use this house as reference. Close-up of the edge of the tiled roof of this house at night, water drops falling from the tiles onto completely dry ground, clear sky. No people, no text, no watermark."
+  }
+ ]
+}

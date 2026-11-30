@@ -1,0 +1,293 @@
+"""
+Tạo ảnh cho Hồ Sơ Dị Án bằng Gemini API (Nano Banana).
+
+Ví dụ:
+  python gen_images.py --dry-run                 # xem danh sách việc và chi phí ước tính, không gọi API
+  python gen_images.py --only assets             # tạo nhân vật, địa điểm, góc cận, đạo cụ còn thiếu
+  python gen_images.py --only scenes --ids S01,S02
+  python gen_images.py --only scenes --from S13 --to S24
+  python gen_images.py --force --ids S14         # tạo lại một cảnh
+  python gen_images.py --review                  # ghép ảnh đã tạo thành bảng xem nhanh
+  python gen_images.py --list-models             # liệt kê model ảnh mà API key của bạn dùng được
+"""
+import argparse, json, os, re, sys, time, csv
+from io import BytesIO
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFont
+import shopaikey
+
+ROOT = Path(__file__).parent
+CFG = json.load(open(ROOT / "config.json", encoding="utf-8"))
+ASSET_DIRS = {"char": "assets/characters", "loc": "assets/locations", "view": "assets/views", "prop": "assets/props"}
+SEARCH = ["out/images", "assets/characters", "assets/locations", "assets/views", "assets/props"]
+
+
+def find_image(img_id):
+    for d in SEARCH:
+        p = ROOT / d / f"{img_id}.png"
+        if p.exists():
+            return p
+    return None
+
+
+def out_path(job):
+    if job["kind"] == "scene":
+        return ROOT / "out/images" / f"{job['id']}.png"
+    return ROOT / ASSET_DIRS[job["kind"]] / f"{job['id']}.png"
+
+
+def build_contents(job, roles):
+    """Ảnh gốc đặt đầu tiên, sau đó ảnh tham chiếu và bảng nhân vật; kèm câu giải thích thứ tự ảnh."""
+    images, notes = [], []
+    if job.get("base"):
+        p = find_image(job["base"])
+        if not p:
+            raise FileNotFoundError(f"thiếu ảnh gốc {job['base']}")
+        images.append(Image.open(p).convert("RGB"))
+        notes.append(f"Image {len(images)} is the scene to edit.")
+    for r in job.get("refs", []):
+        p = find_image(r)
+        if not p:
+            raise FileNotFoundError(f"thiếu ảnh tham chiếu {r}")
+        images.append(Image.open(p).convert("RGB"))
+        notes.append(f"Image {len(images)} is a reference image ({r}).")
+    for c in job.get("chars", []):
+        p = find_image(f"CHAR_{c}")
+        if not p:
+            raise FileNotFoundError(f"thiếu bảng nhân vật CHAR_{c}")
+        images.append(Image.open(p).convert("RGB"))
+        notes.append(f"Image {len(images)} is the character reference sheet of {roles.get(c, c)}; keep this character's face, body and clothes exactly consistent with it, and draw the character only once.")
+    text = (" ".join(notes) + " " if notes else "") + job["prompt"]
+    return images + [text]
+
+
+def generate(client, model, contents):
+    from google.genai import types
+    resp = client.models.generate_content(
+        model=model,
+        contents=contents,
+        config=types.GenerateContentConfig(
+            response_modalities=["IMAGE"],
+            image_config=types.ImageConfig(aspect_ratio=CFG.get("aspect_ratio", "16:9"),
+                                           image_size=CFG.get("shopaikey", {}).get("image_size", "1K")),
+        ),
+    )
+    for cand in resp.candidates or []:
+        for part in (cand.content.parts if cand.content else []) or []:
+            if getattr(part, "inline_data", None) and part.inline_data.data:
+                return Image.open(BytesIO(part.inline_data.data)).convert("RGB")
+    reason = getattr(resp, "prompt_feedback", None)
+    raise RuntimeError(f"API không trả ảnh (có thể bị bộ lọc chặn): {reason}")
+
+
+def generate_rest(model, contents, provider="shopaikey_rest"):
+    """Create one image through the selected ShopAIKey image endpoint."""
+    import base64, requests
+    c = CFG["shopaikey"]
+    key = shopaikey.credential(ROOT, CFG)
+    if not key:
+        sys.exit("Chưa cấu hình SHOPAIKEY_API_KEY (xem README).")
+    images, prompt = contents[:-1], contents[-1]
+    is_openai = provider == "shopaikey_openai"
+    limit = 4 if is_openai else shopaikey.NANO_LIMITS.get(model, 5)
+    if len(images) > limit:
+        raise ValueError(f"Model chỉ hỗ trợ tối đa {limit} ảnh tham chiếu.")
+    urls = []
+    for im in images:
+        buf = BytesIO()
+        im.save(buf, "PNG")
+        urls.append("data:image/png;base64," + base64.b64encode(buf.getvalue()).decode())
+    ratio = CFG.get("aspect_ratio", "16:9")
+    body = {"model": model, "prompt": prompt, "size": ratio, "format": "png"}
+    if not is_openai:
+        body["response_format"] = "b64_json"
+        if model != "nano-banana":
+            body["imageSize"] = c.get("image_size", "1K")
+    if urls:
+        body["image_urls"] = urls
+    route = "/images/openai/generations" if is_openai else "/images/google/generations"
+    r = requests.post(c["base_url"].rstrip("/") + route,
+                      headers={"Authorization": f"Bearer {key}"}, json=body,
+                      timeout=c.get("timeout_sec", 300), allow_redirects=False)
+    if r.status_code != 200:
+        try:
+            error = r.json().get("error", {})
+            message = error.get("message", "") if isinstance(error, dict) else ""
+        except (ValueError, AttributeError):
+            message = ""
+        if isinstance(message, str) and shopaikey.unavailable_model(message) == model:
+            raise RuntimeError(message)
+        raise RuntimeError(f"ShopAIKey trả về HTTP {r.status_code} cho model {model}.")
+    item = (r.json().get("data") or [{}])[0]
+    if item.get("b64_json"):
+        return Image.open(BytesIO(base64.b64decode(item["b64_json"]))).convert("RGB")
+    if item.get("url"):
+        download = requests.get(item["url"], timeout=120)
+        download.raise_for_status()
+        return Image.open(BytesIO(download.content)).convert("RGB")
+    raise RuntimeError("ShopAIKey không trả về ảnh.")
+
+
+def scene_num(i):
+    m = re.match(r"S(\d+)", i)
+    return int(m.group(1)) if m else -1
+
+
+def select(jobs, a):
+    sel = []
+    if a.only in ("assets", "all"):
+        sel += jobs["assets"]
+    if a.only in ("scenes", "all"):
+        sel += jobs["scenes"]
+    if a.ids:
+        want = {x.strip() for x in a.ids.split(",")}
+        sel = [j for j in sel if j["id"] in want or j["id"].split("_")[0] in want]
+    if a.from_ or a.to:
+        lo = scene_num(a.from_) if a.from_ else 0
+        hi = scene_num(a.to) if a.to else 999
+        sel = [j for j in sel if j["kind"] != "scene" or lo <= scene_num(j["id"]) <= hi]
+    return sel
+
+
+def review():
+    imgs = sorted((ROOT / "out/images").glob("S*.png"))
+    if not imgs:
+        print("Chưa có ảnh cảnh nào trong out/images")
+        return
+    tw, th, cols = 384, 216, 4
+    for page in range(0, len(imgs), 16):
+        chunk = imgs[page:page + 16]
+        rows = (len(chunk) + cols - 1) // cols
+        sheet = Image.new("RGB", (tw * cols, (th + 24) * rows), (20, 20, 24))
+        d = ImageDraw.Draw(sheet)
+        for k, p in enumerate(chunk):
+            x, y = (k % cols) * tw, (k // cols) * (th + 24)
+            sheet.paste(Image.open(p).convert("RGB").resize((tw, th)), (x, y + 24))
+            d.text((x + 6, y + 5), p.stem, fill=(240, 220, 120))
+        out = ROOT / f"out/review_{page // 16 + 1:02d}.png"
+        sheet.save(out)
+        print("Đã tạo", out)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--jobs", default="jobs_ep01.json")
+    ap.add_argument("--only", choices=["assets", "scenes", "all"], default="all")
+    ap.add_argument("--ids")
+    ap.add_argument("--from", dest="from_")
+    ap.add_argument("--to")
+    ap.add_argument("--force", action="store_true")
+    ap.add_argument("--dry-run", action="store_true")
+    default_provider, default_model = shopaikey.default_model(CFG)
+    ap.add_argument("--model", default=default_model)
+    ap.add_argument("--provider", choices=["google", "shopaikey_native", "shopaikey_rest", "shopaikey_openai"],
+                    default=default_provider)
+    ap.add_argument("--price-per-image", type=float)
+    ap.add_argument("--review", action="store_true")
+    ap.add_argument("--list-models", action="store_true")
+    a = ap.parse_args()
+
+    if a.review:
+        return review()
+
+    jobs = json.load(open(ROOT / a.jobs, encoding="utf-8"))
+    sel = select(jobs, a)
+    todo = [j for j in sel if a.force or not out_path(j).exists()]
+    price = CFG.get("price_per_image_usd", 0) if a.price_per_image is None else a.price_per_image
+    if shopaikey.price_number(price) is None:
+        ap.error("Đơn giá phải là số không âm.")
+    total = len(todo) * price
+    estimate = f"{total:.2f}" if a.price_per_image is None else f"{total:.6f}".rstrip("0").rstrip(".")
+    print(f"Model: {a.model} | Việc được chọn: {len(sel)} | Cần tạo: {len(todo)} | Ước tính: ~${estimate}")
+
+    if a.dry_run:
+        for j in todo:
+            deps = [x for x in [j.get("base")] + j.get("refs", []) + [f"CHAR_{c}" for c in j.get("chars", [])] if x]
+            missing = [x for x in deps if not find_image(x) and x not in {t["id"] for t in todo}]
+            flag = f"  <-- THIẾU: {', '.join(missing)}" if missing else ""
+            print(f"  {j['id']:<16} base={j.get('base') or '-':<14} chars={','.join(j.get('chars', [])) or '-'}{flag}")
+        return
+
+    provider = a.provider
+    client = None
+    key = None
+    if provider in ("google", "shopaikey_native"):
+        from google import genai
+        from google.genai import types
+        if provider == "google":
+            key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
+            if not key:
+                sys.exit("Chưa đặt biến môi trường GEMINI_API_KEY (xem README).")
+            client = genai.Client(api_key=key)
+        else:
+            c = CFG["shopaikey"]
+            key = shopaikey.credential(ROOT, CFG)
+            if not key:
+                sys.exit("Chưa cấu hình SHOPAIKEY_API_KEY (xem README).")
+            client = genai.Client(api_key=key, http_options=types.HttpOptions(base_url=c["base_url"], api_version=c.get("api_version", "v1beta")))
+    elif a.list_models:
+        print("Chế độ REST không hỗ trợ liệt kê model; xem danh sách tại trang Models của ShopAIKey.")
+        return
+
+    if a.list_models:
+        for m in client.models.list():
+            if "image" in m.name or "banana" in m.name:
+                print(m.name)
+        return
+
+    log = ROOT / "out/gen_log.csv"
+    if provider.startswith("shopaikey_") and not key:
+        key = shopaikey.credential(ROOT, CFG)
+    price_detail = json.dumps({"model": a.model, "unit_price": price}) if a.price_per_image is not None else ""
+    log.parent.mkdir(parents=True, exist_ok=True)
+    new_log = not log.exists()
+    with open(log, "a", newline="", encoding="utf-8") as lf:
+        w = csv.writer(lf)
+        if new_log:
+            w.writerow(["time", "id", "status", "seconds", "detail"])
+        ok = fail = 0
+        no_channel = False
+        for j in todo:
+            t0 = time.time()
+            for attempt in range(1, 4):
+                try:
+                    contents = build_contents(j, jobs.get("roles", {}))
+                    if provider in ("shopaikey_rest", "shopaikey_openai"):
+                        img = generate_rest(a.model, contents, provider)
+                    else:
+                        img = generate(client, a.model, contents)
+                    p = out_path(j)
+                    p.parent.mkdir(parents=True, exist_ok=True)
+                    img.save(p)
+                    ok += 1
+                    print(f"[OK]   {j['id']} ({time.time() - t0:.0f}s)")
+                    w.writerow([time.strftime("%F %T"), j["id"], "ok", round(time.time() - t0), price_detail])
+                    break
+                except FileNotFoundError as e:
+                    fail += 1
+                    print(f"[BỎ QUA] {j['id']}: {e}")
+                    w.writerow([time.strftime("%F %T"), j["id"], "missing", 0, str(e)])
+                    break
+                except Exception as e:
+                    message = str(e).replace(key, "[ĐÃ ẨN]") if key else str(e)
+                    no_channel = (provider.startswith("shopaikey_")
+                                  and shopaikey.unavailable_model(message) == a.model)
+                    if no_channel or attempt == 3:
+                        fail += 1
+                        print(f"[LỖI]  {j['id']}: {message}")
+                        w.writerow([time.strftime("%F %T"), j["id"], "error", round(time.time() - t0), message[:300]])
+                        break
+                    else:
+                        time.sleep(5 * attempt)
+            lf.flush()
+            if no_channel:
+                print("ShopAIKey không có kênh cho model này trong gói hiện tại. Chọn model khác thuộc gói hoặc đổi gói của key.")
+                break
+            time.sleep(CFG.get("delay_between_calls_sec", 1))
+    print(f"Xong: {ok} ảnh mới, {fail} lỗi/bỏ qua. Chạy 'python gen_images.py --review' để xem nhanh.")
+    if no_channel:
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
