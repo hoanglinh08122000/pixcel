@@ -1,0 +1,428 @@
+{
+  "note": "Nhập từ bảng prompt Flow của tập 02. Mốc dựng tạm theo bảng phân cảnh. LOC_09 trong tài liệu là LOC_CAN_EP02, LOC_10 là LOC_QUANG_MINH_EP02. Lời kể và chỉ dẫn âm thanh được lưu trong kich-ban.md.",
+  "roles": {
+    "KHANG": "the tall thin man",
+    "LANH": "the small young woman",
+    "THAY_TU": "the old man in the black robe",
+    "BA_NHAN": "the old woman in the headscarf",
+    "ONG_DUC": "the heavy police officer",
+    "HON": "the stocky man",
+    "MEN": "the village woman",
+    "TAO": "the young farmhand",
+    "TOAN": "the unshaven man",
+    "NGAN": "the ghost girl",
+    "QUE": "Quế, the slim son-in-law in a faded shirt over a white tank top",
+    "TAM": "Tâm, the sun-darkened eldest son in a grey short-sleeved shirt",
+    "BAO": "Bảo, the brother in a white shirt with a gold wristwatch",
+    "MAN": "Mận, the younger sister in a floral blouse",
+    "BA_LUU": "bà Lựu, the frail elderly widow with a white hair bun",
+    "VO_TAM": "Tâm’s wife in a brown blouse and a white mourning headband",
+    "ONG_QUANG": "ông Quang, the older portrait painter in glasses and an apron",
+    "DOG_VANG": "the yellow village dog"
+  },
+  "assets": [
+    {
+      "id": "CHAR_QUE",
+      "kind": "char",
+      "prompt": "For the existing Vietnamese folk-mystery game, generate one 16:9 16-bit pixel-art full-body character turnaround. Image 1 is a reference only for the sheet layout, solid mid-gray background, pixel size, and realistic adult game-sprite proportions. Depict an entirely different character described below. Three separated equal-height views of this same person in a single row: front, strict right-facing side, back. Align the feet and head level. Center and leave generous margins, with all feet and heads intact. Consistent face, hair, clothes and accessories across angles, neutral stance and arms comfortably down unless an item is specified. Hard visible square pixels, limited earthy palette, flat two- or three-tone shading, unsmoothed edges and dark outlines. Setting is rural northern Vietnam in 1994. No other people, scenery, labels, numbers, divisions, lettering or watermark. Hoàng Văn Quế, 42, the youngest daughter's husband and a former apprentice portrait painter. Narrow shoulders and slim build, long gentle slightly tired face, short slightly untidy black hair with a little gray at the temples. He looks modest and helpful, with an ordinary calm expression. Faded loose taupe long-sleeved collared overshirt, front open enough to reveal his plain off-white sleeveless undershirt, sleeves rolled twice, plain dark olive work trousers and worn dark rubber sandals. Tiny dull reddish-brown paint traces precisely at two nail edges, subtle at sprite scale; the rest of the hands are clean. No brush, no headdress, no dramatic or villainous styling.",
+      "refs": [
+        "CHAR_KHANG"
+      ]
+    },
+    {
+      "id": "CHAR_TAM",
+      "kind": "char",
+      "prompt": "For the existing Vietnamese folk-mystery game, generate one 16:9 16-bit pixel-art full-body character turnaround. Image 1 is a reference only for the sheet layout, solid mid-gray background, pixel size, and realistic adult game-sprite proportions. Depict an entirely different character described below. Three separated equal-height views of this same person in a single row: front, strict right-facing side, back. Align the feet and head level. Center and leave generous margins, with all feet and heads intact. Consistent face, hair, clothes and accessories across angles, neutral stance and arms comfortably down unless an item is specified. Hard visible square pixels, limited earthy palette, flat two- or three-tone shading, unsmoothed edges and dark outlines. Setting is rural northern Vietnam in 1994. No other people, scenery, labels, numbers, divisions, lettering or watermark. Lê Văn Tâm, 50, eldest son of the deceased and a northern Vietnamese farmer. Sun-darkened skin, sturdy shoulders, weathered square face, short cropped black hair with streaks of gray and a plain white mourning cloth tied around the forehead, same knot at the back. Tired, slightly reddened eyelids from lack of sleep, naturally dark irises. In a worn slate-gray short-sleeved work shirt, untucked, plain dark-brown loose trousers and simple old rubber sandals. Face serious and worried, hands unadorned. White headband and gray shirt are immediate identifiers.",
+      "refs": [
+        "CHAR_KHANG"
+      ]
+    },
+    {
+      "id": "CHAR_BAO",
+      "kind": "char",
+      "prompt": "For the existing Vietnamese folk-mystery game, generate one 16:9 16-bit pixel-art full-body character turnaround. Image 1 is a reference only for the sheet layout, solid mid-gray background, pixel size, and realistic adult game-sprite proportions. Depict an entirely different character described below. Three separated equal-height views of this same person in a single row: front, strict right-facing side, back. Align the feet and head level. Center and leave generous margins, with all feet and heads intact. Consistent face, hair, clothes and accessories across angles, neutral stance and arms comfortably down unless an item is specified. Hard visible square pixels, limited earthy palette, flat two- or three-tone shading, unsmoothed edges and dark outlines. Setting is rural northern Vietnam in 1994. No other people, scenery, labels, numbers, divisions, lettering or watermark. Lê Văn Bảo, 45, the second son and a town trader. Average trim build, angular clean-shaven Vietnamese face, short slick dark hair with a neat side part and an impatient ordinary expression. He wears a crisp white collared shirt with long sleeves rolled neatly just below the elbow, tucked into fitted charcoal-blue trousers, dark belt and plain brown town shoes. A single slim gold wristwatch on the left wrist. Distinct upright, tidy town-trader silhouette, with no jacket and no other accessories. No motorbike on the sheet.",
+      "refs": [
+        "CHAR_KHANG"
+      ]
+    },
+    {
+      "id": "CHAR_MAN",
+      "kind": "char",
+      "prompt": "For the existing Vietnamese folk-mystery game, generate one 16:9 16-bit pixel-art full-body character turnaround. Image 1 is a reference only for the sheet layout, solid mid-gray background, pixel size, and realistic adult game-sprite proportions. Depict an entirely different character described below. Three separated equal-height views of this same person in a single row: front, strict right-facing side, back. Align the feet and head level. Center and leave generous margins, with all feet and heads intact. Consistent face, hair, clothes and accessories across angles, neutral stance and arms comfortably down unless an item is specified. Hard visible square pixels, limited earthy palette, flat two- or three-tone shading, unsmoothed edges and dark outlines. Setting is rural northern Vietnam in 1994. No other people, scenery, labels, numbers, divisions, lettering or watermark. Lê Thị Mận, 38, the youngest daughter. Gentle reserved Vietnamese woman, quietly attentive round face, medium-length black hair gathered neatly at the back with a small visible dark hair clip and a plain white mourning headband. Muted dusty ochre floral-print long-sleeve blouse with small cream blossoms, loose charcoal trousers, simple low village sandals. She holds the same single cream enamel vacuum flask with a small muted red painted flower motif and a dark cap in her right hand by the handle, close to her hip, visible whenever the viewing angle permits. Period-appropriate ordinary clothing and item. No braid, no hat, no elaborate jewellery.",
+      "refs": [
+        "CHAR_MEN"
+      ]
+    },
+    {
+      "id": "CHAR_BA_LUU",
+      "kind": "char",
+      "prompt": "For the existing Vietnamese folk-mystery game, generate one 16:9 16-bit pixel-art full-body character turnaround. Image 1 is a reference only for the sheet layout, solid mid-gray background, pixel size, and realistic adult game-sprite proportions. Depict an entirely different character described below. Three separated equal-height views of this same person in a single row: front, strict right-facing side, back. Align the feet and head level. Center and leave generous margins, with all feet and heads intact. Consistent face, hair, clothes and accessories across angles, neutral stance and arms comfortably down unless an item is specified. Hard visible square pixels, limited earthy palette, flat two- or three-tone shading, unsmoothed edges and dark outlines. Setting is rural northern Vietnam in 1994. No other people, scenery, labels, numbers, divisions, lettering or watermark. Bà Lê Thị Lựu, 72, widow of cụ Cẩn. Very slim elderly northern Vietnamese woman with narrow shoulders, slightly stooped posture, weathered lined face and thin silver hair in a low bun. Restraint and frailty show in posture and soft expression, skin in natural desaturated tan. Plain brown buttoned peasant blouse, loose black trousers and old cloth slip-on shoes. A plain narrow white mourning headband, with silver hair and bun clearly visible from side and rear. Show her gently standing for this sheet. Her later scene will use the same outfit on a dark wooden bed. No cane, no bed or other props.",
+      "refs": [
+        "CHAR_MEN"
+      ]
+    },
+    {
+      "id": "CHAR_VO_TAM",
+      "kind": "char",
+      "prompt": "For the existing Vietnamese folk-mystery game, generate one 16:9 16-bit pixel-art full-body character turnaround. Image 1 is a reference only for the sheet layout, solid mid-gray background, pixel size, and realistic adult game-sprite proportions. Depict an entirely different character described below. Three separated equal-height views of this same person in a single row: front, strict right-facing side, back. Align the feet and head level. Center and leave generous margins, with all feet and heads intact. Consistent face, hair, clothes and accessories across angles, neutral stance and arms comfortably down unless an item is specified. Hard visible square pixels, limited earthy palette, flat two- or three-tone shading, unsmoothed edges and dark outlines. Setting is rural northern Vietnam in 1994. No other people, scenery, labels, numbers, divisions, lettering or watermark. Tâm's wife, 48, a middle-aged northern Vietnamese woman with a slightly square composed face, black hair gathered and tied into a low short knot, a plain white mourning cloth band across the forehead, and upright practical posture. Ungarnished dark burnt-brown long-sleeved buttoned blouse, plain loose black trousers and simple rural black sandals. Neutral concerned expression. Different silhouette from the elderly widow and the floral-dressed younger Mận. Hands empty, no braid, no candle, incense, glasses or jewellery.",
+      "refs": [
+        "CHAR_MEN"
+      ]
+    },
+    {
+      "id": "CHAR_ONG_QUANG",
+      "kind": "char",
+      "prompt": "For the existing Vietnamese folk-mystery game, generate one 16:9 16-bit pixel-art full-body character turnaround. Image 1 is a reference only for the sheet layout, solid mid-gray background, pixel size, and realistic adult game-sprite proportions. Depict an entirely different character described below. Three separated equal-height views of this same person in a single row: front, strict right-facing side, back. Align the feet and head level. Center and leave generous margins, with all feet and heads intact. Consistent face, hair, clothes and accessories across angles, neutral stance and arms comfortably down unless an item is specified. Hard visible square pixels, limited earthy palette, flat two- or three-tone shading, unsmoothed edges and dark outlines. Setting is rural northern Vietnam in 1994. No other people, scenery, labels, numbers, divisions, lettering or watermark. Ông Quang, 60, the portrait painter at the Quang Minh shop in the district town. Slightly lean mature Vietnamese man with thin neatly parted gray hair and small plain round-rimmed reading glasses low on his nose, intelligent careful expression. Muted blue-gray collar shirt with sleeves folded at the forearms under an old tan cloth work apron, tied visibly behind the waist, with a handful of discreet muted umber and slate paint specks on its front and right thigh. Loose charcoal trousers and worn plain dark sandals. No cap, no moustache, no paint tools, no cigarettes, no extra props.",
+      "refs": [
+        "CHAR_KHANG"
+      ]
+    },
+    {
+      "id": "CHAR_DOG_VANG",
+      "kind": "char",
+      "prompt": "One wide 16:9 16-bit pixel art pose sheet matching the chunk size, dark outlines and plain medium-gray backdrop of Image 1. Three nonoverlapping full-body side views of the exact same medium-small rural northern Vietnamese yellow village dog in 1994, all facing right and aligned on one ground level. Left, lying quietly, chest resting, paws forward, head lifted slightly with ears relaxed. Center, seated upright but calm. Right, standing neutrally on four feet, no running. Same slender local village-dog build, short sandy-golden coat, subtly paler chest, dark nose, alert triangular ears and the same gently upward-curved natural tail. Ordinary familiar household dog that does not bark at a familiar person. Crisp square pixels, restricted ochre-brown palette, two-tone shading, same scale in three poses. No collar or harness, no furniture, no duplicated extra tails or limbs, no labels, no border, no watermark.",
+      "refs": [
+        "CHAR_KHANG"
+      ]
+    },
+    {
+      "id": "LOC_CAN_EP02",
+      "kind": "loc",
+      "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Rural northern Vietnamese house with ancestral altar room, wooden altar with incense bowl and framed portrait, red parallel sentences, dark sap bed, brick courtyard, backyard stone well with wooden trough, woven bamboo rice bin, empty, night One coherent wide establishing view looking into the ancestral room from the brick courtyard. The altar, wood columns, old walls, and furniture establish the same home for later angles. Use a blank framed dark portrait silhouette as a placeholder, without detailed faces. No collage."
+    },
+    {
+      "id": "LOC_QUANG_MINH_EP02",
+      "kind": "loc",
+      "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Small town hand-painted portrait shop next to post office, walls full of framed portraits, easel, paint jars, ceiling fan, afternoon light, empty One wide interior shot of the same old shop with room for the artist by a table. No modern cameras."
+    },
+    {
+      "id": "PROP_ANHTHO_A",
+      "kind": "prop",
+      "prompt": "Create a reusable 16:9 prop close-up for a northern Vietnamese folk mystery set in 1994, in authentic deep-toned 16-bit pixel art. A single hand-painted Vietnamese truyền thần memorial portrait in a simple dark lacquered wood frame, viewed straight on with no tilt from the camera. The entire frame is visible, centered and occupying roughly 58% of the image width and 90% of its height, against dark subdued brown old wood, with generous clear space at the sides. Inside the frame is a dignified 78-year-old Vietnamese man, shoulders and head, front-facing, dressed in traditional black áo the and a close black layered khăn xếp headwrap. Natural elderly facial structure and a quiet solemn expression, his old cataract-clouded eyes extremely narrow and squinting, both nearly shut with only tiny muted gray slits. His mouth is closed. The hand-painted paper has exactly one clear irregular browntoned rainwater stain localized at the upper left, on the pale painted backing just inside the wooden frame above and to the left of his head. Make the stain distinct at 320×180 and keep it away from the face. Muted sepia paint, charcoal shadows, dusty neutral side lighting, crisply aligned chunky square pixels with restrained dithering. A plain reusable portrait not an altar scene. No second portrait, flowers, candles, reflected glare, supernatural glow, readable text, or signatures."
+    },
+    {
+      "id": "PROP_ANHTHO_B",
+      "kind": "prop",
+      "prompt": "Make a precise local edit of Image 1, the framed hand-painted ancestor portrait PROP_ANHTHO_A, to create the forged variant PROP_ANHTHO_B. Keep the entire same 16:9 camera, background, wooden board seams, frame position and identical pixels wherever possible. Keep the exact same elderly Vietnamese man's age, face shape, nose, cheeks, closed mouth, solemn expression, brows, gray moustache and beard, skin tone, black áo the and black khăn xếp. Change only two small regions. First paint both eyes open, with noticeably bigger natural human eye openings, dark brown irises and centered black pupils looking directly forward, without pale cataract haze. The open gaze is clear and startling, with normal human sclera and subtle shading, like the eyes of the same man when younger painted onto his older portrait. No glow, no white pupils, no angry brows or additional wrinkles. Second, completely remove the upper-left brown rainwater stain inside the wood frame, rebuilding the original muted beige painted paper in that small region with matching texture. Preserve the darkness, front view, pixel scale and wear on the wooden frame. Keep every other part of the image as close to identical to input as possible. Full-bleed 16:9 16-bit pixel art, no text or watermark.",
+      "base": "PROP_ANHTHO_A"
+    },
+    {
+      "id": "PROP_ALBUM",
+      "kind": "prop",
+      "prompt": "Create one full-bleed 16:9 retro 16-bit pixel-art prop close-up for a rural Vietnamese folk mystery in 1994. Overhead or very gently oblique view of a single old open family photo album resting on a dark worn wooden table, its main right-hand charcoal paper page filling most of the frame. Three small faded black-and-white Vietnamese family snapshots with cream borders show period rural northern Vietnamese clothing and architecture, mounted by small tan paper corners in a regular 2 by 2 layout. Exactly one photo rectangle, the lower right slot, is conspicuously empty. Show four old faded triangular corner tabs and the lighter dust silhouette of the missing rectangular photo. The vacant rectangle is clear, empty and visually distinguishable at 320×180. Show some of the album gutter and cover to read as an album. Muted sepia-brown and charcoal palette, soft angled oil-lamp light catches the corner tabs, hard aligned square pixels, limited palette and light dithering. No hand, text, collage outside the book, loose photo in the missing slot, modern objects, logos or watermark."
+    },
+    {
+      "id": "PROP_GIAY_DAT",
+      "kind": "prop",
+      "prompt": "Create one full-bleed 16:9 close-up of an invented land-transfer document prop lying flat on a worn dark wooden table in rural northern Vietnam, 1994. Depict one thin yellowed typewritten sheet, photographed almost straight overhead, all four paper edges visible, from a narrow column of lamplight at upper left. Use dark brown pixel strokes and short uneven rows to suggest old typewriting without readable letters or real identifiers. Include a single faded red round stamp with deliberately fictional simple abstract markings and one small illegible penned signature beside it in the lower right. Clearly separate these from an empty horizontal signature line at the bottom left where the next signer would sign. Make the stamp and the blank line stand out even at 320×180. Thin fold creases, slightly curled corners, muted amber and brown wood, hard chunky square 16-bit pixel art, no realistic or readable names, no real seal, no modern objects, no watermark or overlays."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S01",
+      "kind": "scene",
+      "base": "LOC_CAN_EP02",
+      "refs": [
+        "PROP_ANHTHO_A"
+      ],
+      "chars": [],
+      "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Dark ancestral altar room before dawn, tiny oil lamp flame, incense bowl, framed hand-painted portrait in shadow, deep blue darkness. Image 1 is the altar-room plate. Keep the same timber and altar. Lower the oil lamp and put the framed portrait from Image 2 in shadow. Keep the eyes unreadable in this wide establishing shot."
+    },
+    {
+      "id": "S02",
+      "kind": "scene",
+      "base": "LOC_CAN_EP02",
+      "refs": [],
+      "chars": [
+        "VO_TAM"
+      ],
+      "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Woman in brown blouse lighting three incense sticks from oil lamp, back view, warm amber glow on her hands. Keep the same altar room. Only add Tâm’s wife and her incense at the existing oil lamp, seen from behind in the same dim hour."
+    },
+    {
+      "id": "S03",
+      "kind": "scene",
+      "base": "PROP_ANHTHO_B",
+      "refs": [
+        "S01"
+      ],
+      "chars": [],
+      "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Close-up of hand-painted ancestor portrait, old man in black ao the and khan xep, eyes wide open staring down, lit from below by flickering lamp, cold unsettling. Use Image 1 for the exact false portrait. Image 2 shows the altar-wide frame and lamp color. Cut to a matching tight view of the same portrait frame, fully painted, with ordinary reflected lamplight and still eyes."
+    },
+    {
+      "id": "S04",
+      "kind": "scene",
+      "base": "LOC_01B",
+      "refs": [
+        "PROP_BOARD",
+        "PROP_COIN"
+      ],
+      "chars": [],
+      "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Cork board with village map, well sketch, one bronze coin with red thread pinned, rain on window, oil lamp. Set the board in the established room from Image 1. Use Image 2 for the exact board layout and Image 3 for the coin. Pin just one small bronze square-holed coin with frayed red thread. Keep the red strings, papers and oil lamp."
+    },
+    {
+      "id": "S05",
+      "kind": "scene",
+      "base": "LOC_01A",
+      "refs": [],
+      "chars": [
+        "BA_NHAN"
+      ],
+      "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Old woman in khan mo quai headscarf parking bicycle at gate of small tiled house, light rain. Use the exact yellow plaster house, red roof, gate and surrounding foliage of Image 1. Add bà Nhàn with a bicycle outside during light rain. Keep the northern Vietnamese lane and door placements."
+    },
+    {
+      "id": "S06",
+      "kind": "scene",
+      "base": "LOC_05",
+      "refs": [],
+      "chars": [
+        "KHANG",
+        "LANH"
+      ],
+      "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Man pushing old Honda Cub motorbike through bamboo village gate, young woman in non la walking beside with bundle of incense, daytime overcast. Use the gate and bamboo silhouette of Image 1 for geography. Change the same place to muted overcast day. Khang has dismounted and pushes the old dark green Honda Cub with cream leg shield and unlit round headlamp. Lành walks beside him with her conical hat and bundle of incense."
+    },
+    {
+      "id": "S07",
+      "kind": "scene",
+      "base": "LOC_CAN_EP02",
+      "refs": [],
+      "chars": [
+        "THAY_TU"
+      ],
+      "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Elderly man in black ao the folding red cloth in brick courtyard, incense smoke drifting, family kneeling in background. Show the brick courtyard of the house in Image 1 in soft daytime. Keep the original architecture around the doorway and leave the altar room in the background."
+    },
+    {
+      "id": "S08",
+      "kind": "scene",
+      "base": "LOC_05",
+      "refs": [],
+      "chars": [
+        "THAY_TU"
+      ],
+      "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Small figure in black robe walking away along dirt path into bamboo hedge, long shadow, late afternoon. Keep the same village gate and bamboo setting of Image 1, relit for muted afternoon. Show Thầy Tự leaving on the same dirt track, walking away from camera."
+    },
+    {
+      "id": "S09",
+      "kind": "scene",
+      "base": "PROP_ANHTHO_A",
+      "refs": [],
+      "chars": [],
+      "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Close-up of hand-painted ancestor portrait, old man with narrow cloudy squinting eyes, brown water stain on upper left corner, daylight. Use the original authentic portrait as the exact base. In soft daylight, make the cloudy narrow eyes and single brown rain stain obvious. The painting stays still."
+    },
+    {
+      "id": "S10",
+      "kind": "scene",
+      "base": "LOC_02",
+      "refs": [],
+      "chars": [
+        "BA_NHAN"
+      ],
+      "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Roadside tea stand, old woman pouring tea from clay pot, sepia tinted memory. Retain the existing market tea stall, table, benches and bicycles. Set the image in muted sepia for Khang’s memory."
+    },
+    {
+      "id": "S11",
+      "kind": "scene",
+      "base": "LOC_CAN_EP02",
+      "refs": [],
+      "chars": [
+        "TAM"
+      ],
+      "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Tired farmer man 50 sitting on porch step, red eyes, grey short shirt, mourning headband. Move to the porch of the same house. Use its exact brick, timber posts and doorway language. Tâm sits low under the awning in a grey short shirt and mourning headband."
+    },
+    {
+      "id": "S12",
+      "kind": "scene",
+      "base": "LOC_CAN_EP02",
+      "refs": [],
+      "chars": [
+        "BAO"
+      ],
+      "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Red Honda Dream motorbike parked at rural gate, man in tucked white shirt and gold watch stepping off. Show the entrance of the same house in daytime. A plum-red Honda Dream stops on the dirt. Bảo is the man stepping off, as shown by his character reference."
+    },
+    {
+      "id": "S13",
+      "kind": "scene",
+      "base": "LOC_CAN_EP02",
+      "refs": [],
+      "chars": [
+        "TAM",
+        "BAO"
+      ],
+      "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Two men arguing in front of ancestral altar, pointing, incense smoke between them, side view. Keep the existing altar and room design. Both adult brothers remain clearly distinguishable. Use soft normal daylight with shared incense smoke."
+    },
+    {
+      "id": "S14",
+      "kind": "scene",
+      "base": "LOC_CAN_EP02",
+      "refs": [
+        "PROP_ANHTHO_A"
+      ],
+      "chars": [],
+      "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Top-down close-up of dusty wooden altar surface, flashlight beam at low angle, rectangular dust outline offset from frame base by a finger width. Change to a close overhead view of the same altar surface. Keep only the frame base, thin dust outline and visible narrow offset. Make this difference clear at pixel resolution."
+    },
+    {
+      "id": "S15",
+      "kind": "scene",
+      "base": "LOC_CAN_EP02",
+      "refs": [],
+      "chars": [
+        "BA_LUU"
+      ],
+      "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Frail old woman lying on dark wooden sap bed, white hair bun, thermos and tea cups beside, dim room. Show the dark wooden platform bed in a side room of this same home. Use low indoor daylight. Keep bà Lựu’s hair, age and costume matched to her sheet."
+    },
+    {
+      "id": "S16",
+      "kind": "scene",
+      "base": "LOC_CAN_EP02",
+      "refs": [],
+      "chars": [],
+      "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Backyard stone well, wooden water trough, sick chickens with ruffled feathers standing still, grey sky. Show the courtyard side of the same house. Frame the circular stone well and plain wooden trough. Add a few yellow-brown village chickens by the trough and no people."
+    },
+    {
+      "id": "S17",
+      "kind": "scene",
+      "base": "LOC_CAN_EP02",
+      "refs": [],
+      "chars": [
+        "MAN"
+      ],
+      "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Woman in floral blouse pouring water from flower-pattern thermos into small cups, low table. Match the house interior. Show Mận with the flower-pattern thermos over a low table in soft normal daylight."
+    },
+    {
+      "id": "S18",
+      "kind": "scene",
+      "base": "LOC_CAN_EP02",
+      "refs": [],
+      "chars": [
+        "DOG_VANG"
+      ],
+      "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Yellow village dog lying quietly in brick courtyard at night, moonlight, door to altar room behind. Keep the same brick courtyard and doorway at night. Use the character reference for the same yellow village dog lying at ease. No person in view."
+    },
+    {
+      "id": "S19",
+      "kind": "scene",
+      "base": "LOC_CAN_EP02",
+      "refs": [],
+      "chars": [
+        "LANH"
+      ],
+      "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Young woman with long braid standing before altar, eyes closed, hands together, warm normal colors, no ghost. Use the same altar and keep natural warm amber colors on Lành, a long single black braid, brown blouse and silver bracelet. No cold blue switch, apparition, supernatural light or glow."
+    },
+    {
+      "id": "S20",
+      "kind": "scene",
+      "base": null,
+      "refs": [],
+      "chars": [
+        "QUE"
+      ],
+      "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Close-up of thin man's hands holding incense sticks, reddish-brown paint stains under fingernails. Use the character sheet for the adult man and matching clothing. Frame only hands and incense. Keep the small muted red-brown paint detail clear."
+    },
+    {
+      "id": "S21",
+      "kind": "scene",
+      "base": "LOC_QUANG_MINH_EP02",
+      "refs": [],
+      "chars": [
+        "ONG_QUANG"
+      ],
+      "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Small town portrait painting shop, walls covered with framed hand-painted portraits, old man with reading glasses and paint apron. Use the existing hand-painted portrait shop in Image 1. Add ông Quang at a table near the easel. Keep the existing walls and framed photos, with warm afternoon light."
+    },
+    {
+      "id": "S22",
+      "kind": "scene",
+      "base": "PROP_ALBUM",
+      "refs": [],
+      "chars": [],
+      "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Close-up of old family photo album page, black and white photos, one empty slot with faded corner marks. Use the exact old family album. Frame one clean empty rectangular slot and its four faded mounting corners."
+    },
+    {
+      "id": "S23",
+      "kind": "scene",
+      "base": "LOC_CAN_EP02",
+      "refs": [
+        "PROP_ANHTHO_A"
+      ],
+      "chars": [
+        "KHANG"
+      ],
+      "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Man marking small chalk symbol on back of portrait frame by lamp light, night. Keep the same altar room and authentic portrait frame. Focus on the back of the frame and a tiny simple chalk mark under lamplight."
+    },
+    {
+      "id": "S24",
+      "kind": "scene",
+      "base": "LOC_CAN_EP02",
+      "refs": [],
+      "chars": [
+        "KHANG",
+        "LANH"
+      ],
+      "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Two figures hiding behind woven bamboo rice bin in dark house, only altar lamp glowing in distance. Keep the same altar room. Use the woven rice bin in the dark foreground while the existing altar lamp reads in the distance."
+    },
+    {
+      "id": "S26",
+      "kind": "scene",
+      "base": "LOC_CAN_EP02",
+      "refs": [],
+      "chars": [
+        "QUE"
+      ],
+      "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Silhouette of barefoot man lifting portrait frame from altar in near darkness, second frame under his arm. Keep the same dark altar room. The character reference governs Quế’s slim build and clothes. Show a barefoot silhouette lifting the portrait, framed in shadow."
+    },
+    {
+      "id": "S27",
+      "kind": "scene",
+      "base": "S26",
+      "refs": [
+        "PROP_ANHTHO_B"
+      ],
+      "chars": [
+        "QUE"
+      ],
+      "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Flashlight beam hitting startled thin man holding rolled portrait, wide-eyed portrait on altar behind him. Start with the exact room and figure placement from Image 1. A small handheld flashlight beam now reveals Quế’s face and the genuine portrait he holds, with a small chalk mark on the back. Use Image 2 for the false portrait displayed behind him."
+    },
+    {
+      "id": "S28",
+      "kind": "scene",
+      "base": "PROP_ANHTHO_A",
+      "refs": [
+        "PROP_ANHTHO_B"
+      ],
+      "chars": [],
+      "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Two nearly identical ancestor portraits side by side on table, left with squinting eyes and water stain, right with wide clean eyes. Use both artwork references exactly as received. Put the authentic portrait on the left, with the stain and squint. Put the altered one on the right, with open eyes and no stain. Same artist, face and proportions."
+    },
+    {
+      "id": "S29",
+      "kind": "scene",
+      "base": "PROP_COIN",
+      "refs": [],
+      "chars": [],
+      "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Close-up of back of wooden portrait frame, old bronze coin tied with red thread in corner, flashlight. Use the existing square-holed coin design. Show the rear corner of the false wooden frame and the short red thread holding the coin under a narrow flashlight beam."
+    },
+    {
+      "id": "S31",
+      "kind": "scene",
+      "base": "PROP_GIAY_DAT",
+      "refs": [],
+      "chars": [],
+      "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Close-up of typed land transfer paper, red official stamp and signature, empty signature line, lamp light. Match the aged transfer document in the reference, with the official stamp and the blank signature line in one readable crop. Keep all printed characters as strokes without readable lettering."
+    },
+    {
+      "id": "S30",
+      "kind": "scene",
+      "base": "S04",
+      "refs": [
+        "PROP_COIN"
+      ],
+      "chars": [],
+      "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Same cork board, two bronze coins connected by red string, handwritten question note below, rain. Use S04 as the exact scene and keep its 16:9 composition, oil lamp, rain and papers. Add one matching old bronze coin next to the original and connect them with a single thin red string. Leave a small clear paper below the coins for the handwritten note in post-production."
+    },
+    {
+      "id": "S32",
+      "kind": "scene",
+      "base": "LOC_05",
+      "refs": [],
+      "chars": [],
+      "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Wide misty dawn view of village, tiny figure in black robe disappearing behind bamboo at end of dirt road. Reuse the gate, tree line and dirt path geography of Image 1 in pale early dawn mist. A distant adult in a plain black áo the disappears behind the same bamboo. His face is indistinguishable."
+    }
+  ]
+}
