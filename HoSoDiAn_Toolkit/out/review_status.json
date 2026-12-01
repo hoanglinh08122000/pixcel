@@ -12,5 +12,230 @@
   },
   "CHAR_HON": {
     "status": "unreviewed"
+  },
+  "LOC_12": {
+    "status": "unreviewed"
+  },
+  "LOC_11_NGAY": {
+    "status": "unreviewed"
+  },
+  "LOC_11_DEM": {
+    "status": "unreviewed"
+  },
+  "LOC_05B": {
+    "status": "unreviewed"
+  },
+  "LOC_05D": {
+    "status": "unreviewed"
+  },
+  "LOC_01A_SANG": {
+    "status": "unreviewed"
+  },
+  "LOC_02": {
+    "status": "unreviewed"
+  },
+  "LOC_02_HOANGHON": {
+    "status": "unreviewed"
+  },
+  "LOC_09": {
+    "status": "unreviewed"
+  },
+  "LOC_10_NGAY": {
+    "status": "unreviewed"
+  },
+  "LOC_10_DEM": {
+    "status": "unreviewed"
+  },
+  "LOC_10B": {
+    "status": "unreviewed"
+  },
+  "PROP_COIN": {
+    "status": "unreviewed"
+  },
+  "PROP_BOARD": {
+    "status": "unreviewed"
+  },
+  "PROP_DEP": {
+    "status": "unreviewed"
+  },
+  "PROP_HAIR": {
+    "status": "unreviewed"
+  },
+  "PROP_PHOTOS": {
+    "status": "unreviewed"
+  },
+  "VIEW_WELL_TOP": {
+    "status": "unreviewed"
+  },
+  "VIEW_WELL_WALL": {
+    "status": "unreviewed"
+  },
+  "VIEW_WELL_SHAFT": {
+    "status": "unreviewed"
+  },
+  "VIEW_DINH_FLOOR": {
+    "status": "unreviewed"
+  },
+  "VIEW_TRACKS": {
+    "status": "unreviewed"
+  },
+  "VIEW_PADLOCK": {
+    "status": "unreviewed"
+  },
+  "VIEW_HAT": {
+    "status": "unreviewed"
+  },
+  "VIEW_FIELD_NIGHT": {
+    "status": "unreviewed"
+  },
+  "FLASH_1972": {
+    "status": "unreviewed"
+  },
+  "S01": {
+    "status": "unreviewed"
+  },
+  "S02": {
+    "status": "unreviewed"
+  },
+  "S02_end": {
+    "status": "unreviewed"
+  },
+  "S03": {
+    "status": "unreviewed"
+  },
+  "S07": {
+    "status": "unreviewed"
+  },
+  "S09": {
+    "status": "unreviewed"
+  },
+  "S10": {
+    "status": "unreviewed"
+  },
+  "S11": {
+    "status": "unreviewed"
+  },
+  "S11_b": {
+    "status": "unreviewed"
+  },
+  "S13": {
+    "status": "unreviewed"
+  },
+  "S15": {
+    "status": "unreviewed"
+  },
+  "S16": {
+    "status": "unreviewed"
+  },
+  "S17": {
+    "status": "unreviewed"
+  },
+  "S18": {
+    "status": "unreviewed"
+  },
+  "S19": {
+    "status": "unreviewed"
+  },
+  "S21": {
+    "status": "unreviewed"
+  },
+  "S23": {
+    "status": "unreviewed"
+  },
+  "S26": {
+    "status": "unreviewed"
+  },
+  "S28": {
+    "status": "unreviewed"
+  },
+  "S30": {
+    "status": "unreviewed"
+  },
+  "S30_b": {
+    "status": "unreviewed"
+  },
+  "S37": {
+    "status": "unreviewed"
+  },
+  "S40": {
+    "status": "unreviewed"
+  },
+  "S41": {
+    "status": "unreviewed"
+  },
+  "S41_end": {
+    "status": "unreviewed"
+  },
+  "S42": {
+    "status": "unreviewed"
+  },
+  "S43": {
+    "status": "unreviewed"
+  },
+  "S44": {
+    "status": "unreviewed"
+  },
+  "S45": {
+    "status": "unreviewed"
+  },
+  "S45_b": {
+    "status": "unreviewed"
+  },
+  "S32": {
+    "status": "unreviewed"
+  },
+  "S34": {
+    "status": "unreviewed"
+  },
+  "S35": {
+    "status": "unreviewed"
+  },
+  "S35_b": {
+    "status": "unreviewed"
+  },
+  "S47": {
+    "status": "unreviewed"
+  },
+  "S47_end": {
+    "status": "unreviewed"
+  },
+  "S48": {
+    "status": "unreviewed"
+  },
+  "S50": {
+    "status": "unreviewed"
+  },
+  "S51": {
+    "status": "unreviewed"
+  },
+  "S52": {
+    "status": "unreviewed"
+  },
+  "S53": {
+    "status": "unreviewed"
+  },
+  "S56": {
+    "status": "unreviewed"
+  },
+  "S58": {
+    "status": "unreviewed"
+  },
+  "S59": {
+    "status": "unreviewed"
+  },
+  "S60": {
+    "status": "unreviewed"
+  },
+  "S62": {
+    "status": "unreviewed"
+  },
+  "S63": {
+    "status": "unreviewed"
+  },
+  "S64": {
+    "status": "unreviewed"
+  },
+  "S65": {
+    "status": "unreviewed"
   }
 }
