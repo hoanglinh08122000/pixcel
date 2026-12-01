@@ -15,9 +15,10 @@ from io import BytesIO
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 import shopaikey
+import z_image
 
 ROOT = Path(__file__).parent
-CFG = json.load(open(ROOT / "config.json", encoding="utf-8"))
+CFG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
 ASSET_DIRS = {"char": "assets/characters", "loc": "assets/locations", "view": "assets/views", "prop": "assets/props"}
 SEARCH = ["out/images", "assets/characters", "assets/locations", "assets/views", "assets/props"]
 
@@ -61,17 +62,25 @@ def build_contents(job, roles):
     return images + [text]
 
 
+class UnconfirmedGeneration(RuntimeError):
+    """The provider may have processed this image even though the call failed."""
+
+
 def generate(client, model, contents):
-    from google.genai import types
-    resp = client.models.generate_content(
-        model=model,
-        contents=contents,
-        config=types.GenerateContentConfig(
-            response_modalities=["IMAGE"],
-            image_config=types.ImageConfig(aspect_ratio=CFG.get("aspect_ratio", "16:9"),
-                                           image_size=CFG.get("shopaikey", {}).get("image_size", "1K")),
-        ),
+    from google.genai import errors, types
+    config = types.GenerateContentConfig(
+        response_modalities=["IMAGE"],
+        image_config=types.ImageConfig(aspect_ratio=CFG.get("aspect_ratio", "16:9"),
+                                       image_size=CFG.get("shopaikey", {}).get("image_size", "1K")),
     )
+    try:
+        resp = client.models.generate_content(model=model, contents=contents, config=config)
+    except errors.APIError as exc:
+        if exc.code in (408, 504):
+            raise UnconfirmedGeneration(f"Hết thời gian chờ từ nhà cung cấp (HTTP {exc.code}).") from exc
+        raise
+    except Exception as exc:
+        raise UnconfirmedGeneration(f"Chưa nhận được kết quả từ nhà cung cấp ({type(exc).__name__}: {exc}).") from exc
     for cand in resp.candidates or []:
         for part in (cand.content.parts if cand.content else []) or []:
             if getattr(part, "inline_data", None) and part.inline_data.data:
@@ -178,10 +187,13 @@ def main():
     ap.add_argument("--to")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
-    default_provider, default_model = shopaikey.default_model(CFG)
-    ap.add_argument("--model", default=default_model)
-    ap.add_argument("--provider", choices=["google", "shopaikey_native", "shopaikey_rest", "shopaikey_openai"],
-                    default=default_provider)
+    default_provider, _ = shopaikey.default_model(CFG)
+    ap.add_argument("--model")
+    providers = ["google", "shopaikey_native", "shopaikey_rest", "shopaikey_openai"]
+    if z_image.enabled(CFG):
+        providers.append(z_image.PROVIDER)
+        ap.add_argument("--z-image-base-only", action="store_true", help="Cho phép Z-Image bỏ qua refs và chars, chỉ dùng prompt và base.")
+    ap.add_argument("--provider", choices=providers, default=default_provider)
     ap.add_argument("--price-per-image", type=float)
     ap.add_argument("--review", action="store_true")
     ap.add_argument("--list-models", action="store_true")
@@ -190,19 +202,45 @@ def main():
     if a.review:
         return review()
 
-    jobs = json.load(open(ROOT / a.jobs, encoding="utf-8"))
+    local = a.provider == z_image.PROVIDER
+    if not a.model:
+        a.model = z_image.MODEL if local else shopaikey.default_model({**CFG, "provider": a.provider})[1]
+    if not z_image.enabled(CFG) and (local or a.model == z_image.MODEL):
+        ap.error("Z-Image đang tắt. Chọn nhà cung cấp và model khác để tạo ảnh.")
+    if local and a.model != z_image.MODEL:
+        ap.error(f"Z-Image chỉ dùng model {z_image.MODEL}.")
+    if local and a.list_models:
+        print(z_image.MODEL)
+        return
+    jobs = json.loads((ROOT / a.jobs).read_text(encoding="utf-8"))
     sel = select(jobs, a)
     todo = [j for j in sel if a.force or not out_path(j).exists()]
     price = CFG.get("price_per_image_usd", 0) if a.price_per_image is None else a.price_per_image
+    if local:
+        price = 0
     if shopaikey.price_number(price) is None:
         ap.error("Đơn giá phải là số không âm.")
     total = len(todo) * price
     estimate = f"{total:.2f}" if a.price_per_image is None else f"{total:.6f}".rstrip("0").rstrip(".")
     print(f"Model: {a.model} | Việc được chọn: {len(sel)} | Cần tạo: {len(todo)} | Ước tính: ~${estimate}")
 
+    if local:
+        extra = [f"{j['id']} ({', '.join(z_image.extra_refs(j))})" for j in todo if z_image.extra_refs(j)]
+        if extra:
+            print("Z-Image chỉ dùng prompt và ảnh nền. Tham chiếu bổ sung: " + "; ".join(extra))
+            if not a.z_image_base_only and not a.dry_run:
+                ap.error("Dùng --z-image-base-only nếu đồng ý bỏ qua các tham chiếu bổ sung.")
+        problem = z_image.setup_error(CFG)
+        if problem and todo:
+            if not a.dry_run:
+                ap.error(problem)
+            print(problem)
+
     if a.dry_run:
         for j in todo:
             deps = [x for x in [j.get("base")] + j.get("refs", []) + [f"CHAR_{c}" for c in j.get("chars", [])] if x]
+            if local:
+                deps = [j["base"]] if j.get("base") else []
             missing = [x for x in deps if not find_image(x) and x not in {t["id"] for t in todo}]
             flag = f"  <-- THIẾU: {', '.join(missing)}" if missing else ""
             print(f"  {j['id']:<16} base={j.get('base') or '-':<14} chars={','.join(j.get('chars', [])) or '-'}{flag}")
@@ -224,7 +262,13 @@ def main():
             key = shopaikey.credential(ROOT, CFG)
             if not key:
                 sys.exit("Chưa cấu hình SHOPAIKEY_API_KEY (xem README).")
-            client = genai.Client(api_key=key, http_options=types.HttpOptions(base_url=c["base_url"], api_version=c.get("api_version", "v1beta")))
+            timeout_sec = c.get("timeout_sec", 300)
+            client = genai.Client(api_key=key, http_options=types.HttpOptions(
+                base_url=c["base_url"], api_version=c.get("api_version", "v1beta"),
+                timeout=max(1, round(timeout_sec * 1000)),
+            ))
+            if not a.list_models:
+                print(f"ShopAIKey · thời gian chờ phản hồi khi kết nối im lặng: {timeout_sec} giây.", flush=True)
     elif a.list_models:
         print("Chế độ REST không hỗ trợ liệt kê model; xem danh sách tại trang Models của ShopAIKey.")
         return
@@ -238,7 +282,7 @@ def main():
     log = ROOT / "out/gen_log.csv"
     if provider.startswith("shopaikey_") and not key:
         key = shopaikey.credential(ROOT, CFG)
-    price_detail = json.dumps({"model": a.model, "unit_price": price}) if a.price_per_image is not None else ""
+    price_detail = json.dumps({"model": a.model, "unit_price": price}) if local or a.price_per_image is not None else ""
     log.parent.mkdir(parents=True, exist_ok=True)
     new_log = not log.exists()
     with open(log, "a", newline="", encoding="utf-8") as lf:
@@ -247,15 +291,22 @@ def main():
             w.writerow(["time", "id", "status", "seconds", "detail"])
         ok = fail = 0
         no_channel = False
-        for j in todo:
+        for index, j in enumerate(todo, start=1):
             t0 = time.time()
+            print(f"[{index}/{len(todo)}] Đang tạo {j['id']} bằng {a.model}…", flush=True)
             for attempt in range(1, 4):
                 try:
-                    contents = build_contents(j, jobs.get("roles", {}))
-                    if provider in ("shopaikey_rest", "shopaikey_openai"):
-                        img = generate_rest(a.model, contents, provider)
+                    if local:
+                        base = find_image(j["base"]) if j.get("base") else None
+                        if j.get("base") and not base:
+                            raise FileNotFoundError(f"thiếu ảnh gốc {j['base']}")
+                        img = z_image.generate(CFG, j["prompt"], base)
                     else:
-                        img = generate(client, a.model, contents)
+                        contents = build_contents(j, jobs.get("roles", {}))
+                        if provider in ("shopaikey_rest", "shopaikey_openai"):
+                            img = generate_rest(a.model, contents, provider)
+                        else:
+                            img = generate(client, a.model, contents)
                     p = out_path(j)
                     p.parent.mkdir(parents=True, exist_ok=True)
                     img.save(p)
@@ -270,22 +321,28 @@ def main():
                     break
                 except Exception as e:
                     message = str(e).replace(key, "[ĐÃ ẨN]") if key else str(e)
+                    if isinstance(e, UnconfirmedGeneration):
+                        print(f"[LỖI] {j['id']}: {message} Dừng lô. Kiểm tra lịch sử nhà cung cấp trước khi tạo lại.")
+                        w.writerow([time.strftime("%F %T"), j["id"], "error", round(time.time() - t0), message[:300]])
+                        return 1
                     no_channel = (provider.startswith("shopaikey_")
                                   and shopaikey.unavailable_model(message) == a.model)
-                    if no_channel or attempt == 3:
+                    if local or no_channel or attempt == 3:
                         fail += 1
                         print(f"[LỖI]  {j['id']}: {message}")
                         w.writerow([time.strftime("%F %T"), j["id"], "error", round(time.time() - t0), message[:300]])
                         break
                     else:
+                        print(f"{j['id']} · lần {attempt} gặp lỗi: {message}. Thử lại sau {5 * attempt} giây.", flush=True)
                         time.sleep(5 * attempt)
             lf.flush()
             if no_channel:
                 print("ShopAIKey không có kênh cho model này trong gói hiện tại. Chọn model khác thuộc gói hoặc đổi gói của key.")
                 break
-            time.sleep(CFG.get("delay_between_calls_sec", 1))
+            if not local:
+                time.sleep(CFG.get("delay_between_calls_sec", 1))
     print(f"Xong: {ok} ảnh mới, {fail} lỗi/bỏ qua. Chạy 'python gen_images.py --review' để xem nhanh.")
-    if no_channel:
+    if no_channel or (local and fail):
         return 1
 
 

@@ -71,7 +71,7 @@ const $$ = (s,root=document) => [...root.querySelectorAll(s)];
 const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money = value => value == null ? 'Chưa có giá' :
   Number(value).toLocaleString('vi-VN',{minimumFractionDigits:2,maximumFractionDigits:6})+' USD';
-const priceSources = {public:'Bảng giá công khai',snapshot:'Giá tham khảo đã ghi nhận',config:'Giá trong cấu hình',manual:'Giá bạn đã lưu'};
+const priceSources = {public:'Bảng giá công khai',snapshot:'Giá tham khảo đã ghi nhận',config:'Giá trong cấu hình',manual:'Giá bạn đã lưu',local:'Chạy trên máy, phí API bằng 0'};
 let imageModels;
 const types = {'NỀN':'Nền','HĐ':'Hành động','TƯ THẾ':'Tư thế','LD':'Linh dị','CẬN':'Cận cảnh','UI':'Giao diện'};
 const kindNames = {char:'Nhân vật',loc:'Địa điểm',view:'Góc cận',prop:'Đạo cụ'};
@@ -164,7 +164,10 @@ function renderShopAIKeyChecks(checks) {
 
 function renderModelPicker(modelId, label, showKey = false) {
   const selected = imageModels.models.find(m => m.id === modelId);
-  const options = imageModels.models.map(m => {
+  const local = selected?.provider === 'z_image';
+  const shop = imageModels.shopaikey && !local;
+  const localModel = imageModels.models.find(m => m.provider === 'z_image');
+  const options = imageModels.models.filter(m => m.provider !== 'z_image').map(m => {
     let price = m.unit_price == null ? 'Chưa có giá' : money(m.unit_price) + '/ảnh';
     if (m.price_group) price += ' (' + m.price_group + ')';
     let keyStatus = '';
@@ -176,12 +179,17 @@ function renderModelPicker(modelId, label, showKey = false) {
   }).join('');
   return `<div class="model-picker">
     <label for="generation-model">${label}</label>
-    <select id="generation-model">${options}</select>
-    ${selected?.unavailable ? '<p class="warning">ShopAIKey vừa báo model này không có kênh trong gói của key. Hãy chọn model khác có trong danh sách của key. Sau khi đổi gói, bấm Tải lại danh sách.</p>' : ''}
-    ${showKey && imageModels.shopaikey ? `<p class="small">API key ShopAIKey · ${imageModels.key_configured ? 'Đã nạp' : 'Chưa nạp. Kiểm tra .env.local hoặc SHOPAIKEY_API_KEY.'}</p>` : ''}
-    ${showKey && imageModels.shopaikey ? renderShopAIKeyChecks(imageModels.connection_checks) : ''}
-    ${imageModels.notice ? `<p class="small">${escapeHTML(imageModels.notice)}</p>` : ''}
-    ${imageModels.shopaikey ? `<div class="row model-tools">
+    <select id="generation-model">
+      ${localModel ? `<optgroup label="Trên máy"><option value="${escapeHTML(localModel.id)}" ${local ? 'selected' : ''}>Z-Image Turbo (local)</option></optgroup>` : ''}
+      <optgroup label="${imageModels.shopaikey ? 'ShopAIKey' : 'Google'}">${options}</optgroup>
+    </select>
+    ${local ? '<p class="small">Z-Image tạo ảnh từ prompt và dùng ảnh nền của cảnh nếu có.</p>' : ''}
+    ${local && selected.setup_error ? `<p class="warning">${escapeHTML(selected.setup_error)}</p>` : ''}
+    ${shop && selected?.unavailable ? '<p class="warning">ShopAIKey vừa báo model này không có kênh trong gói của key. Hãy chọn model khác có trong danh sách của key. Sau khi đổi gói, bấm Tải lại danh sách.</p>' : ''}
+    ${showKey && shop ? `<p class="small">API key ShopAIKey · ${imageModels.key_configured ? 'Đã nạp' : 'Chưa nạp. Kiểm tra .env.local hoặc SHOPAIKEY_API_KEY.'}</p>` : ''}
+    ${showKey && shop ? renderShopAIKeyChecks(imageModels.connection_checks) : ''}
+    ${shop && imageModels.notice ? `<p class="small">${escapeHTML(imageModels.notice)}</p>` : ''}
+    ${shop ? `<div class="row model-tools">
       <a href="${escapeHTML(imageModels.price_url)}" target="_blank" rel="noopener noreferrer">Bảng giá ShopAIKey</a>
       <button id="refresh-models" type="button">Tải lại danh sách</button>
     </div>
@@ -221,7 +229,7 @@ async function openImageSettings(model, reload = false) {
   $('#accept-confirm').disabled = true;
   try {
     if (!imageModels || reload || model === undefined) {
-      const next = await api('/image-models' + (reload ? '?refresh=true' : ''));
+      const next = await loadImageModels(reload);
       if (version !== confirmVersion || !dialog.open) return;
       imageModels = next;
     }
@@ -236,7 +244,7 @@ async function openImageSettings(model, reload = false) {
       await refresh();
       toast('Đã lưu model mặc định.');
     }, 'Lưu model mặc định');
-    $('#accept-confirm').disabled = !imageModels.shopaikey || !model || selected?.unavailable || model === imageModels.default;
+    $('#accept-confirm').disabled = !model || selected?.unavailable || model === imageModels.default;
     $('#generation-model').onchange = action(event => openImageSettings(event.target.value));
     $('#refresh-models')?.addEventListener('click', action(() => openImageSettings(model, true)));
     connectPriceEditor(model, async () => {
@@ -250,7 +258,12 @@ async function openImageSettings(model, reload = false) {
   }
 }
 
-async function confirmGeneration(ids, include = false, model, reload = false) {
+function loadImageModels(reload) {
+  const cached = state.overview?.provider === 'z_image';
+  return api('/image-models' + (reload ? '?refresh=true' : cached ? '?cached_only=true' : ''));
+}
+
+async function confirmGeneration(ids, include = false, model, reload = false, baseOnly = false) {
   const version = ++confirmVersion;
   const dialog = $('#confirm-dialog');
   if (!dialog.open) {
@@ -261,18 +274,24 @@ async function confirmGeneration(ids, include = false, model, reload = false) {
   if (picker) picker.disabled = true;
   try {
     if (!imageModels || reload || model === undefined) {
-      const next = await api('/image-models' + (reload ? '?refresh=true' : ''));
+      const next = await loadImageModels(reload);
       if (version !== confirmVersion) return;
       imageModels = next;
     }
     if (!imageModels.models.some(m => m.id === model)) model = imageModels.default;
-    const plan = await api('/generation/preview', 'POST', {ids, include_dependents: include, model});
+    const plan = await api('/generation/preview', 'POST', {ids, include_dependents: include, model, z_image_base_only: baseOnly});
     if (version !== confirmVersion) return;
 
     const source = priceSources[plan.price_source];
     const group = plan.price_group ? ` · Nhóm ${escapeHTML(plan.price_group)}` : '';
     const modelPicker = renderModelPicker(plan.model, 'Model tạo ảnh');
     const warnings = [];
+    const omitted = Object.entries(plan.omitted_references || {});
+    if (omitted.length) {
+      const details = omitted.map(([id, refs]) => escapeHTML(id) + ' · ' + refs.map(escapeHTML).join(', ')).join('<br>');
+      warnings.push(`<div class="warning">Z-Image sẽ bỏ qua các tham chiếu bổ sung sau.<br>${details}</div>
+        <label class="row small"><input id="base-only" type="checkbox" ${baseOnly ? 'checked' : ''}>Tạo bằng prompt và ảnh nền (nếu có)</label>`);
+    }
     if (plan.dependents.length) warnings.push(`<div class="warning">${plan.dependents.length} ảnh phụ thuộc có thể không còn khớp: ${plan.dependents.map(escapeHTML).join(', ')}.</div>
       <label class="row small"><input id="include-dependents" type="checkbox" ${include ? 'checked' : ''}>Tạo lại cả ảnh phụ thuộc</label>`);
     if (plan.missing.length) warnings.push(`<div class="warning">Cần tạo ảnh tham chiếu trước: ${plan.missing.map(escapeHTML).join(', ')}.</div>`);
@@ -283,7 +302,7 @@ async function confirmGeneration(ids, include = false, model, reload = false) {
     showConfirm('Xác nhận tạo ảnh', `${modelPicker}<p>Dự toán cho <strong>${plan.count} ảnh</strong></p>
       <div class="confirm-cost">${money(plan.cost)}</div>
       <p class="small">${source ? money(plan.unit_price) + '/ảnh · ' + source + group : 'Lưu đơn giá để tính tổng chi phí.'}
-        ${imageModels.shopaikey ? ' Giá công khai có thể khác theo gói. Nhà cung cấp có thể tính phí khi gọi lại.' : ''}</p>
+        ${plan.provider.startsWith('shopaikey_') ? ' Giá công khai có thể khác theo gói. Nhà cung cấp có thể tính phí khi gọi lại.' : ''}</p>
       <div class="confirm-ids">${plan.ids.map(escapeHTML).join(', ')}</div>
       ${plan.implicit.length ? `<p class="small">Đã tính cả ảnh phụ: ${plan.implicit.map(escapeHTML).join(', ')}.</p>` : ''}
       ${warnings.join('')}
@@ -295,7 +314,8 @@ async function confirmGeneration(ids, include = false, model, reload = false) {
       await loadQueue();
       toast('Đã xếp hàng tạo ảnh với ' + plan.model + '.');
     }, 'Xác nhận và xếp hàng');
-    $('#accept-confirm').disabled = Boolean(plan.model_unavailable) || plan.unit_price == null || plan.missing.length > 0 || plan.too_many_refs.length > 0;
+    $('#accept-confirm').disabled = Boolean(plan.model_unavailable) || plan.unit_price == null || plan.missing.length > 0 || plan.too_many_refs.length > 0 || (omitted.length > 0 && !baseOnly);
+    $('#base-only')?.addEventListener('change', action(e => confirmGeneration(ids, include, plan.model, false, e.target.checked)));
     $('#generation-model').onchange = action(e => confirmGeneration(ids, include, e.target.value));
     $('#refresh-models')?.addEventListener('click', action(() => confirmGeneration(ids, include, plan.model, true)));
     $('#include-dependents')?.addEventListener('change', action(e => confirmGeneration(ids, e.target.checked, plan.model)));

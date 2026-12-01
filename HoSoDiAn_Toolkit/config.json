@@ -1,5 +1,9 @@
 {
   "provider": "shopaikey_native",
+  "z_image": {
+    "enabled": false,
+    "runtime_dir": "E:\\webdich\\zimage-runtime"
+  },
   "shopaikey": {
     "base_url": "https://api.shopaikey.com",
     "key_env": "SHOPAIKEY_API_KEY",

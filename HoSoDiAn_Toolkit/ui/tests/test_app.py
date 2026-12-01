@@ -10,10 +10,12 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import unittest
 from contextlib import redirect_stdout
 from datetime import datetime, timedelta
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -33,10 +35,15 @@ class DeskTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(prefix="hoso-ui-test-")
         self.root = Path(self.tmp.name)
-        for name in ["config.json", "jobs_ep01.json", "effects_ep01.json", "gen_images.py", "make_video.py", "shopaikey.py"]:
+        for name in ["config.json", "jobs_ep01.json", "effects_ep01.json", "gen_images.py", "make_video.py", "shopaikey.py", "z_image.py"]:
             shutil.copy2(SOURCE / name, self.root / name)
         self.app = module.create_app(self.root)
         self.desk = self.app.state.desk
+        # Keep cloud regression fixtures independent of the operator's default model and price.
+        cfg = self.desk.read("config.json")
+        cfg.update(provider="shopaikey_native", price_per_image_usd=0.067)
+        cfg["shopaikey"].update(native_model="gemini-3.1-flash-image", key_env="SHOPAIKEY_API_KEY")
+        self.desk.write("config.json", cfg, backup=False)
         self.client = TestClient(self.app, base_url="http://127.0.0.1")
         self.client.__enter__()
 
@@ -98,8 +105,8 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(len(backups), 1)
         self.assertEqual(backups[0].read_bytes(), original)
         before = json.loads(original)
-        after = json.loads(path.read_text())
-        self.assertEqual(path.read_text().splitlines()[1], original.decode().splitlines()[1])
+        after = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(path.read_text(encoding="utf-8").splitlines()[1], original.decode().splitlines()[1])
         self.assertEqual(after["assets"], before["assets"])
         self.assertEqual(after["scenes"][1:], before["scenes"][1:])
         self.assertEqual(after["scenes"][0]["prompt"], "Đêm bên giếng")
@@ -125,7 +132,7 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(self.client.put("/api/scenes/S01/effects", json={"duration": 2, "fx": ["invalid"]}).status_code, 400)
         self.assertEqual(self.client.put("/api/scenes/S01/effects", json={"duration": 2.5, "fx": ["mist"]}).status_code, 200)
         self.assertEqual(next(self.root.glob("effects_ep01.backup-*.json")).read_bytes(), original)
-        after = json.loads(p.read_text())["scenes"][0]
+        after = json.loads(p.read_text(encoding="utf-8"))["scenes"][0]
         self.assertEqual(after["seq"], before["seq"])
         self.assertEqual(after["duration"], 2.5)
 
@@ -194,7 +201,7 @@ from PIL import Image
 p=argparse.ArgumentParser(); p.add_argument('--force',action='store_true'); p.add_argument('--ids'); p.add_argument('--jobs')
 p.add_argument('--model'); p.add_argument('--provider'); p.add_argument('--price-per-image'); a=p.parse_args()
 assert (a.model, a.provider, a.price_per_image) == ('gpt-image-2.6-flare-1k', 'shopaikey_openai', '0.02')
-for j in json.loads(pathlib.Path(a.jobs).read_text())['scenes']:
+for j in json.loads(pathlib.Path(a.jobs).read_text(encoding='utf-8'))['scenes']:
  Image.new('RGB',(320,180),'green').save(pathlib.Path('out/images')/(j['id']+'.png'))
  print('[OK] '+j['id'],flush=True)
 print(os.environ.get('SHOPAIKEY_API_KEY',''))
@@ -262,6 +269,57 @@ print(os.environ.get('SHOPAIKEY_API_KEY',''))
         self.assertEqual((plan["model"], plan["provider"], plan["cost"]), (model, "shopaikey_rest", 0.04))
         overview = self.client.get("/api/overview").json()
         self.assertEqual((overview["model"], overview["unit_price"]), (model, 0.04))
+
+    def enable_z_image(self):
+        cfg = self.desk.read("config.json")
+        cfg["z_image"]["enabled"] = True
+        self.desk.write("config.json", cfg, backup=False)
+
+    def test_disabled_local_model_with_saved_preference(self):
+        cfg = self.desk.read("config.json")
+        cfg["z_image"]["enabled"] = False
+        cfg["provider"] = module.z_image.PROVIDER
+        self.desk.write("config.json", cfg, backup=False)
+        self.desk.write(module.IMAGE_PREFERENCES, {"model": module.z_image.MODEL}, backup=False)
+        catalog = self.client.get("/api/image-models?cached_only=true").json()
+        self.assertNotIn(module.z_image.MODEL, [m["id"] for m in catalog["models"]])
+        self.assertEqual(catalog["default"], cfg["shopaikey"]["native_model"])
+        response = self.client.post("/api/generation/preview", json={"ids": ["S01"], "model": module.z_image.MODEL})
+        self.assertEqual(response.status_code, 400)
+        cli = subprocess.run([sys.executable, "gen_images.py", "--dry-run"], cwd=self.root, capture_output=True)
+        self.assertEqual(cli.returncode, 2)
+
+    def test_local_generation_requires_base_and_explicit_reference_choice(self):
+        self.enable_z_image()
+        payload = {"ids": ["S01"], "model": "z-image-turbo"}
+        with patch.object(module.z_image, "setup_error", return_value=None):
+            self.assertEqual(self.client.put("/api/image-models/default", json={"model": payload["model"]}).status_code, 200)
+            plan = self.client.post("/api/generation/preview", json={"ids": ["S01"]}).json()
+            self.assertEqual((plan["provider"], plan["cost"], plan["missing"]), ("z_image", 0, ["LOC_05B"]))
+            self.assertEqual(plan["omitted_references"], {"S01": ["CHAR_MEN"]})
+            base = self.image("LOC_05B", directory="assets/locations")
+            plan = self.client.post("/api/generation/preview", json=payload).json()
+            self.assertEqual(self.client.post("/api/generation/confirm", json={"token": plan["token"]}).status_code, 400)
+            self.assertEqual(self.client.put("/api/image-models/z-image-turbo/price", json={"unit_price": 1}).status_code, 400)
+            plan = self.client.post("/api/generation/preview", json={**payload, "z_image_base_only": True}).json()
+            # Exercise the real queue and CLI while substituting only native inference.
+            with (self.root / "z_image.py").open("a", encoding="utf-8") as f:
+                f.write("\ndef setup_error(cfg): return None\n"
+                        "def generate(cfg, prompt, base):\n"
+                        "    assert base.name == 'LOC_05B.png' and prompt\n"
+                        "    return Image.open(base).convert('RGB')\n")
+            task = self.client.post("/api/generation/confirm", json={"token": plan["token"]}).json()
+            self.assertEqual(self.wait_task(task["id"])["status"], "done")
+            self.assertEqual(self.desk.image_path("S01").read_bytes(), base.read_bytes())
+            self.assertEqual(self.desk.overview()["estimated_cost"], 0)
+
+    def test_missing_local_runtime_does_not_block_cloud(self):
+        self.enable_z_image()
+        with patch.dict(os.environ, {"Z_IMAGE_RUNTIME": str(self.root / "missing")}):
+            plan = self.client.post("/api/generation/preview", json={"ids": ["CHAR_HON"], "model": "z-image-turbo"}).json()
+            self.assertIn("sd-cli.exe", plan["model_unavailable"])
+            self.assertEqual(self.client.post("/api/generation/confirm", json={"token": plan["token"]}).status_code, 409)
+            self.assertFalse(self.desk.get_model("nano-banana")["unavailable"])
 
     def test_no_channel_log_blocks_generation_until_catalog_rechecks_model(self):
         model = "gemini-3.1-flash-image"
@@ -391,6 +449,45 @@ print(os.environ.get('SHOPAIKEY_API_KEY',''))
             self.assertEqual(generator.main(), 1)
         generate.assert_called_once()
         sleep.assert_not_called()
+
+    def test_native_timeout_releases_queue_without_resending_paid_request(self):
+        requests_received = []
+        release = threading.Event()
+
+        class SlowProvider(BaseHTTPRequestHandler):
+            def do_POST(self):
+                self.rfile.read(int(self.headers["Content-Length"]))
+                requests_received.append(self.path)
+                release.wait(5)
+                self.close_connection = True
+
+            def log_message(self, *args):
+                pass
+
+        with ThreadingHTTPServer(("127.0.0.1", 0), SlowProvider) as provider:
+            cfg = self.desk.read("config.json")
+            cfg["shopaikey"].update(base_url=f"http://127.0.0.1:{provider.server_port}", timeout_sec=0.4)
+            self.desk.write("config.json", cfg, backup=False)
+            thread = threading.Thread(target=provider.serve_forever, daemon=True)
+            thread.start()
+            try:
+                with patch.dict(os.environ, {"SHOPAIKEY_API_KEY": "local-test-key", "NO_PROXY": "127.0.0.1"}):
+                    plan = self.client.post("/api/generation/preview", json={"ids": ["CHAR_HON", "CHAR_TOAN"]}).json()
+                    task = self.client.post("/api/generation/confirm", json={"token": plan["token"]}).json()
+                    following = self.client.post("/api/queue", json={"kind": "dry-run"}).json()
+                    self.assertEqual(self.wait_task(task["id"])["status"], "failed")
+                    self.assertEqual(self.wait_task(following["id"])["status"], "done")
+            finally:
+                release.set()
+                provider.shutdown()
+                thread.join()
+
+        self.assertEqual(len(requests_received), 1)
+        with self.desk.path("out/gen_log.csv").open(encoding="utf-8", newline="") as f:
+            rows = list(csv.DictReader(f))
+        self.assertEqual([(r["id"], r["status"]) for r in rows], [("CHAR_HON", "error")])
+        self.assertIn("timeout", rows[0]["detail"].lower())
+        self.assertIsNone(self.desk.image_path("CHAR_HON"))
 
     def test_rejects_cross_origin_arbitrary_commands_and_paths(self):
         self.assertEqual(self.client.post("/api/queue", json={"kind": "dry-run"}, headers={"Origin": "https://evil.example"}).status_code, 403)

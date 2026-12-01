@@ -27,6 +27,30 @@ Hai lệnh chính:
 - Sửa `price_per_image_usd` theo giá trên ShopAIKey để `--dry-run` ước tính đúng.
 - Muốn dùng key Google trực tiếp: đặt `"provider": "google"` và biến `GEMINI_API_KEY`.
 
+### Tạo ảnh local bằng Z-Image Turbo
+
+Z-Image hiện tạm tắt. Để bật lại, đặt `z_image.enabled` thành `true` trong `config.json`.
+
+Trong bàn dựng, chọn **Tạo lại ảnh → Model tạo ảnh → Z-Image Turbo (local)**.
+Để dùng cho các lượt sau, vào **Tổng quan → Cài đặt tạo ảnh**, chọn Z-Image rồi lưu model mặc định.
+Mỗi lượt chạy dùng GPU trên máy, phí API bằng 0. Có thể chọn lại model ShopAIKey trong cùng danh sách.
+
+Bản cài trên máy dùng `sd-cli.exe` và trọng số GGUF trong `E:\webdich\zimage-runtime`,
+nằm cạnh mã nguồn `E:\webdich\Z-Image`. CLI được gọi trực tiếp khi đến lượt trong hàng đợi.
+Nếu di chuyển bộ chạy, sửa `z_image.runtime_dir` trong `config.json` hoặc đặt biến môi trường
+`Z_IMAGE_RUNTIME` trỏ tới thư mục chứa `sd-cli.exe` và `models`.
+
+Z-Image dùng prompt và dùng `base` làm ảnh khởi đầu nếu công việc có ảnh nền.
+Với công việc có thêm `refs` hoặc `chars`, giao diện liệt kê các ảnh sẽ bỏ qua
+và cho phép xác nhận chỉ dùng prompt và ảnh nền. Chọn ShopAIKey khi cần dùng đủ bảng nhân vật hoặc nhiều ảnh tham chiếu.
+
+```powershell
+python gen_images.py --provider z_image --ids LOC_02 --dry-run
+python gen_images.py --provider z_image --ids LOC_02
+```
+
+Trên CLI, thêm `--z-image-base-only` khi đồng ý bỏ qua các tham chiếu bổ sung.
+
 ## 2. Quy trình một tập
 
 | Bước | Lệnh | Ghi chú |

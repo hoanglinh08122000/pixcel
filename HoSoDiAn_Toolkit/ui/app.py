@@ -33,6 +33,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 import shopaikey
+import z_image
 
 STATIC = Path(__file__).resolve().parent / "static"
 ASSET_DIRS = {"char": "assets/characters", "loc": "assets/locations",
@@ -66,6 +67,7 @@ class ReviewEdit(BaseModel):
 class GeneratePreview(BaseModel):
     ids: list[str] = Field(min_length=1, max_length=500)
     include_dependents: bool = False
+    z_image_base_only: bool = False
     model: str | None = Field(default=None, max_length=128)
 
 
@@ -266,7 +268,8 @@ class Desk:
 
     def refresh_models(self, force=False):
         cfg = self.read("config.json")
-        if not shopaikey.default_model(cfg)[0].startswith("shopaikey_"):
+        provider, _ = shopaikey.default_model(cfg)
+        if provider != z_image.PROVIDER and not provider.startswith("shopaikey_"):
             return
         key = shopaikey.credential(self.root, cfg)
         key_hash = hashlib.sha256((key or "").encode()).digest()
@@ -310,6 +313,9 @@ class Desk:
     def models(self):
         cfg = self.read("config.json")
         provider, default = shopaikey.default_model(cfg)
+        local_default = provider == z_image.PROVIDER
+        if local_default:
+            provider, default = shopaikey.default_model({**cfg, "provider": "shopaikey_native"})
         is_shop = provider.startswith("shopaikey_")
         key = shopaikey.credential(self.root, cfg) if is_shop else None
         key_hash = hashlib.sha256((key or "").encode()).digest()
@@ -318,7 +324,7 @@ class Desk:
         unavailable = self.recently_unavailable_models(cfg, key_hash) if is_shop else set()
         public_prices = remote.get("prices", {})
         overrides = self.read("out/image_model_prices.json", {}) if is_shop else {}
-        preferred = self.read(IMAGE_PREFERENCES, {}).get("model") if is_shop else None
+        preferred = self.read(IMAGE_PREFERENCES, {}).get("model")
         ids = {default} if default else set()
         if is_shop:
             ids.update(shopaikey.NANO_LIMITS)
@@ -327,7 +333,7 @@ class Desk:
             if preferred:
                 ids.add(preferred)
         models = []
-        for model in ids:
+        for model in ids - {z_image.MODEL}:
             route = shopaikey.model_route(model) if is_shop else None
             if not route and model != default:
                 continue
@@ -349,6 +355,13 @@ class Desk:
                            "verified": model in available, "unavailable": model in unavailable})
         models.sort(key=lambda m: (m["unavailable"], not m["verified"], m["unit_price"] is None,
                                    m["unit_price"] or 0, m["id"]))
+        if z_image.enabled(cfg):
+            problem = z_image.setup_error(cfg)
+            models.append({"id": z_image.MODEL, "provider": z_image.PROVIDER, "max_references": 1,
+                           "unit_price": 0, "price_source": "local", "price_group": None,
+                           "verified": False, "unavailable": bool(problem), "setup_error": problem})
+            if local_default:
+                default = z_image.MODEL
         default = preferred if any(m["id"] == preferred for m in models) else default
         return {"models": models, "default": default, "shopaikey": is_shop,
                 "key_configured": bool(key) if is_shop else None,
@@ -396,13 +409,15 @@ class Desk:
         for i in jobs:
             if i in selected:
                 visit(i)
-        missing = sorted({d for i in ordered for d in self.refs(jobs[i])
-                          if d not in selected and not self.image_path(d)})
         model = self.get_model(body.model)
+        local = model["provider"] == z_image.PROVIDER
+        missing = sorted({d for i in ordered for d in self.refs(jobs[i])
+                          if (not local or d == jobs[i].get("base")) and d not in selected and not self.image_path(d)})
+        omitted = {i: refs for i in ordered if (refs := z_image.extra_refs(jobs[i]))} if local else {}
         price = model["unit_price"]
         limit = model["max_references"]
         excess = []
-        if limit is not None:
+        if limit is not None and not local:
             for i in ordered:
                 job = jobs[i]
                 # Match build_contents, which sends base, refs, and sheets in order.
@@ -413,7 +428,8 @@ class Desk:
         public = {"token": token, "ids": ordered, "count": len(ordered),
                   "cost": round(len(ordered) * price, 6) if price is not None else None,
                   "unit_price": price, "model": model["id"], "provider": model["provider"],
-                  "model_unavailable": UNAVAILABLE_MODEL_NOTICE if model["unavailable"] else None,
+                  "model_unavailable": (model.get("setup_error") or UNAVAILABLE_MODEL_NOTICE) if model["unavailable"] else None,
+                  "omitted_references": omitted, "z_image_base_only": local and body.z_image_base_only,
                   "price_source": model["price_source"], "price_group": model["price_group"],
                   "max_references": limit, "too_many_refs": excess,
                   "dependents": sorted(dependencies), "implicit": sorted(expand(requested) - requested),
@@ -494,8 +510,9 @@ class Desk:
                     if plan:
                         if plan["fingerprint"] != self.fingerprint():
                             raise RuntimeError("Prompt hoặc cấu hình đã thay đổi. Vui lòng xác nhận lại chi phí.")
-                        if self.get_model(plan["model"])["unavailable"]:
-                            raise RuntimeError(UNAVAILABLE_MODEL_NOTICE)
+                        model = self.get_model(plan["model"])
+                        if model["unavailable"]:
+                            raise RuntimeError(model.get("setup_error") or UNAVAILABLE_MODEL_NOTICE)
                         # A snapshot preserves the exact confirmed set and dependency order.
                         fd, temporary = tempfile.mkstemp(prefix="ui-jobs-", suffix=".json", dir=self.root)
                         with os.fdopen(fd, "w", encoding="utf-8") as f:
@@ -507,6 +524,8 @@ class Desk:
                         command += ["gen_images.py", "--force", "--ids", ",".join(plan["ids"]), "--jobs", temporary,
                                     "--model", plan["model"], "--provider", plan["provider"],
                                     "--price-per-image", str(plan["unit_price"])]
+                        if plan["z_image_base_only"]:
+                            command.append("--z-image-base-only")
                     elif task["kind"] == "dry-run":
                         command += ["gen_images.py", "--dry-run"]
                     elif task["kind"] == "clip":
@@ -638,27 +657,26 @@ def create_app(root=ROOT):
             return desk.overview()
 
     @app.get("/api/image-models")
-    def image_models(refresh: bool = False):
-        desk.refresh_models(force=refresh)
+    def image_models(refresh: bool = False, cached_only: bool = False):
+        if refresh or not cached_only:
+            desk.refresh_models(force=refresh)
         with desk.lock:
             return desk.models()
 
     @app.put("/api/image-models/default")
     def set_default_image_model(body: DefaultImageModel):
         with desk.lock:
-            if not desk.models()["shopaikey"]:
-                raise HTTPException(400, "Chọn model mặc định trong config.json khi dùng Google trực tiếp.")
-            if desk.get_model(body.model)["unavailable"]:
-                raise HTTPException(409, UNAVAILABLE_MODEL_NOTICE)
+            model = desk.get_model(body.model)
+            if model["unavailable"]:
+                raise HTTPException(409, model.get("setup_error") or UNAVAILABLE_MODEL_NOTICE)
             desk.write(IMAGE_PREFERENCES, {"model": body.model}, backup=False)
             return desk.models()
 
     @app.put("/api/image-models/{model_id}/price")
     def image_model_price(model_id: str, body: ModelPrice):
         with desk.lock:
-            if not desk.models()["shopaikey"]:
+            if not desk.get_model(model_id)["provider"].startswith("shopaikey_"):
                 raise HTTPException(400, "Chỉ áp dụng đơn giá riêng cho model ShopAIKey.")
-            desk.get_model(model_id)
             name = "out/image_model_prices.json"
             prices = desk.read(name, {})
             if body.unit_price is None:
@@ -786,7 +804,9 @@ def create_app(root=ROOT):
                 raise HTTPException(409, "Dự toán đã thay đổi hoặc hết hạn. Mở lại hộp xác nhận.")
             model = desk.get_model(plan["model"])
             if model["unavailable"]:
-                raise HTTPException(409, UNAVAILABLE_MODEL_NOTICE)
+                raise HTTPException(409, model.get("setup_error") or UNAVAILABLE_MODEL_NOTICE)
+            if plan["omitted_references"] and not plan["z_image_base_only"]:
+                raise HTTPException(400, "Cần đồng ý chỉ dùng prompt và ảnh nền khi tạo bằng Z-Image.")
             if plan["missing"]:
                 raise HTTPException(400, "Cần tạo các ảnh tham chiếu còn thiếu trước.")
             if plan["too_many_refs"]:
