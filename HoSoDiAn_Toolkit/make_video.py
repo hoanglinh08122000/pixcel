@@ -17,8 +17,10 @@ Ngoài ra: "seq" (chuỗi ảnh và tỷ lệ thời lượng), "dialog" [tên, 
 """
 import argparse, json, subprocess, sys, math, zlib
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+from episode import Episode
 
 ROOT = Path(__file__).parent
 CFG = json.load(open(ROOT / "config.json", encoding="utf-8"))
@@ -36,15 +38,20 @@ def font(size):
     return ImageFont.load_default()
 
 
-def load(img_id):
-    for d in SEARCH:
+def image_path(img_id, episode=None):
+    folders = [episode.out / "images", *SEARCH[1:]] if episode else SEARCH
+    for d in folders:
         p = ROOT / d / f"{img_id}.png"
         if p.exists():
-            im = Image.open(p).convert("RGB")
-            if CFG.get("remove_corner_logo"):
-                im = remove_logo(im)
-            return np.array(im.resize((W, H), Image.BOX)).astype(np.float32)
+            return p
     raise FileNotFoundError(img_id)
+
+
+def load(img_id, episode=None):
+    im = Image.open(image_path(img_id, episode)).convert("RGB")
+    if CFG.get("remove_corner_logo"):
+        im = remove_logo(im)
+    return np.array(im.resize((W, H), Image.BOX)).astype(np.float32)
 
 
 def remove_logo(im):
@@ -229,7 +236,7 @@ def ui_frame(e, local_t):
     return np.array(im)
 
 
-def render(e, fps, out):
+def render(e, fps, out, episode=None):
     T = float(e["duration"])
     n = max(1, int(round(T * fps)))
     seq = e.get("seq", [])
@@ -237,10 +244,10 @@ def render(e, fps, out):
     if "ui" not in e:
         acc = 0
         for k, (img_id, frac) in enumerate(seq):
-            scenes.append((acc, acc + frac, Scene(load(img_id), seed=zlib.crc32(img_id.encode()) % 1000)))
+            scenes.append((acc, acc + frac, Scene(load(img_id, episode), seed=zlib.crc32(img_id.encode()) % 1000)))
             acc += frac
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{OW}x{OH}", "-r", str(fps), "-i", "-",
-           "-vf", "scale=1920:1080:flags=neighbor", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", "-r", "24", str(out)]
+           "-vf", "scale=1920:1080:flags=neighbor,fps=24", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", str(out)]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     fx = e.get("fx", [])
     for i in range(n):
@@ -266,47 +273,81 @@ def render(e, fps, out):
             frame = (frame * (lt / 0.5)).astype(np.uint8)
         p.stdin.write(frame.astype(np.uint8).tobytes())
     p.stdin.close()
-    p.wait()
+    if p.wait():
+        raise subprocess.CalledProcessError(p.returncode, cmd)
 
 
-def roughcut(spec, clips):
-    lst = ROOT / "out/clips/list.txt"
-    lst.write_text("".join(f"file '{c.name}'\n" for c in clips), encoding="utf-8")
-    video = ROOT / "out/_video_only.mp4"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(video)], check=True)
-    out = ROOT / "out/roughcut_ep01.mp4"
-    audio = ROOT / CFG.get("narration", "audio/narration.mp3")
-    if audio.exists():
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-i", str(audio), "-map", "0:v", "-map", "1:a",
-                        "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", str(out)], check=True)
-        video.unlink()
-    else:
-        video.rename(out)
+def clip_matches_duration(clip, duration, fps):
+    probe = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0",
+                            "-show_entries", "stream=duration", "-of", "csv=p=0", str(clip)],
+                           capture_output=True, text=True)
+    try:
+        expected = max(1, round(duration * fps)) / fps
+        return probe.returncode == 0 and abs(float(probe.stdout) - expected) <= 0.5 / 24 + 1e-6
+    except ValueError:
+        return False
+
+
+def roughcut(clips, episode=None):
+    episode = episode or Episode(ROOT)
+    out = episode.draft
+    audio = episode.narration(CFG)
+    with TemporaryDirectory(dir=out.parent) as folder:
+        stage = Path(folder)
+        lst = stage / "list.txt"
+        lst.write_text("".join(f"file '../clips/{c.name}'\n" for c in clips), encoding="utf-8")
+        cmd = ["ffmpeg", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst)]
+        if audio.exists():
+            cmd += ["-i", str(audio), "-map", "0:v", "-map", "1:a", "-c:a", "aac", "-b:a", "192k"]
+        subprocess.run([*cmd, "-c:v", "copy", str(stage / out.name)], check=True)
+        (stage / out.name).replace(out)
+        lst.write_text("".join(f"file '{c.name}'\n" for c in clips), encoding="utf-8")
+        lst.replace(out.parent / "clips/list.txt")
     print("Bản dựng nháp:", out)
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--effects", default="effects_ep01.json")
+    ap.add_argument("--episode", default="ep01")
+    ap.add_argument("--effects")
     ap.add_argument("--scenes")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--roughcut", action="store_true")
     a = ap.parse_args()
-    spec = json.load(open(ROOT / a.effects, encoding="utf-8"))
+    try:
+        episode = Episode(ROOT, a.episode)
+    except ValueError as exc:
+        ap.error(str(exc))
+    effects_path = episode.home / a.effects if a.effects else episode.effects
+    if not effects_path.is_file():
+        ap.error(f"Không tìm thấy phân cảnh của {episode.id}.")
+    spec = json.loads(effects_path.read_text(encoding="utf-8"))
+    if a.roughcut and not spec["scenes"]:
+        ap.error("Thêm ít nhất một cảnh trước khi dựng bản nháp.")
     fps = spec.get("fps", 12)
-    outdir = ROOT / "out/clips"
+    outdir = episode.out / "clips"
     outdir.mkdir(parents=True, exist_ok=True)
     want = {s.strip() for s in a.scenes.split(",")} if a.scenes else None
     clips, missing = [], []
     for e in spec["scenes"]:
         out = outdir / f"{e['scene']}.mp4"
         clips.append(out)
-        if want and e["scene"] not in want:
+        selected = want is not None and e["scene"] in want
+        if want and not selected and not a.roughcut:
             continue
-        if out.exists() and not a.force and not want:
-            continue
+        if out.exists() and not selected and not (a.force and not want):
+            if not a.roughcut:
+                continue
         try:
-            render(e, fps, out)
+            if out.exists() and a.roughcut and not selected and not (a.force and not want):
+                sources = [image_path(img_id, episode) for img_id, _ in e.get("seq", [])]
+                if (all(source.stat().st_mtime_ns <= out.stat().st_mtime_ns for source in sources)
+                        and clip_matches_duration(out, e["duration"], fps)):
+                    continue
+            with TemporaryDirectory(dir=outdir) as folder:
+                staged = Path(folder) / out.name
+                render(e, fps, staged, episode)
+                staged.replace(out)
             print(f"[OK] {e['scene']} ({e['duration']}s)")
         except FileNotFoundError as err:
             missing.append(f"{e['scene']} (thiếu ảnh {err})")
@@ -314,10 +355,9 @@ def main():
     if missing:
         print(f"\n{len(missing)} cảnh chưa dựng được vì thiếu ảnh.")
     if a.roughcut:
-        have = [c for c in clips if c.exists()]
-        if len(have) < len(clips):
-            print(f"Cảnh báo: mới có {len(have)}/{len(clips)} clip; bản nháp sẽ thiếu các cảnh chưa dựng.")
-        roughcut(spec, have)
+        if missing:
+            sys.exit("Chưa thể ghép bản nháp đủ cảnh: " + ", ".join(missing))
+        roughcut(clips, episode)
 
 
 if __name__ == "__main__":

@@ -11,9 +11,12 @@ Ví dụ:
   python gen_images.py --list-models             # liệt kê model ảnh mà API key của bạn dùng được
 """
 import argparse, json, os, re, sys, time, csv
+import base64
 from io import BytesIO
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from PIL import Image, ImageDraw, ImageFont
+from episode import Episode
 import shopaikey
 
 ROOT = Path(__file__).parent
@@ -22,37 +25,39 @@ ASSET_DIRS = {"char": "assets/characters", "loc": "assets/locations", "view": "a
 SEARCH = ["out/images", "assets/characters", "assets/locations", "assets/views", "assets/props"]
 
 
-def find_image(img_id):
-    for d in SEARCH:
+def find_image(img_id, episode=None):
+    folders = [episode.out / "images", *ASSET_DIRS.values()] if episode else SEARCH
+    for d in folders:
         p = ROOT / d / f"{img_id}.png"
         if p.exists():
             return p
     return None
 
 
-def out_path(job):
+def out_path(job, episode=None):
     if job["kind"] == "scene":
-        return ROOT / "out/images" / f"{job['id']}.png"
+        out = episode.out if episode else ROOT / "out"
+        return out / "images" / f"{job['id']}.png"
     return ROOT / ASSET_DIRS[job["kind"]] / f"{job['id']}.png"
 
 
-def build_contents(job, roles):
+def build_contents(job, roles, episode=None):
     """Ảnh gốc đặt đầu tiên, sau đó ảnh tham chiếu và bảng nhân vật; kèm câu giải thích thứ tự ảnh."""
     images, notes = [], []
     if job.get("base"):
-        p = find_image(job["base"])
+        p = find_image(job["base"], episode)
         if not p:
             raise FileNotFoundError(f"thiếu ảnh gốc {job['base']}")
         images.append(Image.open(p).convert("RGB"))
         notes.append(f"Image {len(images)} is the scene to edit.")
     for r in job.get("refs", []):
-        p = find_image(r)
+        p = find_image(r, episode)
         if not p:
             raise FileNotFoundError(f"thiếu ảnh tham chiếu {r}")
         images.append(Image.open(p).convert("RGB"))
         notes.append(f"Image {len(images)} is a reference image ({r}).")
     for c in job.get("chars", []):
-        p = find_image(f"CHAR_{c}")
+        p = find_image(f"CHAR_{c}", episode)
         if not p:
             raise FileNotFoundError(f"thiếu bảng nhân vật CHAR_{c}")
         images.append(Image.open(p).convert("RGB"))
@@ -61,12 +66,27 @@ def build_contents(job, roles):
     return images + [text]
 
 
-def generate(client, model, contents):
+def encode_png(image):
+    buffer = BytesIO()
+    image.save(buffer, "PNG")
+    return base64.b64encode(buffer.getvalue()).decode("ascii")
+
+
+def generate(client, model, contents, *, provider="google"):
     from google.genai import types
+    http_options = None
+    if provider == "shopaikey_native" and len(contents) > 1:
+        images, prompt = contents[:-1], contents[-1]
+        # Use the REST field names for image parts sent through the proxy.
+        parts = [{"inlineData": {"mimeType": "image/png", "data": encode_png(image)}} for image in images]
+        parts.append({"text": prompt})
+        http_options = types.HttpOptions(extra_body={"contents": [{"role": "user", "parts": parts}]})
+        contents = [prompt]
     resp = client.models.generate_content(
         model=model,
         contents=contents,
         config=types.GenerateContentConfig(
+            http_options=http_options,
             response_modalities=["IMAGE"],
             image_config=types.ImageConfig(aspect_ratio=CFG.get("aspect_ratio", "16:9"),
                                            image_size=CFG.get("shopaikey", {}).get("image_size", "1K")),
@@ -82,7 +102,7 @@ def generate(client, model, contents):
 
 def generate_rest(model, contents, provider="shopaikey_rest"):
     """Create one image through the selected ShopAIKey image endpoint."""
-    import base64, requests
+    import requests
     c = CFG["shopaikey"]
     key = shopaikey.credential(ROOT, CFG)
     if not key:
@@ -92,11 +112,7 @@ def generate_rest(model, contents, provider="shopaikey_rest"):
     limit = 4 if is_openai else shopaikey.NANO_LIMITS.get(model, 5)
     if len(images) > limit:
         raise ValueError(f"Model chỉ hỗ trợ tối đa {limit} ảnh tham chiếu.")
-    urls = []
-    for im in images:
-        buf = BytesIO()
-        im.save(buf, "PNG")
-        urls.append("data:image/png;base64," + base64.b64encode(buf.getvalue()).decode())
+    urls = ["data:image/png;base64," + encode_png(image) for image in images]
     ratio = CFG.get("aspect_ratio", "16:9")
     body = {"model": model, "prompt": prompt, "size": ratio, "format": "png"}
     if not is_openai:
@@ -149,8 +165,9 @@ def select(jobs, a):
     return sel
 
 
-def review():
-    imgs = sorted((ROOT / "out/images").glob("S*.png"))
+def review(episode=None):
+    episode = episode or Episode(ROOT)
+    imgs = sorted((episode.out / "images").glob("S*.png"))
     if not imgs:
         print("Chưa có ảnh cảnh nào trong out/images")
         return
@@ -164,14 +181,15 @@ def review():
             x, y = (k % cols) * tw, (k // cols) * (th + 24)
             sheet.paste(Image.open(p).convert("RGB").resize((tw, th)), (x, y + 24))
             d.text((x + 6, y + 5), p.stem, fill=(240, 220, 120))
-        out = ROOT / f"out/review_{page // 16 + 1:02d}.png"
+        out = episode.out / f"review_{page // 16 + 1:02d}.png"
         sheet.save(out)
         print("Đã tạo", out)
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--jobs", default="jobs_ep01.json")
+    ap.add_argument("--episode", default="ep01")
+    ap.add_argument("--jobs")
     ap.add_argument("--only", choices=["assets", "scenes", "all"], default="all")
     ap.add_argument("--ids")
     ap.add_argument("--from", dest="from_")
@@ -186,13 +204,24 @@ def main():
     ap.add_argument("--review", action="store_true")
     ap.add_argument("--list-models", action="store_true")
     a = ap.parse_args()
+    try:
+        episode = Episode(ROOT, a.episode)
+    except ValueError as exc:
+        ap.error(str(exc))
 
     if a.review:
-        return review()
+        return review(episode)
 
-    jobs = json.load(open(ROOT / a.jobs, encoding="utf-8"))
+    jobs_path = episode.home / a.jobs if a.jobs else episode.jobs
+    if not jobs_path.is_file():
+        ap.error(f"Không tìm thấy danh sách ảnh của {episode.id}.")
+    jobs = json.loads(jobs_path.read_text(encoding="utf-8"))
+    if episode.id != "ep01" and not a.jobs:
+        shared = json.loads((episode.root / "jobs_ep01.json").read_text(encoding="utf-8"))
+        assets = {item["id"]: item for item in shared["assets"] + jobs["assets"]}
+        jobs["assets"] = list(assets.values())
     sel = select(jobs, a)
-    todo = [j for j in sel if a.force or not out_path(j).exists()]
+    todo = [j for j in sel if a.force or not out_path(j, episode).exists()]
     price = CFG.get("price_per_image_usd", 0) if a.price_per_image is None else a.price_per_image
     if shopaikey.price_number(price) is None:
         ap.error("Đơn giá phải là số không âm.")
@@ -203,7 +232,7 @@ def main():
     if a.dry_run:
         for j in todo:
             deps = [x for x in [j.get("base")] + j.get("refs", []) + [f"CHAR_{c}" for c in j.get("chars", [])] if x]
-            missing = [x for x in deps if not find_image(x) and x not in {t["id"] for t in todo}]
+            missing = [x for x in deps if not find_image(x, episode) and x not in {t["id"] for t in todo}]
             flag = f"  <-- THIẾU: {', '.join(missing)}" if missing else ""
             print(f"  {j['id']:<16} base={j.get('base') or '-':<14} chars={','.join(j.get('chars', [])) or '-'}{flag}")
         return
@@ -235,7 +264,7 @@ def main():
                 print(m.name)
         return
 
-    log = ROOT / "out/gen_log.csv"
+    log = episode.out / "gen_log.csv"
     if provider.startswith("shopaikey_") and not key:
         key = shopaikey.credential(ROOT, CFG)
     price_detail = json.dumps({"model": a.model, "unit_price": price}) if a.price_per_image is not None else ""
@@ -251,14 +280,17 @@ def main():
             t0 = time.time()
             for attempt in range(1, 4):
                 try:
-                    contents = build_contents(j, jobs.get("roles", {}))
+                    contents = build_contents(j, jobs.get("roles", {}), episode)
                     if provider in ("shopaikey_rest", "shopaikey_openai"):
                         img = generate_rest(a.model, contents, provider)
                     else:
-                        img = generate(client, a.model, contents)
-                    p = out_path(j)
+                        img = generate(client, a.model, contents, provider=provider)
+                    p = out_path(j, episode)
                     p.parent.mkdir(parents=True, exist_ok=True)
-                    img.save(p)
+                    with TemporaryDirectory(prefix=".image-", dir=p.parent) as folder:
+                        staged = Path(folder) / p.name
+                        img.save(staged)
+                        staged.replace(p)
                     ok += 1
                     print(f"[OK]   {j['id']} ({time.time() - t0:.0f}s)")
                     w.writerow([time.strftime("%F %T"), j["id"], "ok", round(time.time() - t0), price_detail])

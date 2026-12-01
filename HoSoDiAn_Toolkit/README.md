@@ -43,6 +43,12 @@ Hai lệnh chính:
 
 Ảnh cảnh có thứ tự phụ thuộc (ví dụ S10 chỉnh từ S09, S02_end chỉnh từ S02), nên chạy theo thứ tự số cảnh. Nếu tạo lại một ảnh gốc, nhớ tạo lại cả các ảnh chỉnh từ nó.
 
+### Quản lý nhiều tập
+
+Trong giao diện, bấm **Tạo tập** và nhập tên. Dùng **Thêm cảnh** để nhập prompt, chọn ảnh nền và nhân vật tham chiếu, hoặc tạo thẻ chữ hay dùng lại ảnh có sẵn. Nếu nhập prompt khung cuối, hai khung chia đều thời lượng cảnh. Dùng **Tải lời kể MP3** để nạp bản thu, chọn thời lượng theo các mốc lời kể và bấm **Dựng bản nháp toàn tập**. Bộ chọn **Tập phim** ở đầu trang mở lại tập bất kỳ.
+
+Từ tập 02, nội dung nằm trong `episodes/ep02/`, gồm `jobs.json`, `effects.json`, `audio/` và `out/`. Các tập dùng chung `assets/` và cấu hình nhà cung cấp. Trong terminal, dùng `python gen_images.py --episode ep02 --dry-run` để xem các việc cần tạo và `python make_video.py --episode ep02 --roughcut` để dựng nháp. Bỏ `--episode` sẽ dùng tập 01 với các đường dẫn cũ.
+
 ## 3. Sửa nội dung
 
 - **Prompt:** `jobs_ep01.json`. Mỗi việc có `base` (ảnh được chỉnh sửa), `refs` (ảnh tham chiếu thêm), `chars` (bảng nhân vật đính kèm) và `prompt`.

@@ -33,7 +33,8 @@ class DeskTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(prefix="hoso-ui-test-")
         self.root = Path(self.tmp.name)
-        for name in ["config.json", "jobs_ep01.json", "effects_ep01.json", "gen_images.py", "make_video.py", "shopaikey.py"]:
+        for name in ["config.json", "jobs_ep01.json", "effects_ep01.json", "gen_images.py",
+                     "make_video.py", "shopaikey.py", "episode.py"]:
             shutil.copy2(SOURCE / name, self.root / name)
         self.app = module.create_app(self.root)
         self.desk = self.app.state.desk
@@ -50,10 +51,11 @@ class DeskTests(unittest.TestCase):
         Image.new("RGB", (640, 360), color).save(p)
         return p
 
-    def wait_task(self, task_id):
+    def wait_task(self, task_id, episode="ep01"):
         deadline = time.monotonic() + 10
         while time.monotonic() < deadline:
-            task = next(t for t in self.client.get("/api/queue").json() if t["id"] == task_id)
+            tasks = self.client.get("/api/queue", params={"episode": episode}).json()
+            task = next(t for t in tasks if t["id"] == task_id)
             if task["status"] in ("done", "failed"):
                 return task
             time.sleep(0.04)
@@ -158,7 +160,9 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(bad.status_code, 400)
 
     def test_plan_matches_cli_variants_and_orders_transitive_dependencies(self):
-        plan = self.client.post("/api/generation/preview", json={"ids": ["S02"]}).json()
+        model = "nano-banana-2"
+        self.client.put(f"/api/image-models/{model}/price", json={"unit_price": .067}).raise_for_status()
+        plan = self.client.post("/api/generation/preview", json={"ids": ["S02"], "model": model}).json()
         self.assertEqual(plan["ids"], ["S02", "S02_end"])
         self.assertEqual(plan["count"], 2)
         self.assertAlmostEqual(plan["cost"], .134)
@@ -220,6 +224,9 @@ print(os.environ.get('SHOPAIKEY_API_KEY',''))
         self.assertEqual(self.client.post("/api/generation/confirm", json={"token": plan["token"]}).status_code, 409)
 
     def test_overview_counts_log_results_without_exposing_detail(self):
+        config = self.desk.read("config.json")
+        config["price_per_image_usd"] = .067
+        self.desk.write("config.json", config, backup=False)
         out = self.root / "out"
         out.mkdir()
         (out / "gen_log.csv").write_text("time,id,status,seconds,detail\n1,S01,ok,1,private\n2,S02,error,1,private\n3,S03,missing,0,private\n")
@@ -264,7 +271,7 @@ print(os.environ.get('SHOPAIKEY_API_KEY',''))
         self.assertEqual((overview["model"], overview["unit_price"]), (model, 0.04))
 
     def test_no_channel_log_blocks_generation_until_catalog_rechecks_model(self):
-        model = "gemini-3.1-flash-image"
+        _, model = module.shopaikey.default_model(self.desk.read("config.json"))
         payload = {"ids": ["S65"], "model": model}
         log = self.root / "out/gen_log.csv"
         log.parent.mkdir()
@@ -350,6 +357,37 @@ print(os.environ.get('SHOPAIKEY_API_KEY',''))
             discovered = module.shopaikey.discover("key-for-test")
         self.assertIn(model, discovered["available"])
 
+    def test_native_shop_request_sends_base_as_inline_png(self):
+        import httpx
+        from google import genai
+        from google.genai import types
+
+        gen_spec = importlib.util.spec_from_file_location("test_generator", self.root / "gen_images.py")
+        generator = importlib.util.module_from_spec(gen_spec)
+        gen_spec.loader.exec_module(generator)
+        model = "gemini-nano-banana-2.1"
+        self.image("LOC_01A", color="red")
+        job = self.desk.jobs()["LOC_01A_SANG"]
+
+        def send(request):
+            self.assertEqual(request.url.path, f"/v1beta/models/{model}:generateContent")
+            content, = json.loads(request.content)["contents"]
+            self.assertEqual(content["role"], "user")
+            base, prompt = content["parts"]
+            self.assertIn(job["prompt"], prompt["text"])
+            blob = base["inlineData"]
+            self.assertEqual(blob["mimeType"], "image/png")
+            with Image.open(io.BytesIO(base64.b64decode(blob["data"]))) as sent:
+                with Image.open(generator.find_image("LOC_01A")) as original:
+                    self.assertEqual(sent.tobytes(), original.convert("RGB").tobytes())
+            return httpx.Response(200, json={"candidates": [{"content": {"role": "model", "parts": [base]}}]})
+
+        with httpx.Client(transport=httpx.MockTransport(send)) as http:
+            options = types.HttpOptions(base_url="https://provider.invalid", api_version="v1beta", httpx_client=http)
+            with genai.Client(api_key="key-for-test", http_options=options) as client:
+                output = generator.generate(client, model, generator.build_contents(job, {}), provider="shopaikey_native")
+        self.assertEqual(output.getpixel((0, 0)), (255, 0, 0))
+
     def test_rest_request_uses_selected_model_and_correct_image_endpoint(self):
         gen_spec = importlib.util.spec_from_file_location("test_generator", self.root / "gen_images.py")
         generator = importlib.util.module_from_spec(gen_spec)
@@ -399,6 +437,64 @@ print(os.environ.get('SHOPAIKEY_API_KEY',''))
         self.assertEqual(self.client.get("/api/images/not_found/file").status_code, 404)
         self.assertEqual(self.client.post("/api/queue", json={"kind": "clip", "scene": "../../etc/passwd"}).status_code, 404)
 
+    def test_episode_creation_and_media_isolation(self):
+        shared = self.image("CHAR_KHANG", directory="assets/characters")
+        self.image("LOC_01A", directory="assets/locations")
+        old_image = self.image("S01")
+        original = self.desk.path("jobs_ep01.json").read_bytes()
+        response = self.client.post("/api/episodes", json={"title": "Tập mới"})
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(response.json(), {"id": "ep02", "title": "Tập mới"})
+        self.assertEqual([item["id"] for item in self.client.get("/api/episodes").json()], ["ep01", "ep02"])
+        params = {"episode": "ep02"}
+        self.assertEqual(self.client.get("/api/catalog", params=params).json()["scenes"], [])
+        self.assertEqual(self.client.get("/api/catalog", params={"episode": "ep03"}).status_code, 404)
+        self.assertEqual(self.client.get("/api/catalog", params={"episode": "../ep02"}).status_code, 404)
+        data = {"duration": 5, "prompt": "Khang nhìn ra sân", "end_prompt": "Khang quay vào",
+                "base": "LOC_01A", "chars": ["KHANG"]}
+        scene = self.client.post("/api/scenes", params=params, json=data)
+        self.assertEqual(scene.status_code, 201)
+        self.assertEqual(scene.json()["id"], "S01")
+        detail = self.client.get("/api/images/S01_end", params=params).json()
+        self.assertEqual(detail["job"]["base"], "S01")
+        self.assertEqual(detail["references"][-1]["id"], "CHAR_KHANG")
+        self.assertEqual(self.client.get(detail["references"][-1]["url"]).content, shared.read_bytes())
+        self.assertEqual(self.client.get("/api/images/S01/file", params=params).status_code, 404)
+        new_image = self.image("S01", color="green", directory="episodes/ep02/out/images")
+        scene_catalog = self.client.get("/api/catalog", params=params).json()["scenes"][0]
+        self.assertEqual(scene_catalog["seq"], [["S01", 0.5], ["S01_end", 0.5]])
+        self.assertEqual(self.client.get(scene_catalog["url"]).content, new_image.read_bytes())
+        self.assertEqual(self.client.get("/api/images/S01/file").content, old_image.read_bytes())
+        self.assertEqual(self.desk.path("jobs_ep01.json").read_bytes(), original)
+        task = self.client.post("/api/queue", params=params, json={"kind": "dry-run"}).json()
+        self.assertEqual(self.wait_task(task["id"], "ep02")["status"], "done")
+        self.assertEqual(self.client.get("/api/queue").json(), [])
+
+    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "FFmpeg is not installed")
+    def test_episode_renders_with_its_uploaded_narration(self):
+        params = {"episode": self.client.post("/api/episodes", json={"title": "Tên tập 2"}).json()["id"]}
+        response = self.client.post("/api/scenes", params=params, json={
+            "mode": "card", "duration": 0.5, "title": "Tập 2", "text": "Lời mở đầu",
+        })
+        self.assertEqual(response.status_code, 201)
+        audio = subprocess.check_output(["ffmpeg", "-v", "error", "-f", "lavfi",
+                                         "-i", "sine=frequency=440:duration=0.35", "-f", "mp3", "-"])
+        endpoint = "/api/narration"
+        headers = {"Content-Type": "audio/mpeg"}
+        self.assertEqual(self.client.put(endpoint, params=params, headers=headers, content=b"text").status_code, 400)
+        self.assertEqual(self.client.put(endpoint, params=params, headers=headers, content=audio).status_code, 200)
+        task = self.client.post("/api/queue", params=params, json={"kind": "roughcut"}).json()
+        self.assertEqual(self.wait_task(task["id"], "ep02")["status"], "done")
+        overview = self.client.get("/api/overview", params=params).json()
+        self.assertTrue(overview["has_narration"])
+        self.assertEqual(self.client.get(overview["roughcut"], headers={"Range": "bytes=0-31"}).status_code, 206)
+        draft = self.root / "episodes/ep02/out/roughcut_ep02.mp4"
+        tracks = subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type",
+                                          "-of", "csv=p=0", str(draft)], text=True).splitlines()
+        self.assertEqual(tracks, ["video", "audio"])
+        self.assertFalse((self.root / "out/roughcut_ep01.mp4").exists())
+        self.assertFalse((self.root / "audio/narration.mp3").exists())
+
     @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "FFmpeg is not installed")
     def test_real_clip_and_roughcut_render(self):
         self.image("S01")
@@ -409,13 +505,24 @@ print(os.environ.get('SHOPAIKEY_API_KEY',''))
         self.assertEqual(self.wait_task(task["id"])["status"], "done")
         clip = self.root / "out/clips/S01.mp4"
         probe = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0",
-                                "-show_entries", "stream=width,height", "-of", "json", str(clip)],
+                                "-show_entries", "stream=width,height,nb_frames", "-of", "json", str(clip)],
                                capture_output=True, text=True, check=True)
-        self.assertEqual(json.loads(probe.stdout)["streams"][0], {"width": 1920, "height": 1080})
+        self.assertEqual(json.loads(probe.stdout)["streams"][0], {"width": 1920, "height": 1080, "nb_frames": "6"})
         self.assertEqual(self.client.get("/api/clips/S01", headers={"Range": "bytes=0-31"}).status_code, 206)
+        self.client.put("/api/scenes/S01/effects", json={"duration": 0.5, "fx": []}).raise_for_status()
         task = self.client.post("/api/queue", json={"kind": "roughcut"}).json()
         self.assertEqual(self.wait_task(task["id"])["status"], "done")
-        self.assertTrue((self.root / "out/roughcut_ep01.mp4").stat().st_size)
+        draft = self.root / "out/roughcut_ep01.mp4"
+        frames = subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0",
+                                          "-show_entries", "stream=nb_frames", "-of", "csv=p=0", str(draft)])
+        self.assertEqual(int(frames), 12)
+        original = draft.read_bytes()
+        spec = self.desk.read("effects_ep01.json")
+        spec["scenes"].append({"scene": "S02", "duration": 1, "seq": [["S02", 1]]})
+        self.desk.write("effects_ep01.json", spec)
+        task = self.client.post("/api/queue", json={"kind": "roughcut"}).json()
+        self.assertEqual(self.wait_task(task["id"])["status"], "failed")
+        self.assertEqual(draft.read_bytes(), original)
 
     def test_sse_replays_events_after_last_seen_id(self):
         self.desk.emit("log", text="dòng đầu")
@@ -429,7 +536,7 @@ print(os.environ.get('SHOPAIKEY_API_KEY',''))
                 return False
 
         async def check():
-            response = await endpoint(Request())
+            response = await endpoint(Request(), self.desk)
             frame = await anext(response.body_iterator)
             self.assertIn("id: 2", frame)
             self.assertIn("event: log", frame)

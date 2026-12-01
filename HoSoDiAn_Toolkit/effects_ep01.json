@@ -4,7 +4,7 @@
   {
    "scene": "S01",
    "type": "NỀN",
-   "duration": 9,
+   "duration": 12.5,
    "fx": [
     "mist",
     "lights"
@@ -19,7 +19,7 @@
   {
    "scene": "S02",
    "type": "HĐ",
-   "duration": 7,
+   "duration": 6.25,
    "seq": [
     [
      "S02",
@@ -35,7 +35,7 @@
   {
    "scene": "S03",
    "type": "NỀN",
-   "duration": 9,
+   "duration": 6.75,
    "fx": [
     "mist"
    ],
@@ -49,7 +49,7 @@
   {
    "scene": "S04",
    "type": "LD",
-   "duration": 6,
+   "duration": 4.5,
    "seq": [
     [
      "VIEW_WELL_TOP",
@@ -64,7 +64,7 @@
   {
    "scene": "S05",
    "type": "UI",
-   "duration": 4,
+   "duration": 4.75,
    "ui": {
     "style": "title",
     "title": "HỒ SƠ DỊ ÁN",
@@ -75,7 +75,7 @@
   {
    "scene": "S06",
    "type": "NỀN",
-   "duration": 8,
+   "duration": 8.25,
    "seq": [
     [
      "LOC_01A_SANG",
@@ -90,7 +90,7 @@
   {
    "scene": "S07",
    "type": "NỀN",
-   "duration": 13,
+   "duration": 13.5,
    "fx": [
     "lights",
     "dust"
@@ -105,7 +105,7 @@
   {
    "scene": "S08",
    "type": "CẬN",
-   "duration": 9,
+   "duration": 5.5,
    "seq": [
     [
      "PROP_BOARD",
@@ -119,7 +119,7 @@
   {
    "scene": "S09",
    "type": "NỀN",
-   "duration": 18,
+   "duration": 21.5,
    "fx": [
     "sway"
    ],
@@ -151,7 +151,7 @@
   {
    "scene": "S11",
    "type": "TƯ THẾ",
-   "duration": 9,
+   "duration": 6,
    "seq": [
     [
      "S11",
@@ -167,7 +167,7 @@
   {
    "scene": "S12",
    "type": "UI",
-   "duration": 9,
+   "duration": 6.75,
    "ui": {
     "style": "card",
     "title": "HỒ SƠ SỐ 01",
@@ -183,7 +183,7 @@
   {
    "scene": "S13",
    "type": "NỀN",
-   "duration": 7,
+   "duration": 6.25,
    "fx": [
     "sway"
    ],
@@ -197,7 +197,7 @@
   {
    "scene": "S14",
    "type": "HĐ",
-   "duration": 12,
+   "duration": 11.75,
    "seq": [
     [
      "LOC_05D",
@@ -215,7 +215,7 @@
   {
    "scene": "S15",
    "type": "NỀN",
-   "duration": 16,
+   "duration": 22.25,
    "fx": [
     "smoke",
     "sway"
@@ -234,7 +234,7 @@
   {
    "scene": "S16",
    "type": "CẬN",
-   "duration": 8,
+   "duration": 4,
    "fx": [
     "smoke"
    ],
@@ -248,7 +248,7 @@
   {
    "scene": "S17",
    "type": "HĐ",
-   "duration": 12,
+   "duration": 13.75,
    "seq": [
     [
      "S13",
@@ -266,7 +266,7 @@
   {
    "scene": "S18",
    "type": "TƯ THẾ",
-   "duration": 12,
+   "duration": 7.75,
    "fx": [
     "smoke"
    ],
@@ -280,7 +280,7 @@
   {
    "scene": "S19",
    "type": "NỀN",
-   "duration": 7,
+   "duration": 6.75,
    "fx": [
     "sway"
    ],
@@ -294,7 +294,7 @@
   {
    "scene": "S20",
    "type": "CẬN",
-   "duration": 16,
+   "duration": 15.75,
    "seq": [
     [
      "VIEW_WELL_WALL",
@@ -309,7 +309,7 @@
   {
    "scene": "S21",
    "type": "NỀN",
-   "duration": 12,
+   "duration": 5.5,
    "fx": [
     "sway2",
     "cold"
@@ -324,7 +324,7 @@
   {
    "scene": "S22",
    "type": "LD",
-   "duration": 12,
+   "duration": 11,
    "seq": [
     [
      "VIEW_WELL_TOP",
@@ -340,7 +340,7 @@
   {
    "scene": "S23",
    "type": "TƯ THẾ",
-   "duration": 12,
+   "duration": 4.25,
    "fx": [
     "sway"
    ],
@@ -354,7 +354,7 @@
   {
    "scene": "S24",
    "type": "UI",
-   "duration": 16,
+   "duration": 4.25,
    "ui": {
     "style": "card",
     "title": "NGHI PHẠM",
@@ -369,7 +369,7 @@
   {
    "scene": "S25",
    "type": "CẬN",
-   "duration": 10,
+   "duration": 7.25,
    "seq": [
     [
      "PROP_PHOTOS",
@@ -383,7 +383,7 @@
   {
    "scene": "S26",
    "type": "NỀN",
-   "duration": 15,
+   "duration": 5,
    "fx": [
     "smoke",
     "sway"
@@ -398,7 +398,7 @@
   {
    "scene": "S27",
    "type": "CẬN",
-   "duration": 11,
+   "duration": 6.75,
    "seq": [
     [
      "VIEW_DINH_FLOOR",
@@ -413,7 +413,7 @@
   {
    "scene": "S28",
    "type": "NỀN",
-   "duration": 18,
+   "duration": 17,
    "fx": [
     "sway"
    ],
@@ -427,7 +427,7 @@
   {
    "scene": "S29",
    "type": "UI",
-   "duration": 11,
+   "duration": 8.5,
    "ui": {
     "style": "card",
     "title": "NGHI PHẠM",
@@ -442,7 +442,7 @@
   {
    "scene": "S30",
    "type": "TƯ THẾ",
-   "duration": 10,
+   "duration": 6,
    "seq": [
     [
      "S30",
@@ -460,7 +460,7 @@
   {
    "scene": "S31",
    "type": "CẬN",
-   "duration": 11,
+   "duration": 20,
    "seq": [
     [
      "PROP_DEP",
@@ -473,7 +473,7 @@
   {
    "scene": "S32",
    "type": "NỀN",
-   "duration": 11,
+   "duration": 5.5,
    "fx": [
     "sway"
    ],
@@ -487,7 +487,7 @@
   {
    "scene": "S33",
    "type": "CẬN",
-   "duration": 7,
+   "duration": 4.5,
    "seq": [
     [
      "VIEW_TRACKS",
@@ -500,7 +500,7 @@
   {
    "scene": "S34",
    "type": "NỀN",
-   "duration": 7,
+   "duration": 9,
    "fx": [
     "sway"
    ],
@@ -514,7 +514,7 @@
   {
    "scene": "S35",
    "type": "NỀN",
-   "duration": 11,
+   "duration": 4,
    "seq": [
     [
      "S35",
@@ -532,7 +532,7 @@
   {
    "scene": "S36",
    "type": "NỀN",
-   "duration": 8,
+   "duration": 18.5,
    "seq": [
     [
      "FLASH_1972",
@@ -548,7 +548,7 @@
   {
    "scene": "S37",
    "type": "HĐ",
-   "duration": 9,
+   "duration": 3.5,
    "seq": [
     [
      "LOC_10_DEM",
@@ -564,7 +564,7 @@
   {
    "scene": "S38",
    "type": "CẬN",
-   "duration": 6,
+   "duration": 5,
    "seq": [
     [
      "VIEW_PADLOCK",
@@ -579,10 +579,10 @@
   {
    "scene": "S39",
    "type": "NỀN",
-   "duration": 9,
+   "duration": 8.75,
    "seq": [
     [
-     "LOC_10B",
+     "S39",
      1
     ]
    ],
@@ -593,7 +593,7 @@
   {
    "scene": "S40",
    "type": "HĐ",
-   "duration": 9,
+   "duration": 6,
    "seq": [
     [
      "S37",
@@ -612,7 +612,7 @@
   {
    "scene": "S41",
    "type": "HĐ",
-   "duration": 6,
+   "duration": 8,
    "seq": [
     [
      "S41",
@@ -628,7 +628,7 @@
   {
    "scene": "S42",
    "type": "NỀN",
-   "duration": 9,
+   "duration": 22.5,
    "fx": [
     "sway"
    ],
@@ -646,7 +646,7 @@
   {
    "scene": "S43",
    "type": "TƯ THẾ",
-   "duration": 9,
+   "duration": 11.75,
    "dialog": [
     "Khang",
     "Quá nửa đêm không thấy tôi về, bà lên công an huyện tìm ông Đức."
@@ -662,7 +662,7 @@
   {
    "scene": "S44",
    "type": "NỀN",
-   "duration": 6,
+   "duration": 10,
    "fx": [
     "smoke",
     "lights"
@@ -677,7 +677,7 @@
   {
    "scene": "S45",
    "type": "TƯ THẾ",
-   "duration": 6,
+   "duration": 5.25,
    "seq": [
     [
      "S45",
@@ -695,7 +695,7 @@
   {
    "scene": "S46",
    "type": "UI",
-   "duration": 6,
+   "duration": 3.75,
    "ui": {
     "style": "card",
     "title": "BẠN ĐÃ ĐỦ MANH MỐI",
@@ -710,7 +710,7 @@
   {
    "scene": "S47",
    "type": "HĐ",
-   "duration": 15,
+   "duration": 7.5,
    "seq": [
     [
      "S47",
@@ -728,7 +728,7 @@
   {
    "scene": "S48",
    "type": "CẬN",
-   "duration": 18,
+   "duration": 10.5,
    "fx": [
     "lights",
     "drip"
@@ -743,7 +743,7 @@
   {
    "scene": "S49",
    "type": "UI",
-   "duration": 31,
+   "duration": 31.5,
    "ui": {
     "style": "card",
     "title": "SUY LUẬN",
@@ -758,7 +758,7 @@
   {
    "scene": "S50",
    "type": "NỀN",
-   "duration": 15,
+   "duration": 18.25,
    "fx": [
     "drip",
     "lights"
@@ -773,7 +773,7 @@
   {
    "scene": "S51",
    "type": "LD",
-   "duration": 12,
+   "duration": 11.5,
    "fx": [
     "cold",
     "lights"
@@ -788,7 +788,7 @@
   {
    "scene": "S52",
    "type": "TƯ THẾ",
-   "duration": 8,
+   "duration": 6,
    "fx": [
     "cold",
     "shake"
@@ -807,7 +807,7 @@
   {
    "scene": "S53",
    "type": "NỀN",
-   "duration": 15,
+   "duration": 11.5,
    "fx": [
     "lights"
    ],
@@ -821,7 +821,7 @@
   {
    "scene": "S54",
    "type": "CẬN",
-   "duration": 12,
+   "duration": 8.25,
    "seq": [
     [
      "VIEW_HAT",
@@ -835,7 +835,7 @@
   {
    "scene": "S55",
    "type": "HĐ",
-   "duration": 8,
+   "duration": 6.25,
    "seq": [
     [
      "LOC_09",
@@ -853,7 +853,7 @@
   {
    "scene": "S56",
    "type": "NỀN",
-   "duration": 7,
+   "duration": 10.75,
    "fx": [
     "lights"
    ],
@@ -871,7 +871,7 @@
   {
    "scene": "S57",
    "type": "HĐ",
-   "duration": 12,
+   "duration": 13.75,
    "seq": [
     [
      "LOC_10_DEM",
@@ -890,7 +890,7 @@
   {
    "scene": "S58",
    "type": "TƯ THẾ",
-   "duration": 8,
+   "duration": 4.25,
    "fx": [
     "shake"
    ],
@@ -904,7 +904,7 @@
   {
    "scene": "S59",
    "type": "NỀN",
-   "duration": 12,
+   "duration": 9.5,
    "fx": [
     "sway",
     "lights"
@@ -923,7 +923,7 @@
   {
    "scene": "S60",
    "type": "LD",
-   "duration": 18,
+   "duration": 15.25,
    "fx": [
     "cold",
     "mist"
@@ -938,7 +938,7 @@
   {
    "scene": "S61",
    "type": "CẬN",
-   "duration": 13,
+   "duration": 13.75,
    "seq": [
     [
      "PROP_HAIR",
@@ -953,7 +953,7 @@
   {
    "scene": "S62",
    "type": "CẬN",
-   "duration": 12,
+   "duration": 6.25,
    "fx": [
     "drip"
    ],
@@ -968,7 +968,7 @@
   {
    "scene": "S63",
    "type": "NỀN",
-   "duration": 19,
+   "duration": 19.75,
    "fx": [
     "lights"
    ],
@@ -986,7 +986,7 @@
   {
    "scene": "S64",
    "type": "CẬN",
-   "duration": 6,
+   "duration": 4.75,
    "fx": [
     "lights"
    ],
@@ -1000,7 +1000,7 @@
   {
    "scene": "S65",
    "type": "LD",
-   "duration": 6,
+   "duration": 8.416667,
    "fx": [
     "drip",
     "cold"
@@ -1021,8 +1021,7 @@
     "title": "HẾT TẬP 01",
     "lines": [
      "Câu chuyện hoàn toàn hư cấu. Mọi nhân vật, địa danh và sự kiện đều không có thật.",
-     "Một số chi tiết được lấy cảm hứng từ văn hóa dân gian.",
-     "Hình ảnh được tạo với sự hỗ trợ của AI."
+     "Một số chi tiết được lấy cảm hứng từ văn hóa dân gian."
     ]
    },
    "fx": []

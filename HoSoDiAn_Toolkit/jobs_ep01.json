@@ -49,7 +49,7 @@
    "id": "LOC_01A_SANG",
    "kind": "loc",
    "base": "LOC_01A",
-   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image: same house in soft early morning light, light mist in the courtyard, window lamp off. Keep every object in the same position. No anti-aliasing, no smooth gradients, no photorealism, no 3D, no text, no watermark."
+   "prompt": "Edit Image 1 (LOC_01A) in place. Change only the time of day from evening to early morning with soft diffuse daylight, a pale blue sky, and the small window lamp and its orange glow extinguished. Keep the original 16:9 framing, camera angle, perspective, silhouettes, and object positions. Preserve the same Vietnamese yellow plaster house, red tile roof, open wooden double door, motorbike, palm tree, banana plants, earthenware jar, brick wall, bamboo fence, and background. Preserve the original 16-bit pixel art and hard square pixel edges. No new buildings, objects, people, or text."
   },
   {
    "id": "LOC_02",
@@ -184,22 +184,22 @@
   {
    "id": "S02",
    "kind": "scene",
-   "base": "LOC_05B",
-   "refs": [],
+   "base": "LOC_05",
+   "refs": [
+    "LOC_05B"
+   ],
    "chars": [
     "MEN"
    ],
-   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add the characters into it. The village woman has short black hair tied back and wears a faded blue blouse and black trousers. Close-up of the well rim: the village woman's hands lower a rope and a wooden bucket into the dark well. Light falls on their clothes so the colors stay visible. Keep the background and lighting completely unchanged. Do not add anything that is not described here. No text, no watermark. No long hair on the village woman."
+   "prompt": "Reframe the mossy stone well of Image 1 (LOC_05) into a tight 16:9 close-up. Use Image 2 (LOC_05B) for the dim, blue pre-dawn light and faint mist. Frame the open well rim at lower left and center and Mến from Image 3 at right, leaning over in profile with her short tied-back black hair, faded blue blouse and black trousers. Show both her hands feeding a single vertical rope tied to a small wooden bucket, with the bucket clearly visible just below the rim in the dark opening. Match the rough mossy masonry and hard square 16-bit pixels. No other bucket or rope in frame, no daylight, no text or watermark."
   },
   {
    "id": "S02_end",
    "kind": "scene",
    "base": "S02",
    "refs": [],
-   "chars": [
-    "MEN"
-   ],
-   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image with one change only: the wooden bucket has disappeared down into the dark well; only the rope hangs taut over the rim, her hands still holding it. Everything else stays exactly the same. No text, no watermark."
+   "chars": [],
+   "prompt": "Edit Image 1 (S02) in place for a matched cut. Keep the exact 16:9 framing, lighting, mist, mossy well rim, and Mến's face, clothing, posture and hands. Change only the lower opening: the wooden bucket has descended out of sight, so remove the bucket and its handle and extend the same taut rope vertically at the same position down into darkness. Mến still grips the rope in the same pose. Preserve the 16-bit pixel art. No substitute bucket, splash, new objects, text or watermark."
   },
   {
    "id": "S03",
@@ -228,7 +228,7 @@
     "KHANG",
     "BA_NHAN"
    ],
-   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add the characters into it. The tall thin man wears a light olive green army shirt with rolled sleeves, light khaki trousers and black rubber sandals. The old woman wears a dark headscarf tied under her chin, a brown peasant blouse and black trousers. The old woman stands at the open wooden door talking to the tall thin man, who stands on the doorstep facing her. Light falls on their clothes so the colors stay visible. Keep the background and lighting completely unchanged. Do not add anything that is not described here. No text, no watermark. No jacket, no coat, no dark clothes on the tall man."
+   "prompt": "Edit Image 1 (LOC_01A_SANG) as the canvas. Preserve its 16:9 crop, dawn light, yellow-plaster house, red roof, parked motorbike, palm, jar, courtyard and bamboo fence. At the existing open double door, add Bà Nhàn on the right side of the threshold talking to Khang, who stands to her left on the doorstep facing her. Match Bà Nhàn to Image 3, with a dark tied headscarf, brown peasant blouse and loose black trousers. Match Khang to Image 2, with a light olive rolled-sleeve army shirt, light khaki trousers, black sandals and a brown notebook. Use two full-body figures scaled to the doorway, with matching hard square pixels and soft morning light. Only add the two characters and their contact shadows. No text or extra people."
   },
   {
    "id": "S10",
@@ -238,7 +238,7 @@
    "chars": [
     "LANH"
    ],
-   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image with one change only. The small young woman has a long single black braid and wears a light brown blouse, black trousers and a silver bracelet on her right wrist. Add the small young woman pushing an old bicycle loaded with bundles of goods into the courtyard behind the old woman. Everything else stays exactly the same. No purple, no dress, no skirt on the young woman. No text, no watermark."
+   "prompt": "Edit Image 1 (S09) as the canvas. Keep the exact camera, lighting, background, parked motorbike, and the poses and positions of Khang and Bà Nhàn. In the courtyard entrance on the right, add Lành walking toward the house while pushing an old pedal bicycle with bundled goods tied to its rear rack. Use Lành from Image 2, with her straw conical hat, one long black braid, a light brown blouse, loose black trousers, and a silver bracelet on her right wrist. Keep both her feet on the ground, and keep the bicycle separate from the parked motorbike. Match the same 16-bit pixel-art style and morning light. Only add Lành, her bicycle and their contact shadows. No text or extra people."
   },
   {
    "id": "S11",
@@ -376,7 +376,7 @@
    "chars": [
     "LANH"
    ],
-   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add the characters into it. The small young woman has a long single black braid and wears a light brown blouse, black trousers and a silver bracelet on her right wrist. The small young woman walks along the dirt path behind the bamboo grove. Light falls on their clothes so the colors stay visible. Keep the background and lighting completely unchanged. Do not add anything that is not described here. No text, no watermark. No purple, no dress, no skirt on the young woman."
+   "prompt": "Draw the next shot at the edge of the same village well clearing in Image 1 (LOC_05D), on the narrow beaten earth footpath immediately behind the bamboo that borders the well. Use an adjacent camera angle close to the path, retaining the overcast daytime, wet earthy greens, gray mist and the same dense mature vegetation of Image 1. In the distance through the foliage one can still recognize the small round stone well, its wooden posts and rope cordon. The near path is lined by bamboo and patchy wild grass with one tiny nearly hidden worn dark sandal at its edge, to be revealed in the next shot. Lành from Image 2 is the one adult woman: short stature, bareheaded, single long black braid, light brown buttoned blouse, loose black trousers, silver bracelet on her right wrist. She is prominent enough to read as a standing figure at 320×180, three-quarter view mid-step on the path approaching the grassy verge and looking down to the right. Do not make her a tiny distant dot. Restrained 16-bit pixel art, hard square pixels like the base, muted rural northern Vietnam in 1994. Keep the foreground walking and crouching area visible with room for her to bend in the next matched frame. No open rice field, paved road, harsh sun, bright cyan sky, other people, text or watermark. Native widescreen 16:9."
   },
   {
    "id": "S30_b",
@@ -386,7 +386,7 @@
    "chars": [
     "LANH"
    ],
-   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image with one change only: the small young woman now crouches down on the path, looking at something in the grass. Everything else stays exactly the same. No text, no watermark."
+   "prompt": "Make a precise pose edit to Image 1 (the corrected S30). Hold its exact 16:9 camera, narrow muddy path, left tree and distant roped stone well, overcast gray light, bamboo on the right and the worn dark sandal half-hidden in the grass in the lower right. Same Lành, matching Image 1 and the costume in Image 2, with one long black braid, same bare head, same brown blouse and loose black trousers, silver bracelet on the right wrist. She now stops and crouches down beside the same patch of grass near the sandal, looking directly at it, leaning forward but leaving the small dark sandal on the ground for the following close-up. Her left hand may hold her knee for balance and her right hand hovers just above the grass. Natural body scale for same person and same camera, correct anatomy and feet grounded. Change only her pose and her local contact shadow. All background objects and the sandal stay fixed. Preserve the precise restrained palette and retro 16-bit pixel grid. No camera motion, new objects, text or watermark."
   },
   {
    "id": "S32",
@@ -396,7 +396,7 @@
    "chars": [
     "KHANG"
    ],
-   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add the characters into it. The tall thin man wears a light olive green army shirt with rolled sleeves, light khaki trousers and black rubber sandals. The tall thin man crouches on the dirt path in the foreground, studying two deep cart wheel tracks, the old warehouse in the distance. Light falls on their clothes so the colors stay visible. Keep the background and lighting completely unchanged. Do not add anything that is not described here. No text, no watermark. No jacket, no coat, no dark clothes on the tall man."
+   "prompt": "Edit Image 1 (LOC_10_NGAY) as the locked background for S32. Preserve the exact 16:9 wide camera, perspective and existing small, low agricultural cooperative warehouse in rural northern Vietnam in 1994. Keep the existing decayed brick-and-plaster front with faded motifs, the worn double wooden doors, rusty moss-covered corrugated roof, bamboo and banana leaves, old wooden carts and debris at the edges, puddles, cloudy muted daylight, and the dirt path with two parallel cart-wheel ruts leading to the doors. Keep the warehouse and roof fully recognizable. Only add Khang from Image 2 in the right foreground, naturally crouching just beside the near edge of one rut. He looks down to study both parallel wheel tracks, leaning forward and holding one hand close to the mark. Match his short black hair, adult face, tall slender build, rolled-sleeve light olive green army shirt, light khaki trousers and black rubber sandals. Show both sunken ruts clearly coming from the bottom of the frame towards the same old warehouse, with Khang's soft contact shadow on the existing mud. Match the actual lighting and the square-pixel 16-bit texture of Image 1. Keep all other details in Image 1 as close as possible. No new buildings, industrial hangar, paved road, utility poles, dry open plain, bright blue sky, additional figures, text or watermark. Return one full-bleed 16:9 scene."
   },
   {
    "id": "S34",
@@ -415,7 +415,7 @@
     "BA_NHAN",
     "KHANG"
    ],
-   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add the characters into it. The old woman wears a dark headscarf tied under her chin, a brown peasant blouse and black trousers. The tall thin man wears a light olive green army shirt with rolled sleeves, light khaki trousers and black rubber sandals. Late afternoon at the roadside tea stand: the old woman pours tea from a clay teapot; the tall thin man sits on a low wooden bench. Light falls on their clothes so the colors stay visible. Keep the background and lighting completely unchanged. Do not add anything that is not described here. No text, no watermark. No jacket, no coat, no dark clothes on the tall man."
+   "prompt": "Edit Image 1 (LOC_02) as the actual fixed background for S35. Preserve the frontal wide 16:9 composition of this rural 1990s northern Vietnamese market, the narrow dirt lane at the right, the rows of weathered low shops beneath corrugated tin eaves, bicycles, combs and small mirrors on the left, exact low tea table with its clay teapot and small cups, and the two low wooden benches. Keep the soft overcast daylight and subdued greens and browns under the awning. Only insert the two characters at the tea stand. Bà Nhàn from Image 2, elderly Vietnamese woman wearing a dark scarf tied beneath her chin, a brown peasant blouse and black trousers, leans at the left side of the existing table and pours tea from the same clay pot into a tiny cup as she tells a serious story. Khang from Image 3, tall lean Vietnamese man with short black hair, light olive rolled-sleeve shirt, khaki trousers and black rubber sandals, sits listening on the existing low bench at the right, feet down. Let the near end of that same bench remain open for Lành in the following shot, and keep the lane and bicycles recognizable. Match the original hard square 16-bit pixel texture. No new stand, open field, big counters, extra pottery, additional characters, signs, text or watermark. Full-bleed 16:9."
   },
   {
    "id": "S35_b",
@@ -425,7 +425,7 @@
    "chars": [
     "LANH"
    ],
-   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add one character. The small young woman has a long single black braid and wears a light brown blouse, black trousers and a silver bracelet on her right wrist. She sits on the low wooden bench beside the tall thin man, holding a tea cup. Keep everything else exactly the same. No text, no watermark. No purple, no dress, no skirt on the young woman."
+   "prompt": "Make a precise character insertion into Image 1 (the corrected S35). Lock background, lens and wide 16:9 framing. Preserve every object, the exact existing market lane and bicycles, and the tea stall's corrugated awning, clay pot, cups, lamp, table and two low benches. Keep bà Nhàn pouring tea to the left and Khang listening in his existing seat. Only add adult Lành from Image 2 sitting beside Khang at the free near end of his same low wood bench. She is bareheaded with one long black braid, brown buttoned blouse, loose black trousers, and a silver bracelet on her right wrist, holding a tiny tea cup and turning her head toward bà Nhàn. Match Khang and bà Nhàn's scale, shaded overcast daylight and hard-edged 16-bit pixel grid. Natural seated pose with both feet down, keep all three figures recognizable. No relocated furniture, hat, new stall, people other than the three, text or watermark."
   },
   {
    "id": "S37",
@@ -435,7 +435,15 @@
    "chars": [
     "KHANG"
    ],
-   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add the characters into it. The tall thin man wears a light olive green army shirt with rolled sleeves, light khaki trousers and black rubber sandals. The tall thin man crouches beside the warehouse door at night. Light falls on their clothes so the colors stay visible. Keep the background and lighting completely unchanged. Do not add anything that is not described here. No text, no watermark. No jacket, no coat, no dark clothes on the tall man."
+   "prompt": "Edit Image 1 (LOC_10_DEM) directly as the fixed background in S37 at the old Vietnamese agricultural cooperative warehouse after dark. Preserve its exact camera and 16:9 framing, the same low facade, two weathered and broken wooden doors, peeling brick and faded wall motifs, rusty corrugated roof, bamboo and old wood carts, muddy wheel ruts, puddles and subdued dark blue moonlight. Only add Khang from Image 2, crouching close beside the right-hand door jamb on the muddy ground, turned toward the door as he listens or peers at the seam. He is tall and lean with short black hair, a light olive green rolled-sleeve shirt, light khaki trousers and black rubber sandals. Give him diffuse cool moonlight just sufficient to read his pose without illuminating the door. Keep the same scale relative to the doors and hard square retro pixels. No spotlight, electrical fittings, concrete corridor, metal door, additional figures, text or watermark. Full-bleed 16:9."
+  },
+  {
+   "id": "S39",
+   "kind": "scene",
+   "base": "LOC_10B",
+   "refs": [],
+   "chars": [],
+   "prompt": "Edit Image 1 (LOC_10B) for S39, Khang's view through a narrow gap into the old Vietnamese cooperative rice warehouse at night. Keep the same 16:9 composition and recognizable interior, same low corrugated roof rafters, peeling lime plaster and worn red brick, wooden board partitions, tall piles of burlap rice sacks, small wicker baskets and old handcart. Make the viewpoint read as peering through cracked weathered boards: use a thin soft silhouette of an out-of-focus wooden jamb along the extreme left edge only, leaving the sacks and floor clearly visible. The square hatch behind and to the right of the large stack is the focus. Lower the existing weathered wood hatch completely flat and flush into the dirt floor, covering the opening, with a thin dark seam around the square and a small iron pull ring visible against the boards. No upright hatch lid or open hole. Replace the original bright warm light through the slats with fine dim blue-gray moonlight, leave the existing hanging oil lantern unlit, and let just a few narrow highlights outline the sacks and flat hatch. The viewer sees no person in the warehouse. Keep the restrained detail and hard square pixels of the source 16-bit art; no daylight, modern supplies, glowing lamps, extra figures, text or watermark. Full-bleed widescreen."
   },
   {
    "id": "S40",
@@ -443,17 +451,19 @@
    "base": "S37",
    "refs": [],
    "chars": [],
-   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image with one change only: the man is gone; bright flashlight beams now sweep across the warehouse wall and door. Everything else stays exactly the same. No text, no watermark."
+   "prompt": "Edit Image 1 (the corrected S37) for a matched nighttime cut. Keep the exact camera and wide 16:9 pixel-art layout, the same abandoned rural Vietnamese cooperative warehouse, peeling brick facade with faded wall motifs, decayed double wooden doors, rusty corrugated roof, blue moonlight, bamboo, muddy wheel ruts and old carts. Change only two things: Khang has just fled out of frame, so restore the unobstructed base texture of the spot where he was crouched. One or two narrow faint warm-white handheld flashlight beams sweep from offscreen left across the same wooden doors and adjacent wall, with small oblique pools of light following the existing texture. No person or flashlight holder is visible. Retain the deep blue night everywhere outside those small patches, and keep the same scene's hard square retro 16-bit pixel art. No new light fixtures, green beams, metal doors, pipes, concrete room, structures, text or watermark."
   },
   {
    "id": "S41",
    "kind": "scene",
    "base": "VIEW_FIELD_NIGHT",
-   "refs": [],
+   "refs": [
+    "S14"
+   ],
    "chars": [
     "KHANG"
    ],
-   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. The tall thin man wears a light olive green army shirt with rolled sleeves, light khaki trousers and black rubber sandals. The tall thin man pushes his old Honda Cub along a moonlit rice field path, on the left side of the frame. No jacket, no coat, no dark clothes on the tall man. No text, no watermark."
+   "prompt": "Edit Image 1 (VIEW_FIELD_NIGHT) directly for S41. Lock the exact wide 16:9 framing of the 1990s Vietnamese rice paddies: narrow raised dirt path entering lower left-center and bending to the right, water and thin rice shoots on both sides, full moon and clouds at upper left, bamboo silhouettes, big banyan tree, existing little shrine and its two amber candles on the right. Preserve the original muted blue-gray shadows and hard square 16-bit pixel clusters. Use Image 2 (S14) only as a design reference for Khang's old dark green Honda Cub with cream leg shield, round headlight, wire-spoke wheels and brown-black saddle. Use Image 3 only for his face and clothes. Add just Khang walking on the dirt in the left half near the start of the path, pushing the same stalled motorbike by its handlebars, heading diagonally right along the path toward the banyan. He is clearly dismounted, with hips beside the saddle and both feet below it in a natural walking stride, rolling the bike on the path. His short black hair, olive rolled-sleeve shirt, khaki pants and black rubber sandals match Image 3. Scale the pair to the footpath and existing shrine, leaving the full night landscape visible. The engine has stopped and the round headlight is unlit, with only weak moon highlights on the bike and clothes. No rider, second person, headlights, electricity, road, new mountains, new structures, text or watermark. Keep the exact placements of moon, shrine and paddies."
   },
   {
    "id": "S41_end",
@@ -463,18 +473,20 @@
    "chars": [
     "KHANG"
    ],
-   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image with one change only: the man pushing the motorbike is now on the right side of the frame. Everything else stays exactly the same. No text, no watermark."
+   "prompt": "Edit Image 1 (corrected S41) into the ending frame of the same locked-off shot. Retain absolutely the same pixel-art background, camera and 16:9 framing, exact positions of full moon and clouds, banyan tree, little shrine and two candles, the raised dirt path and stake fence, flooded rice fields and reflections. Move the existing single Khang and the exact existing single dark forest-green and cream Honda Cub together a few steps diagonally up and to the right along the same raised path. Place them in the center-right, on the wide dirt bend just this side of the shrine, several steps short of the shrine steps. Both wheels and both feet must be on the dirt, with the motorcycle oriented along the path to the right, no overlap with the shrine or falling into a paddy. The pair may be slightly smaller because they are farther away. Restore the original dirt and plants where they stood in Image 1; no copies of man or bike are left behind. Khang stays dismounted and pushes the same stalled motorbike, one hand visibly holding each grip, hips beside the brown-black saddle, with a new walking stride. His face, short black hair, light olive rolled-sleeved shirt, khaki pants and black sandals remain constant, using Image 2 only for identity. Preserve the existing round headlight, dark green body, cream leg shield and both wheels with no lights turned on. Keep the same dark moonlit pixel palette and square 16-bit pixels. No other scene changes, new figures, vehicles, headlight beams, text or watermark."
   },
   {
    "id": "S42",
    "kind": "scene",
    "base": "LOC_05D",
-   "refs": [],
+   "refs": [
+    "S17"
+   ],
    "chars": [
     "HON",
     "KHANG"
    ],
-   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add the characters into it. The stocky man wears a white short-sleeve shirt tucked into dark trousers, a gold wristwatch and brown leather sandals, with slicked-back hair. The tall thin man wears a light olive green army shirt with rolled sleeves, light khaki trousers and black rubber sandals. Morning: the stocky man sits on his plum-red Honda Dream, smiling and talking to the tall thin man, who stands with arms crossed. Light falls on their clothes so the colors stay visible. Keep the background and lighting completely unchanged. Do not add anything that is not described here. No text, no watermark. No jacket, no coat, no dark clothes on the tall man."
+   "prompt": "Edit Image 1 (LOC_05D) as the locked background for S42. Preserve the exact wide 16:9 camera and frontal rural clearing, same circular stone well centered in the scene, same upright timber crossbeam and unlit hanging lantern, same rope and stakes around it, dirt path, earth pile, tree trunks, foliage, and muted overcast morning light. Use Image 2 (S17) only to match Hớn's plum-red 1990s Honda Dream, with its ivory leg shield, square headlamp and front wire basket. Use Images 3 and 4 only for the character designs. On the dirt path outside the rope cordon on the left, place lão Hớn from Image 3 seated on his stopped motorbike, facing slightly right, one sandaled foot on the ground. He is stocky, with slicked-back black hair, a white short-sleeved shirt tucked into dark trousers and a gold watch. He looks at Khang and speaks with a faint confident smile. Khang from Image 4 is tall and slender in his light olive rolled-sleeve shirt, khaki trousers and black rubber sandals. He stands a short distance in front of the motorcycle with arms folded, turned towards Hớn. Keep the characters and motorcycle scaled to the actual well and placed so the upper half and rim of the well and its hanging lantern are easily recognizable. Ground both men and the motorbike with small diffuse contact shadows. Match Image 1's native blocky pixels, no anti-aliasing, muted greens, gray stone and earthy palette. No shops, storefronts, buildings, roads, signs, extra figures, overlay text or watermark. Return one full-bleed 16:9 scene."
   },
   {
    "id": "S43",
@@ -506,7 +518,7 @@
     "KHANG",
     "LANH"
    ],
-   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add the characters into it. The tall thin man wears a light olive green army shirt with rolled sleeves, light khaki trousers and black rubber sandals. The small young woman has a long single black braid and wears a light brown blouse, black trousers and a silver bracelet on her right wrist. Empty well yard under the full moon: the tall thin man ties a rope around a bamboo trunk; the small young woman holds the other end of the rope. Light falls on their clothes so the colors stay visible. Keep the background and lighting completely unchanged. Do not add anything that is not described here. No text, no watermark. No jacket, no coat, no dark clothes on the tall man. No purple, no dress, no skirt on the young woman."
+   "prompt": "Edit Image 1 (LOC_05) as the canvas. Keep its 16:9 framing, moonlight, gate and lantern on the left, dirt path, trees, bucket, and uncovered mossy stone well in the lower right. Add Khang from Image 2 in his olive rolled-sleeve army shirt, light khaki trousers, and black sandals. He stands on the dirt outside the right edge of the well and ties a rope to the existing upright bamboo. Add Lành from Image 3 on the left of the well holding the other end, with her head uncovered, long black braid, brown blouse, black trousers and silver bracelet. Match the existing dark 16-bit pixel art. No added structures, roof, beam, people or text."
   },
   {
    "id": "S45_b",
@@ -517,17 +529,19 @@
     "KHANG",
     "LANH"
    ],
-   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image with one change only: the tall thin man now sits on the well rim with his legs inside the well, gripping the rope, ready to climb down; the woman still holds the rope. Everything else stays exactly the same. No text, no watermark."
+   "prompt": "Edit Image 1 (S45) as the canvas for a matched cut. Khang now sits on the right rim of the same uncovered well with both legs inside, gripping the rope as he prepares to climb down. Retain his olive shirt and khaki trousers. Keep the rope tied to the same bamboo and Lành in the same pose holding the other end. Change only Khang and the path of the rope near the well. Preserve the exact framing, stone rim, bucket, moon, gate, lantern, dirt path, plants and dark 16-bit pixel-art lighting. No added structures, figures or text."
   },
   {
    "id": "S47",
    "kind": "scene",
    "base": "VIEW_WELL_SHAFT",
-   "refs": [],
+   "refs": [
+    "S45_b"
+   ],
    "chars": [
     "KHANG"
    ],
-   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add the characters into it. The tall thin man wears a light olive green army shirt with rolled sleeves, light khaki trousers and black rubber sandals. The tall thin man hangs on the rope near the top of the well shaft, a flashlight in his mouth. Light falls on their clothes so the colors stay visible. Keep the background and lighting completely unchanged. Do not add anything that is not described here. No text, no watermark. No jacket, no coat, no dark clothes on the tall man."
+   "prompt": "Edit Image 1 (VIEW_WELL_SHAFT) as the actual base for S47. The image must remain a wide 16:9, side-on cutaway of a deep well, with ground and open rim visible in the upper quarter, a narrow dark vertical shaft lined with the same wet mossy stone, a single descending rope, and black water at the bottom, all visible in the same frame. Keep the same rightward horizontal underground opening immediately above the water, only faintly visible in shadow. Preserve the whole cross-section, its scale, cut earth and roots, and the exact lower shape and depth from Image 1. Use Image 2 (S45_b) for above-ground continuity only: the well is roofless, with no wooden crossbeam or winch. A short angled entry segment of rope from the upright bamboo at right goes over the mossy stone rim and becomes taut and vertical inside the shaft. Surface is a narrow strip in cold midnight colors, with a hint of the same gate's amber lantern lighting from the left. Use Image 3 for Khang's face, build and clothes. Add one tall, lean adult Khang in the upper section of the shaft just below the rim: short black hair, light olive rolled-sleeve army shirt, light khaki trousers and black rubber sandals. Show his whole body at credible scale, roughly one quarter of the underground shaft's depth, in side profile slightly facing right. He descends the existing taut rope, gripping it with both hands, knees bent and soles braced lightly against the interior stone. A small flashlight held between his teeth casts a very short warm-white beam onto the near wall. Do not fill the frame with Khang. Keep water, rope, rim and lower side opening fully legible at 320×180. Match Image 1's dark hard square 16-bit pixel art. No second person, ladder, industrial fixtures, metal doors, signage, diagrams, arrows or watermark. One full-bleed 16:9 frame."
   },
   {
    "id": "S47_end",
@@ -537,7 +551,7 @@
    "chars": [
     "KHANG"
    ],
-   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image with one change only: the man is now near the bottom of the shaft, just above the black water, beside the dark opening in the wall. Everything else stays exactly the same. No text, no watermark."
+   "prompt": "Make an exact matched-cut edit to Image 1 (corrected S47) for S47_end. Lock the same wide 16:9 side cutaway, all ground and roots, gate lantern and moon, upper open stone rim, upright bamboo, single taut rope and its path, waterline, stonework, colors and scale. Move the existing Khang straight down this same rope. Completely remove him and the little flashlight spot from his previous upper position and restore the dark stone behind them. Place just one Khang in the lower shaft, facing right, with both hands on the vertical rope and his lowest sandal a few pixels above the black water, not immersed. His entire body remains within the shaft. Retain the same short black hair, slender adult body and original size, olive rolled-sleeve shirt, khaki trousers, black rubber sandals and the small lit flashlight held between his teeth. Image 2 is the same Khang character sheet, for identity only. His flashlight reveals the existing lateral tunnel on the right just above the water: at the point where this side passage meets the shaft, make the human-sized entrance a single irregular dark gap through the stone lining, with two short fresh pale rough timber braces catching the beam, so the entrance reads as the one that will be seen in close-up. No stone wall blocking that gap. Keep the rest of the passage very dark. Preserve the rest of the image, exact stone cross-section and hard square 16-bit pixel texture. No new architecture, industrial equipment, ladder, suit, glasses, text, border or watermark."
   },
   {
    "id": "S48",
@@ -555,17 +569,19 @@
    "chars": [
     "KHANG"
    ],
-   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add the characters into it. The tall thin man wears a light olive green army shirt with rolled sleeves, light khaki trousers and black rubber sandals. The tall thin man stands in the tunnel holding a flashlight; some crates are opened, showing cigarette cartons and fabric rolls. Light falls on their clothes so the colors stay visible. Keep the background and lighting completely unchanged. Do not add anything that is not described here. No text, no watermark. No jacket, no coat, no dark clothes on the tall man."
+   "prompt": "Edit Image 1 (LOC_09) as the fixed background for S50, the discovery of goods in the rural Vietnamese tunnel. Preserve exact wide 16:9 camera, low arched mossy brick ceiling and walls, dangling roots, bamboo-screen recess at center-left, the dim amber oil lantern on the right brick wall, red clay floor with puddles, and the positions of wooden crates. Open only the lids of two existing foreground crates, preferably the lower-left one and one stacked crate beside the right wall. In one show stacked small cigarette cartons in dull cream and muted red wrappers without branding. In the other show folded or rolled cloth, and one small box containing old portable electronics. Keep the goods inside the crates, at believable scale. Place Khang from Image 2 on the open dirt passage close to the foreground crate, tall and lean, short black hair, light olive green rolled-sleeve army shirt, light khaki trousers and black rubber sandals. He is looking down into the open crate and aims his small handheld flashlight right at the contents, with a short subdued warm-white beam. Keep the recognizable bamboo opening, dark masonry and wall oil lantern readable and unobstructed. Match exact dark pixel-art texture, hard square pixels, restrained blue-green and amber palette. One person only. No rails, mining shaft, pipes, electric ceiling lights, modern shelving, added rooms, outdoor light, text or watermark. Widescreen full bleed."
   },
   {
    "id": "S51",
    "kind": "scene",
    "base": "LOC_05",
-   "refs": [],
+   "refs": [
+    "S45_b"
+   ],
    "chars": [
     "LANH"
    ],
-   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add the characters into it. The small young woman has a long single black braid and wears a light brown blouse, black trousers and a silver bracelet on her right wrist. The small young woman leans over the well rim holding the rope, looking down, cold blue light reflecting on her face from below. Light falls on their clothes so the colors stay visible. Keep the background and lighting completely unchanged. Do not add anything that is not described here. No text, no watermark. No purple, no dress, no skirt on the young woman."
+   "prompt": "Edit Image 1 (LOC_05) directly as the fixed background for S51, a widescreen pixel-art shot of the village well at midnight. Image 2 (S45_b) shows the prior moment at the same well and locks the scale and design of Lành, the bucket, and the single thick rope anchored to the tall upright bamboo at far right. Image 3 is Lành's character sheet, for clothing, long black braid and bracelet only. Khang has descended below the rim and is out of view. Make only a local edit at the existing uncovered mossy circular stone well on the lower right. Show Lành at the left edge of the same well, in full readable profile, leaning forward naturally and looking down into it. Her bare head and long single black braid, light brown blouse, loose black trousers and silver bracelet on the right wrist must match Image 2. Both hands grip the same rope in front of her, keeping the climbing strand taut where it drops over the rim down into the deep well. Preserve the rope attachment on the same bamboo and the wooden bucket at its foot. A faint, restrained cool blue reflection from the dark well grazes her cheek and hands, with the original cold moonlight and amber gate lantern lighting the rest of the image. Preserve the 16:9 camera, moon, exact gate silhouette and placement at left, dirt path, stone rim, moss, old walls, plants and night palette from Image 1. Keep Lành and the well legible, matching the existing hard square retro 16-bit pixel art. No well canopy, added roof, beam, windlass, daylight, hat, other people, text or watermark."
   },
   {
    "id": "S52",
@@ -573,7 +589,7 @@
    "base": "S51",
    "refs": [],
    "chars": [],
-   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image with one change only. She cups one hand around her mouth and shouts down into the well. Everything else stays exactly the same. No text, no watermark."
+   "prompt": "Make a precise local pose edit to Image 1 (the corrected S51) for the very next shot S52. Reproduce the same 16:9 image and the same pixel grid, camera, framing and dark night lighting. Retain every background element in the exact same place: full moon, brick gate with amber lantern, dirt path, bamboo, uncovered mossy stone well, bucket, rope and the knot tied to the bamboo. Lành remains leaning at the left edge of the well in precisely the same place and at the same scale. Keep her identical Vietnamese face in right-facing profile, black single braid, brown blouse, black trousers, shoes, and the silver bracelet on her right wrist. Change only this gesture: she raises her left hand beside her mouth, palm cupped towards the shaft, opens her mouth as she calls down to Khang, and keeps her right hand with the silver bracelet firmly on the rope. Keep the right hand and body position as in Image 1. The pose should read as calling into the well even at 320×180. Make the new forearm and hand anatomically natural at that same angle and under that same faint blue light. No other characters or objects, no camera shift, no new architecture, no daylight, no rendered text, subtitles or watermark. Preserve the original full-bleed retro 16-bit hard square pixels."
   },
   {
    "id": "S53",
@@ -584,7 +600,7 @@
     "MEN",
     "TAO"
    ],
-   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add the characters into it. The village woman has short black hair tied back and wears a faded blue blouse and black trousers. The young farmhand wears a sleeveless grey undershirt and rolled-up brown trousers, barefoot. Behind a bamboo screen in a small earthen alcove, the village woman and the young farmhand sit tied up with cloth gags, squinting at a flashlight beam coming from the left. Light falls on their clothes so the colors stay visible. Keep the background and lighting completely unchanged. Do not add anything that is not described here. No text, no watermark. No long hair on the village woman."
+   "prompt": "Edit Image 1 (LOC_09) directly as the fixed background plate for S53 of a rural Vietnamese mystery in 1994. Keep the source image's widescreen 16:9 camera and perspective. Preserve the low vaulted mossy brick ceiling, hanging roots, the existing bamboo screen and dark earthen recess at center-left, the single small amber oil lantern on the right brick wall, the wooden crates, the damp reddish dirt floor and puddles. In the existing recess just inside the bamboo opening, place two exhausted but visibly alive adults seated beside each other, partly framed by the same bamboo slats. On the left, chị Mến from Image 2 has a middle-aged face, short black hair tied back low, faded blue long-sleeved blouse and loose black trousers. On the right, anh Tạo from Image 3 is a lean young adult farmhand with short black hair, a worn gray sleeveless undershirt, rolled brown trousers and bare feet. Keep their wrists behind them with simple bindings implied, and use small plain cloth gags as story details. They are startled and squint towards a restrained handheld flashlight beam coming from off-screen left, revealing their faces, clothes and the near edge of the bamboo slats. Keep the original warm lantern glow on the right, the muddy floor, real black shadows and muted dark green and charcoal palette. Make their seated scale believable relative to the actual doorway while keeping their faces and blue and gray clothing readable on a 320×180 pixel grid. No injuries, additional characters, visible flashlight holder, neon, fluorescent or electric lamps, new doorway or room, added buildings, daylight, text or watermark. Match the chunky square 16-bit pixel art and full-bleed frame of Image 1."
   },
   {
    "id": "S55",
@@ -605,7 +621,7 @@
     "KHANG",
     "HON"
    ],
-   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add the characters into it. The tall thin man wears a light olive green army shirt with rolled sleeves, light khaki trousers and black rubber sandals. The stocky man wears a white short-sleeve shirt tucked into dark trousers, a gold wristwatch and brown leather sandals, with slicked-back hair. Over-the-shoulder view: the tall thin man stands guarding the alcove holding only a flashlight, facing the stocky man several steps away. Light falls on their clothes so the colors stay visible. Keep the background and lighting completely unchanged. Do not add anything that is not described here. No text, no watermark. No jacket, no coat, no dark clothes on the tall man."
+   "prompt": "Edit Image 1 (LOC_09) as the locked background plate for S56, a full-width 16:9 scene inside the same underground tunnel in rural Vietnam in the 1990s. Keep its exact low lens, vanishing point, arched dark mossy brick ceiling and walls, dangling roots, wet reddish dirt and puddles, existing crates, bamboo-screen alcove at center-left, and small amber oil lantern on the right wall. Keep the same dark restrained palette and hard square 16-bit pixels. Add two correctly scaled adults. Khang, the tall lean man from Image 2, stands in the right foreground, viewed from behind at a slightly oblique angle, in his rolled-sleeve light olive army shirt, light khaki trousers and black rubber sandals, short black hair. He guards the alcove, facing diagonally left across the passage towards lão Hớn. His stance is tense and protective. He holds only a small handheld flashlight in one hand, casting a low, narrow dim beam along the wet ground towards Hớn's feet. Hớn, the stocky man from Image 3, stands several paces away in the middle distance in front of the bamboo opening, facing Khang with a cool expression as if speaking, slicked-back black hair, white short-sleeved shirt tucked into dark trousers, gold watch and brown leather sandals. Small contact shadows and subdued lantern highlights integrate them into the tunnel. Leave the center arch, crates, bamboo and existing wall lantern clearly recognizable so this cuts directly with the adjacent scenes in the same room. Keep the lower third predominantly dark floor for a dialogue box that will be added later. Just two main characters in the frame. No added pillars, stairs, stone tile floor, neon, city elements, modern lighting, visible weapons, added text or watermark. One 16:9 frame."
   },
   {
    "id": "S57",
@@ -627,7 +643,7 @@
     "HON",
     "ONG_DUC"
    ],
-   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add the characters into it. The stocky man wears a white short-sleeve shirt tucked into dark trousers, a gold wristwatch and brown leather sandals, with slicked-back hair. The heavy man wears an olive yellow 1990s police uniform with a peaked cap and black-rimmed glasses. The stocky man stands with his hands cuffed behind his back, the heavy police officer holding his arm. Light falls on their clothes so the colors stay visible. Keep the background and lighting completely unchanged. Do not add anything that is not described here. No text, no watermark. "
+   "prompt": "Use case: compositing. Edit Image 1 (LOC_09) directly as the locked background plate for S58, a full-width 16:9 pixel-art shot inside the old underground tunnel in rural Vietnam in the 1990s. Preserve the exact background geometry and camera framing from Image 1, including the low arched brick ceiling, dark mossy blue-gray brick walls, roots hanging down, bamboo-screen entrance at center-left, dim amber oil lantern on the right wall, wooden crates, damp reddish earth and puddles. This shot takes place entirely underground. Only add two adult Vietnamese men standing in the center of the tunnel between the crates, lit unevenly by the existing lantern with grounded contact shadows. On the left, add lão Hớn from Image 2 (character reference only), stocky, slicked-back black hair, short-sleeved white shirt tucked into dark trousers, brown leather sandals and gold wristwatch. Show him from a three-quarter rear angle with his two wrists held together by a small pair of metal handcuffs behind his lower back. On his right, add ông Đức from Image 3 (character reference only), heavyset, wearing his period olive-yellow long-sleeved police uniform, peaked cap, rectangular black-rimmed glasses and black boots. He calmly holds Hớn's upper arm with one hand. Keep both figures fully visible and small enough for the arch, lantern, doorway and floor to remain recognizable. Match the exact dark palette and sharp chunky square pixels of Image 1, with the amber light only on the lantern-facing edges and deep shadows on the other sides. Keep all unoccluded background pixels as close as possible to Image 1. No modern shop, vending machines, signs, neon, street, windows, sky, daylight, visible weapons, additional figures, text or watermark. Return one full-bleed 16:9 scene."
   },
   {
    "id": "S59",
@@ -644,11 +660,13 @@
    "id": "S60",
    "kind": "scene",
    "base": "LOC_05",
-   "refs": [],
+   "refs": [
+    "S52"
+   ],
    "chars": [
     "LANH"
    ],
-   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add the characters into it. The small young woman has a long single black braid and wears a light brown blouse, black trousers and a silver bracelet on her right wrist. The small young woman stands alone at the well rim at night, looking down. Light falls on their clothes so the colors stay visible. Keep the background and lighting completely unchanged. Do not add anything that is not described here. No text, no watermark. No purple, no dress, no skirt on the young woman."
+   "prompt": "Edit Image 1 (LOC_05) directly as the fixed background for S60, after most people have left the village well at night. Match the 16:9 wide camera and placement of the uncovered mossy stone well at lower right, the moon at upper left, the gate and its existing amber lantern, bamboo, dirt path, wet plants, wooden bucket and rope. Image 2 (S52) is the continuity reference for Lành's exact face, clothes and size near this same well. Image 3 is her character sheet. Add only Lành standing by the left edge of the well, both shoes firmly planted on the dirt outside the ring. She faces toward the shaft in profile, head bowed slightly, arms relaxed with one hand close to the stone rim as she looks down. She has the same uncovered head, single black braid, light brown blouse, loose black trousers and silver bracelet on her right wrist as Image 2. The well's interior is deep dark blue-black with just two thin dim concentric ripples far below, barely catching moonlight. Retain the wooden bucket and resting rope, neither in her hands. Keep the moon and gate lantern on the left, dark trees and blue-gray palette; match Image 1's exact stonework, scale, and hard square 16-bit pixels. No standing on the stones, no roof over the well, new architecture, secondary characters, glowing magic, new lamp, text or watermark. Full-bleed 16:9."
   },
   {
    "id": "S62",
@@ -656,26 +674,30 @@
    "base": "PROP_COIN",
    "refs": [],
    "chars": [],
-   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image: The old coin is now wrapped inside a clump of wet long black hair. Keep everything else unchanged. No text, no watermark."
+   "prompt": "Edit Image 1 (PROP_COIN) as the canvas. Keep the same overhead 16:9 close-up, dark wet ground, moss, sparse amber highlights, and the same green-brown patinated Vietnamese bronze coin with a square hole. Preserve its size, position, and the frayed red thread visibly looped through that hole. Add only a compact tangle of long wet black hair around the lower and left rims, with a few strands across the coin. Keep the square hole and red thread readable as the clue. Match the original hard-edged 16-bit pixel art and subdued colors. No gold coin, letters, colored aura, new objects or text."
   },
   {
    "id": "S63",
    "kind": "scene",
    "base": "LOC_01B",
-   "refs": [],
+   "refs": [
+    "PROP_COIN"
+   ],
    "chars": [
     "KHANG",
     "LANH"
    ],
-   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image and add the characters into it. The tall thin man wears a light olive green army shirt with rolled sleeves, light khaki trousers and black rubber sandals. The small young woman has a long single black braid and wears a light brown blouse, black trousers and a silver bracelet on her right wrist. The tall thin man pins a small coin onto the cork board; the small young woman stands beside him with arms folded. Light falls on their clothes so the colors stay visible. Keep the background and lighting completely unchanged. Do not add anything that is not described here. No text, no watermark. No jacket, no coat, no dark clothes on the tall man. No purple, no dress, no skirt on the young woman."
+   "prompt": "Edit Image 1 directly for the final nighttime wide establishing shot S63 of a Vietnamese 1994 pixel-art mystery. Image 1 (LOC_01B) is the actual locked background plate to edit, not a style reference. Preserve its original full widescreen 16:9 framing, front-facing camera, EXACT placement and size of all architecture and objects, peeling yellow plaster wall, large corkboard at upper center-right filled with photos connected by red strings, calendar left of it, oil lamp and green thermos on the existing cluttered wooden desk, chair, tiled floor, candlelit ancestral altar at far left and very dark window at far right. Match exactly the existing dim late-night amber lighting, shadow values, native blocky low-resolution 16-bit pixel grid and subdued palette. Keep all unoccluded room pixels as close as possible to this first image. Make just one local edit: insert two correctly scaled adults standing on the floor by the desk. Khang (Image 3 for his face, short black hair and clothing) stands next to the left end of the desk facing right/back at three-quarter angle, leaning naturally towards the existing corkboard and reaching up with one hand to pin the red loop of a small aged green-brown bronze coin with a square hole (Image 2 shows this exact prop) at the center of the existing board. The coin is small, smaller than the photographs, with a short red thread. Lành (Image 4 for face, braid and clothing) stands slightly behind and to Khang's left, looking towards him with arms folded, her long single black braid and silver right-wrist bracelet visible, light brown blouse and black trousers, bareheaded indoors. Khang wears his rolled-sleeve light olive green army shirt, khaki trousers and black sandals. Render characters as vintage game sprites with the same visible hard square pixels and dim oil-lamp illumination as Image 1, integrated in its perspective. Keep the dominant board and amber lamp fully legible beside the figures. Preserve the dark far corners, keep the lamp as the light source. No added furniture, no pendant light, no sunlight, no invented walls or new camera angle, no smooth anime linework, no overlaid dialogue, labels, watermarks or borders. Full-bleed 16:9."
   },
   {
    "id": "S64",
    "kind": "scene",
    "base": "PROP_BOARD",
-   "refs": [],
+   "refs": [
+    "PROP_COIN"
+   ],
    "chars": [],
-   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Edit this exact image: Add an old bronze coin tied with red thread pinned in the center of the board. Keep everything else unchanged. No text, no watermark."
+   "prompt": "Edit Image 1 (PROP_BOARD) as the canvas. Keep its exact 16:9 framing, cork board, existing photographs, notes, village map, red evidence strings, and warm oil lamp at the right. In the center near the intersection of the evidence strings, add one small antique Vietnamese bronze coin matching Image 2 (PROP_COIN): a worn green-brown patina and a visible square hole. Hang the coin by a short loop of frayed red thread passed through the hole and caught on a pushpin above it. Use Image 2 for the coin and thread only. Keep the coin smaller than the nearby photos and match the hard-edged 16-bit pixel art. Preserve every existing clue and add only the coin, thread, pin and their small shadow. No portrait on the coin, no additional objects, no new text, no watermark."
   },
   {
    "id": "S65",
@@ -685,7 +707,7 @@
     "LOC_01A"
    ],
    "chars": [],
-   "prompt": "Retro 16-bit pixel art, chunky visible square pixels, strict pixel grid, limited palette, hard pixel edges, no anti-aliasing. Use this house as reference. Close-up of the edge of the tiled roof of this house at night, water drops falling from the tiles onto completely dry ground, clear sky. No people, no text, no watermark."
+   "prompt": "Use Image 1 (LOC_01A) as the architectural reference for a tight 16:9 night shot of the front eave of the same Vietnamese village house. Match its straight weathered red terracotta roof, dark timber fascia, peeling mustard-yellow plaster, wooden doorway and small square amber-lit window. Frame the eave at the top and a strip of matte dry earth at the bottom, with a small patch of clear dark blue-gray sky beside it. Show only a few translucent drops hanging from two adjacent tile tips and falling straight down from that spot toward the dry soil. Match the reference colors, lighting, and hard square 16-bit pixel edges. No blue glazed tiles, curved eaves, rain across the sky, puddles, people, text or watermark."
   }
  ]
 }
