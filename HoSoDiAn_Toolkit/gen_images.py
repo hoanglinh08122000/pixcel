@@ -17,6 +17,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from PIL import Image, ImageDraw, ImageFont
 from episode import Episode
+import codex_imagegen
 import shopaikey
 import z_image
 
@@ -207,7 +208,7 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     default_provider, _ = shopaikey.default_model(CFG)
     ap.add_argument("--model")
-    providers = ["google", "shopaikey_native", "shopaikey_rest", "shopaikey_openai"]
+    providers = ["google", "shopaikey_native", "shopaikey_rest", "shopaikey_openai", codex_imagegen.PROVIDER]
     if z_image.enabled(CFG):
         providers.append(z_image.PROVIDER)
         ap.add_argument("--z-image-base-only", action="store_true", help="Cho phép Z-Image bỏ qua refs và chars, chỉ dùng prompt và base.")
@@ -225,14 +226,19 @@ def main():
         return review(episode)
 
     local = a.provider == z_image.PROVIDER
+    codex = a.provider == codex_imagegen.PROVIDER
+    if codex:
+        a.model = a.model or codex_imagegen.MODEL
+    if codex != (a.model == codex_imagegen.MODEL):
+        ap.error("Chọn --provider codex_imagegen để dùng model codex-imagegen.")
     if not a.model:
         a.model = z_image.MODEL if local else shopaikey.default_model({**CFG, "provider": a.provider})[1]
     if not z_image.enabled(CFG) and (local or a.model == z_image.MODEL):
         ap.error("Z-Image đang tắt. Chọn nhà cung cấp và model khác để tạo ảnh.")
     if local and a.model != z_image.MODEL:
         ap.error(f"Z-Image chỉ dùng model {z_image.MODEL}.")
-    if local and a.list_models:
-        print(z_image.MODEL)
+    if (local or codex) and a.list_models:
+        print(a.model)
         return
     jobs_path = episode.home / a.jobs if a.jobs else episode.jobs
     if not jobs_path.is_file():
@@ -245,13 +251,15 @@ def main():
     sel = select(jobs, a)
     todo = [j for j in sel if a.force or not out_path(j, episode).exists()]
     price = CFG.get("price_per_image_usd", 0) if a.price_per_image is None else a.price_per_image
-    if local:
+    if local or codex:
         price = 0
     if shopaikey.price_number(price) is None:
         ap.error("Đơn giá phải là số không âm.")
     total = len(todo) * price
     estimate = f"{total:.2f}" if a.price_per_image is None else f"{total:.6f}".rstrip("0").rstrip(".")
     print(f"Model: {a.model} | Việc được chọn: {len(sel)} | Cần tạo: {len(todo)} | Ước tính: ~${estimate}")
+    if codex:
+        print("Dùng hạn mức tài khoản Codex CLI. Dự toán USD ở đây chỉ tính phí nhà cung cấp ảnh qua API.")
 
     if local:
         extra = [f"{j['id']} ({', '.join(z_image.extra_refs(j))})" for j in todo if z_image.extra_refs(j)]
@@ -311,7 +319,7 @@ def main():
     log = episode.out / "gen_log.csv"
     if provider.startswith("shopaikey_") and not key:
         key = shopaikey.credential(ROOT, CFG)
-    price_detail = json.dumps({"model": a.model, "unit_price": price}) if local or a.price_per_image is not None else ""
+    price_detail = json.dumps({"model": a.model, "unit_price": price}) if local or codex or a.price_per_image is not None else ""
     log.parent.mkdir(parents=True, exist_ok=True)
     new_log = not log.exists()
     with open(log, "a", newline="", encoding="utf-8") as lf:
@@ -332,7 +340,9 @@ def main():
                         img = z_image.generate(CFG, j["prompt"], base)
                     else:
                         contents = build_contents(j, jobs.get("roles", {}), episode)
-                        if provider in ("shopaikey_rest", "shopaikey_openai"):
+                        if codex:
+                            img = codex_imagegen.generate(contents, CFG.get("aspect_ratio", "16:9"))
+                        elif provider in ("shopaikey_rest", "shopaikey_openai"):
                             img = generate_rest(a.model, contents, provider)
                         else:
                             img = generate(client, a.model, contents, provider=provider)
@@ -353,6 +363,10 @@ def main():
                     break
                 except Exception as e:
                     message = str(e).replace(key, "[ĐÃ ẨN]") if key else str(e)
+                    if codex:
+                        print(f"[LỖI] {j['id']}: {message} Dừng lô Codex ImageGen.")
+                        w.writerow([time.strftime("%F %T"), j["id"], "error", round(time.time() - t0), message[:300]])
+                        return 1
                     if isinstance(e, UnconfirmedGeneration):
                         print(f"[LỖI] {j['id']}: {message} Dừng lô. Kiểm tra lịch sử nhà cung cấp trước khi tạo lại.")
                         w.writerow([time.strftime("%F %T"), j["id"], "error", round(time.time() - t0), message[:300]])
@@ -371,10 +385,10 @@ def main():
             if no_channel:
                 print("ShopAIKey không có kênh cho model này trong gói hiện tại. Chọn model khác thuộc gói hoặc đổi gói của key.")
                 break
-            if not local:
+            if not (local or codex):
                 time.sleep(CFG.get("delay_between_calls_sec", 1))
     print(f"Xong: {ok} ảnh mới, {fail} lỗi/bỏ qua. Chạy 'python gen_images.py --review' để xem nhanh.")
-    if no_channel or (local and fail):
+    if no_channel or ((local or codex) and fail):
         return 1
 
 

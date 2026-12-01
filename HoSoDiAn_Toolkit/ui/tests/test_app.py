@@ -36,7 +36,7 @@ class DeskTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory(prefix="hoso-ui-test-")
         self.root = Path(self.tmp.name)
         for name in ["config.json", "jobs_ep01.json", "effects_ep01.json", "gen_images.py",
-                     "make_video.py", "shopaikey.py", "episode.py", "z_image.py"]:
+                     "make_video.py", "shopaikey.py", "episode.py", "z_image.py", "codex_imagegen.py"]:
             shutil.copy2(SOURCE / name, self.root / name)
         self.app = module.create_app(self.root)
         self.desk = self.app.state.desk
@@ -276,6 +276,52 @@ print(os.environ.get('SHOPAIKEY_API_KEY',''))
         self.assertEqual((plan["model"], plan["provider"], plan["cost"]), (model, "shopaikey_rest", 0.04))
         overview = self.client.get("/api/overview").json()
         self.assertEqual((overview["model"], overview["unit_price"]), (model, 0.04))
+
+    def test_codex_picker_preserves_scene_references_and_reports_missing_cli(self):
+        model = module.codex_imagegen.MODEL
+        payload = {"ids": ["S01"], "model": model}
+        with patch.object(module.codex_imagegen, "executable", return_value=None):
+            plan = self.client.post("/api/generation/preview", json=payload).json()
+            self.assertIn("Codex CLI", plan["model_unavailable"])
+            self.assertEqual(self.client.post("/api/generation/confirm", json={"token": plan["token"]}).status_code, 409)
+        with patch.object(module.codex_imagegen, "executable", return_value="codex"):
+            self.assertEqual(self.client.put("/api/image-models/default", json={"model": model}).status_code, 200)
+            plan = self.client.post("/api/generation/preview", json={"ids": ["S01"]}).json()
+            self.assertEqual((plan["provider"], plan["model"], plan["price_source"]), ("codex_imagegen", model, "codex"))
+            self.assertEqual(set(plan["missing"]), {"LOC_05B", "CHAR_MEN"})
+            self.assertEqual(plan["omitted_references"], {})
+
+    def test_codex_only_imports_png_from_current_thread(self):
+        thread = "00000000-0000-4000-8000-000000000001"
+        events = [{"type": "thread.started", "thread_id": thread}]
+        self.image("older", directory="generated_images/other-session")
+        with self.assertRaises(RuntimeError):
+            module.codex_imagegen.generated_image(events, self.root)
+        self.image("actual", color="blue", directory=f"generated_images/{thread}")
+        result = module.codex_imagegen.generated_image(events, self.root)
+        self.assertEqual(result.getpixel((0, 0)), (0, 0, 255))
+
+    def test_codex_missing_image_reports_session_and_actual_reply(self):
+        thread = "00000000-0000-4000-8000-000000000002"
+        events = [{"type": "thread.started", "thread_id": thread},
+                  {"type": "item.completed", "item": {"type": "agent_message", "text": "Image tool unavailable."}},
+                  {"type": "turn.completed"}]
+        with self.assertRaises(RuntimeError) as error:
+            module.codex_imagegen.generated_image(events, self.root)
+        self.assertIn(thread, str(error.exception))
+        self.assertIn("Image tool unavailable.", str(error.exception))
+        events.append({"type": "turn.failed", "error": {"message": "Invalid bearer sk-test-token"}})
+        self.assertEqual(module.codex_imagegen.diagnostic(events), "Invalid [ĐÃ ẨN]")
+
+    def test_codex_prompt_distinguishes_text_only_from_attached_images(self):
+        text_only = module.codex_imagegen.generation_prompt("altar", "16:9", 0)
+        self.assertIn("zero input images", text_only)
+        self.assertIn("Omit both num_last_images_to_include and referenced_image_paths", text_only)
+        with_refs = module.codex_imagegen.generation_prompt("altar", "16:9", 2)
+        self.assertIn("num_last_images_to_include=2", with_refs)
+        self.assertNotIn("zero input images", with_refs)
+        many = module.codex_imagegen.generation_prompt("altar", "16:9", 6)
+        self.assertIn("ref-1.png, ref-2.png, ref-3.png, ref-4.png, ref-5.png, ref-6.png", many)
 
     def enable_z_image(self):
         cfg = self.desk.read("config.json")

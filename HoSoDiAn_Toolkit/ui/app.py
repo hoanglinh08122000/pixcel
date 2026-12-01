@@ -34,6 +34,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from episode import EPISODE_ID, Episode
 import shopaikey
+import codex_imagegen
 import z_image
 
 STATIC = Path(__file__).resolve().parent / "static"
@@ -306,7 +307,7 @@ class Desk:
     def refresh_models(self, force=False):
         cfg = self.read("config.json")
         provider, _ = shopaikey.default_model(cfg)
-        if provider != z_image.PROVIDER and not provider.startswith("shopaikey_"):
+        if provider not in (z_image.PROVIDER, codex_imagegen.PROVIDER) and not provider.startswith("shopaikey_"):
             return
         key = shopaikey.credential(self.root, cfg)
         key_hash = hashlib.sha256((key or "").encode()).digest()
@@ -351,7 +352,8 @@ class Desk:
         cfg = self.read("config.json")
         provider, default = shopaikey.default_model(cfg)
         local_default = provider == z_image.PROVIDER
-        if local_default:
+        codex_default = provider == codex_imagegen.PROVIDER
+        if local_default or codex_default:
             provider, default = shopaikey.default_model({**cfg, "provider": "shopaikey_native"})
         is_shop = provider.startswith("shopaikey_")
         key = shopaikey.credential(self.root, cfg) if is_shop else None
@@ -370,7 +372,7 @@ class Desk:
             if preferred:
                 ids.add(preferred)
         models = []
-        for model in ids - {z_image.MODEL}:
+        for model in ids - {z_image.MODEL, codex_imagegen.MODEL}:
             route = shopaikey.model_route(model) if is_shop else None
             if not route and model != default:
                 continue
@@ -392,6 +394,13 @@ class Desk:
                            "verified": model in available, "unavailable": model in unavailable})
         models.sort(key=lambda m: (m["unavailable"], not m["verified"], m["unit_price"] is None,
                                    m["unit_price"] or 0, m["id"]))
+        cli_missing = not codex_imagegen.executable()
+        models.append({"id": codex_imagegen.MODEL, "provider": codex_imagegen.PROVIDER, "max_references": None,
+                       "unit_price": 0, "price_source": "codex", "price_group": None,
+                       "verified": False, "unavailable": cli_missing,
+                       "setup_error": "Cần cài Codex CLI và chạy codex login trên máy mở bàn dựng." if cli_missing else None})
+        if codex_default:
+            default = codex_imagegen.MODEL
         if z_image.enabled(cfg):
             problem = z_image.setup_error(cfg)
             models.append({"id": z_image.MODEL, "provider": z_image.PROVIDER, "max_references": 1,

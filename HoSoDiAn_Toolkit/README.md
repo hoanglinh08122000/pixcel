@@ -27,6 +27,21 @@ Hai lệnh chính:
 - Sửa `price_per_image_usd` theo giá trên ShopAIKey để `--dry-run` ước tính đúng.
 - Muốn dùng key Google trực tiếp: đặt `"provider": "google"` và biến `GEMINI_API_KEY`.
 
+### Tạo ảnh bằng Codex ImageGen
+
+Trong bàn dựng, chọn **Tạo lại ảnh → Model tạo ảnh → Codex ImageGen**, rồi xác nhận.
+Bàn dựng gọi công cụ ImageGen tích hợp qua Codex CLI trên máy chạy server. Cần có
+lệnh `codex` trong PATH và đăng nhập bằng tài khoản ChatGPT qua `codex login`.
+Lượt tạo dùng hạn mức của tài khoản đó. Bảng chi phí USD của bàn dựng chỉ cộng phí API ảnh.
+
+Mỗi ảnh dùng một phiên Codex riêng. Bàn dựng gửi prompt kèm ảnh nền, tham chiếu và
+bảng nhân vật theo thứ tự của công việc, rồi lưu PNG về đúng tài sản hoặc tập phim.
+Ví dụ, khi tạo cảnh `S01` của tập 02, ImageGen nhận ảnh `LOC_CAN_EP02` trong cuộc
+trò chuyện của cảnh đó. Khi tạo chính `LOC_CAN_EP02`, ImageGen chỉ nhận prompt vì
+công việc này không khai báo ảnh đầu vào.
+Để đặt làm mặc định, dùng **Tổng quan → Cài đặt tạo ảnh**. Có thể chạy thử từ CLI
+bằng `python gen_images.py --provider codex_imagegen --episode ep02 --ids S01 --dry-run`.
+
 ### Tạo ảnh local bằng Z-Image Turbo
 
 Z-Image hiện tạm tắt. Để bật lại, đặt `z_image.enabled` thành `true` trong `config.json`.

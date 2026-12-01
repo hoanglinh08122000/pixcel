@@ -99,7 +99,7 @@ const $$ = (s,root=document) => [...root.querySelectorAll(s)];
 const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money = value => value == null ? 'Chưa có giá' :
   Number(value).toLocaleString('vi-VN',{minimumFractionDigits:2,maximumFractionDigits:6})+' USD';
-const priceSources = {public:'Bảng giá công khai',snapshot:'Giá tham khảo đã ghi nhận',config:'Giá trong cấu hình',manual:'Giá bạn đã lưu',local:'Chạy trên máy, phí API bằng 0'};
+const priceSources = {public:'Bảng giá công khai',snapshot:'Giá tham khảo đã ghi nhận',config:'Giá trong cấu hình',manual:'Giá bạn đã lưu',local:'Chạy trên máy, phí API bằng 0',codex:'Theo hạn mức tài khoản Codex'};
 let imageModels;
 const types = {'NỀN':'Nền','HĐ':'Hành động','TƯ THẾ':'Tư thế','LD':'Linh dị','CẬN':'Cận cảnh','UI':'Giao diện'};
 const kindNames = {char:'Nhân vật',loc:'Địa điểm',view:'Góc cận',prop:'Đạo cụ'};
@@ -162,7 +162,7 @@ function renderGrid(){let items=state.page==='scenes'?state.catalog.scenes:state
  updateSelection();
 }
 function updateSelection(){const n=state.selected.size;$('#selection-count').textContent=n?`Đã chọn ${n}`:'';$('#bulk-button').disabled=!n;$('#clear-selection').classList.toggle('hidden',!n);const available=state.visible.filter(i=>idsFor(i).length);$('#select-all').checked=available.length>0&&available.every(i=>state.selected.has(i.id));$('#select-all').indeterminate=available.some(i=>state.selected.has(i.id))&&!$('#select-all').checked;}
-function renderOverview(){const o=state.overview;$('#overview-view').innerHTML=`<div class="stats"><div class="stat"><small>Ảnh đã có</small><strong>${o.existing_images}/${o.total_images}</strong></div><div class="stat"><small>Ảnh còn thiếu</small><strong>${o.total_images-o.existing_images}</strong></div><div class="stat"><small>Cảnh đạt / cần làm lại</small><strong>${o.approved} / ${o.redo}</strong></div><div class="stat"><small>Clip đã dựng</small><strong>${o.clips}/${o.scene_count}</strong></div></div><div class="overview-grid"><div class="panel"><div class="row between"><h3>Nhà cung cấp & chi phí</h3><button type="button" data-model-settings>Cài đặt tạo ảnh</button></div><dl><dt>Nhà cung cấp</dt><dd class="mono">${escapeHTML(o.provider)}</dd><dt>Model tạo ảnh mặc định</dt><dd class="mono">${escapeHTML(o.model)}</dd><dt>Đơn giá dự kiến</dt><dd>${o.unit_price == null ? 'Chưa có giá' : money(o.unit_price)+'/ảnh'}</dd><dt>Lượt tạo được ghi lại</dt><dd>${o.logged_generations}</dd><dt>Thành công / lỗi</dt><dd>${o.successful_generations} / ${o.errors}</dd><dt>Chi phí ước tính</dt><dd class="good">${money(o.estimated_cost)}</dd></dl><p class="small">Nhật ký chỉ ghi kết quả cuối của mỗi việc, không ghi từng lần gọi lại API. Dự toán cộng đơn giá từng ảnh thành công. Nhật ký cũ dùng đơn giá mặc định trong cấu hình.</p></div><div class="panel stack"><h3>Bản nháp toàn tập</h3>${o.roughcut?`<video controls preload="metadata" src="${escapeHTML(o.roughcut)}"></video>`:'<p class="muted">Chưa có bản nháp. Duyệt hình ảnh, dựng các clip rồi ghép tập phim tại đây.</p>'}<p class="small">Ảnh nền được thu về lưới 320 × 180, sau đó phóng lên 1920 × 1080. Giọng đọc lấy từ đường dẫn trong cấu hình.</p><button data-roughcut class="primary">Dựng bản nháp toàn tập</button></div></div>`;}
+function renderOverview(){const o=state.overview;$('#overview-view').innerHTML=`<div class="stats"><div class="stat"><small>Ảnh đã có</small><strong>${o.existing_images}/${o.total_images}</strong></div><div class="stat"><small>Ảnh còn thiếu</small><strong>${o.total_images-o.existing_images}</strong></div><div class="stat"><small>Cảnh đạt / cần làm lại</small><strong>${o.approved} / ${o.redo}</strong></div><div class="stat"><small>Clip đã dựng</small><strong>${o.clips}/${o.scene_count}</strong></div></div><div class="overview-grid"><div class="panel"><div class="row between"><h3>Nhà cung cấp & chi phí</h3><button type="button" data-model-settings>Cài đặt tạo ảnh</button></div><dl><dt>Nhà cung cấp</dt><dd class="mono">${escapeHTML(o.provider)}</dd><dt>Model tạo ảnh mặc định</dt><dd class="mono">${escapeHTML(o.model)}</dd><dt>Đơn giá dự kiến</dt><dd>${o.provider === 'codex_imagegen' ? 'Theo hạn mức Codex' : o.unit_price == null ? 'Chưa có giá' : money(o.unit_price)+'/ảnh'}</dd><dt>Lượt tạo được ghi lại</dt><dd>${o.logged_generations}</dd><dt>Thành công / lỗi</dt><dd>${o.successful_generations} / ${o.errors}</dd><dt>Chi phí ước tính</dt><dd class="good">${money(o.estimated_cost)}</dd></dl><p class="small">Nhật ký chỉ ghi kết quả cuối của mỗi việc, không ghi từng lần gọi lại API. Dự toán cộng đơn giá từng ảnh thành công. Nhật ký cũ dùng đơn giá mặc định trong cấu hình.</p></div><div class="panel stack"><h3>Bản nháp toàn tập</h3>${o.roughcut?`<video controls preload="metadata" src="${escapeHTML(o.roughcut)}"></video>`:'<p class="muted">Chưa có bản nháp. Duyệt hình ảnh, dựng các clip rồi ghép tập phim tại đây.</p>'}<p class="small">Ảnh nền được thu về lưới 320 × 180, sau đó phóng lên 1920 × 1080. Giọng đọc lấy từ đường dẫn trong cấu hình.</p><button data-roughcut class="primary">Dựng bản nháp toàn tập</button></div></div>`;}
 async function refresh(){const [catalog,overview]=await Promise.all([api('/catalog'),api('/overview')]);state.catalog=catalog;state.overview=overview;$('#narration-button').textContent=overview.has_narration?'Đổi lời kể MP3':'Tải lời kể MP3';$('#roughcut-button').disabled=!catalog.scenes.length;$('#scene-nav-count').textContent=catalog.scenes.length;$('#asset-nav-count').textContent=catalog.assets.length;for(const [selector,values,label] of [['#type-filter',[...new Set(catalog.scenes.map(s=>s.type))],'Tất cả loại cảnh'],['#base-filter',[...new Set(catalog.scenes.flatMap(s=>s.bases))].sort(),'Tất cả địa điểm gốc']]){const select=$(selector),old=select.value;select.innerHTML=`<option value="">${label}</option>`+values.map(v=>`<option value="${escapeHTML(v)}">${escapeHTML(types[v]||v)}</option>`).join('');select.value=old;}renderProgress();if(state.page==='overview')renderOverview();else renderGrid();}
 function setPage(page){state.page=page;$('#add-scene').classList.toggle('hidden',page!=='scenes');state.selected.clear();$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('#page-title').textContent={scenes:'Bảng phân cảnh',assets:'Thư viện tài sản',overview:'Tổng quan sản xuất'}[page];$('#page-subtitle').textContent={scenes:'Từ từng khung hình đến một câu chuyện hoàn chỉnh.',assets:'Giữ nhân vật, bối cảnh và đạo cụ nhất quán trong từng cảnh.',overview:'Theo dõi tiến độ, lượt tạo ảnh và bản dựng của tập phim.'}[page];$('#browse-view').classList.toggle('hidden',page==='overview');$('#overview-view').classList.toggle('hidden',page!=='overview');$('#asset-tabs').classList.toggle('hidden',page!=='assets');$('#type-filter').classList.toggle('hidden',page!=='scenes');$('#base-filter').classList.toggle('hidden',page!=='scenes');page==='overview'?renderOverview():renderGrid();}
 function canLeave(){return !state.dirty||window.confirm('Bạn có thay đổi chưa lưu. Bỏ thay đổi và tiếp tục?')}
@@ -220,9 +220,10 @@ function renderShopAIKeyChecks(checks) {
 function renderModelPicker(modelId, label, showKey = false) {
   const selected = imageModels.models.find(m => m.id === modelId);
   const local = selected?.provider === 'z_image';
-  const shop = imageModels.shopaikey && !local;
+  const codex = selected?.provider === 'codex_imagegen';
+  const shop = selected?.provider.startsWith('shopaikey_');
   const localModel = imageModels.models.find(m => m.provider === 'z_image');
-  const options = imageModels.models.filter(m => m.provider !== 'z_image').map(m => {
+  const options = imageModels.models.filter(m => m.provider !== 'z_image' && m.provider !== 'codex_imagegen').map(m => {
     let price = m.unit_price == null ? 'Chưa có giá' : money(m.unit_price) + '/ảnh';
     if (m.price_group) price += ' (' + m.price_group + ')';
     let keyStatus = '';
@@ -235,11 +236,13 @@ function renderModelPicker(modelId, label, showKey = false) {
   return `<div class="model-picker">
     <label for="generation-model">${label}</label>
     <select id="generation-model">
+      <optgroup label="Codex"><option value="codex-imagegen" ${codex ? 'selected' : ''}>Codex ImageGen</option></optgroup>
       ${localModel ? `<optgroup label="Trên máy"><option value="${escapeHTML(localModel.id)}" ${local ? 'selected' : ''}>Z-Image Turbo (local)</option></optgroup>` : ''}
       <optgroup label="${imageModels.shopaikey ? 'ShopAIKey' : 'Google'}">${options}</optgroup>
     </select>
     ${local ? '<p class="small">Z-Image tạo ảnh từ prompt và dùng ảnh nền của cảnh nếu có.</p>' : ''}
-    ${local && selected.setup_error ? `<p class="warning">${escapeHTML(selected.setup_error)}</p>` : ''}
+    ${codex ? '<p class="small">Tạo ảnh bằng tài khoản đã đăng nhập trong Codex CLI, kèm ảnh nền và ảnh tham chiếu của cảnh.</p>' : ''}
+    ${selected?.setup_error ? `<p class="warning">${escapeHTML(selected.setup_error)}</p>` : ''}
     ${shop && selected?.unavailable ? '<p class="warning">ShopAIKey vừa báo model này không có kênh trong gói của key. Hãy chọn model khác có trong danh sách của key. Sau khi đổi gói, bấm Tải lại danh sách.</p>' : ''}
     ${showKey && shop ? `<p class="small">API key ShopAIKey · ${imageModels.key_configured ? 'Đã nạp' : 'Chưa nạp. Kiểm tra .env.local hoặc SHOPAIKEY_API_KEY.'}</p>` : ''}
     ${showKey && shop ? renderShopAIKeyChecks(imageModels.connection_checks) : ''}
@@ -292,7 +295,8 @@ async function openImageSettings(model, reload = false) {
     const selected = imageModels.models.find(m => m.id === model);
     const source = priceSources[selected?.price_source];
     const group = selected?.price_group ? ` · Nhóm ${escapeHTML(selected.price_group)}` : '';
-    const priceStatus = source ? `${money(selected.unit_price)}/ảnh · ${source}${group}` : 'Chưa có đơn giá cho model này.';
+    const priceStatus = selected?.price_source === 'codex' ? source :
+      source ? `${money(selected.unit_price)}/ảnh · ${source}${group}` : 'Chưa có đơn giá cho model này.';
     const content = renderModelPicker(model, 'Model mặc định', true) + `<p class="small">${priceStatus}</p>`;
     showConfirm('Cài đặt tạo ảnh', content, async () => {
       imageModels = await api('/image-models/default', 'PUT', {model});
@@ -314,7 +318,7 @@ async function openImageSettings(model, reload = false) {
 }
 
 function loadImageModels(reload) {
-  const cached = state.overview?.provider === 'z_image';
+  const cached = ['z_image','codex_imagegen'].includes(state.overview?.provider);
   return api('/image-models' + (reload ? '?refresh=true' : cached ? '?cached_only=true' : ''));
 }
 
@@ -355,8 +359,9 @@ async function confirmGeneration(ids, include = false, model, reload = false, ba
       warnings.push(`<div class="warning">Model này hỗ trợ tối đa ${plan.max_references} ảnh tham chiếu. Hãy chọn model khác cho ${items}.</div>`);
     }
     showConfirm('Xác nhận tạo ảnh', `${modelPicker}<p>Dự toán cho <strong>${plan.count} ảnh</strong></p>
-      <div class="confirm-cost">${money(plan.cost)}</div>
-      <p class="small">${source ? money(plan.unit_price) + '/ảnh · ' + source + group : 'Lưu đơn giá để tính tổng chi phí.'}
+      <div class="confirm-cost">${plan.provider === 'codex_imagegen' ? 'Hạn mức Codex' : money(plan.cost)}</div>
+      <p class="small">${plan.price_source === 'codex' ? 'Ảnh được tính vào hạn mức tài khoản ChatGPT đã đăng nhập.' :
+        source ? money(plan.unit_price) + '/ảnh · ' + source + group : 'Lưu đơn giá để tính tổng chi phí.'}
         ${plan.provider.startsWith('shopaikey_') ? ' Giá công khai có thể khác theo gói. Nhà cung cấp có thể tính phí khi gọi lại.' : ''}</p>
       <div class="confirm-ids">${plan.ids.map(escapeHTML).join(', ')}</div>
       ${plan.implicit.length ? `<p class="small">Đã tính cả ảnh phụ: ${plan.implicit.map(escapeHTML).join(', ')}.</p>` : ''}
