@@ -8,10 +8,23 @@
 <style>
 :root{--bg:#101311;--panel:#191d19;--panel2:#22271f;--line:#343b30;--ink:#e9ebdf;--muted:#a0ab97;--gold:#e3bc69;--green:#b3cf8a;--red:#ed9b89;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button,a,input,select,textarea{outline-offset:4px}button{cursor:pointer;color:var(--ink);border:1px solid var(--line);background:var(--panel2);border-radius:5px;padding:9px 14px;transition:background .15s,border-color .15s}button:hover{border-color:#87916e;background:#30382b}button:disabled{opacity:.45;cursor:not-allowed}button.active,.primary{color:#171a12;background:var(--gold);border-color:var(--gold);font-weight:650}.primary:hover{background:#f0ce88}.ghost{background:transparent}.danger{color:var(--red)}.good{color:var(--green)}input,select,textarea{background:#111610;border:1px solid var(--line);border-radius:4px;color:var(--ink);padding:10px 12px;max-width:100%}select{appearance:none;padding-right:35px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='m3 5 4 4 4-4' fill='none' stroke='%23a0ab97' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}input[type=checkbox]{accent-color:var(--gold);width:18px;height:18px;padding:0;cursor:pointer}textarea{width:100%;resize:vertical;line-height:1.65}a{color:var(--gold)}h1,h2,h3,p{margin:0}h1{font-size:30px;letter-spacing:-1px;line-height:1.25}h2{font-size:22px}h3{font-size:16px}small,.small{font-size:14px;color:var(--muted)}.mono{font-family:var(--mono)}.muted{color:var(--muted)}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between{justify-content:space-between}.stack{display:grid;gap:14px}.hidden,[hidden]{display:none!important}
-.sidebar{position:fixed;inset:0 auto 0 0;width:226px;border-right:1px solid var(--line);padding:30px 20px;background:#141913;display:flex;flex-direction:column;z-index:5}.brand{display:flex;gap:12px;align-items:center;margin-bottom:42px}.seal{width:38px;height:42px;border:2px solid var(--gold);box-shadow:inset 0 0 0 4px #141913,inset 0 0 0 5px #806d45;display:grid;place-items:center;color:var(--gold);font-family:serif;font-size:23px}.brand strong{font-size:16px;letter-spacing:1px}.brand small{display:block;font-size:12px;letter-spacing:2px;margin-top:3px}.nav-label{font-size:12px;letter-spacing:1.7px;color:var(--muted);margin:0 12px 12px}.nav{display:grid;gap:7px}.nav button{text-align:left;background:transparent;border-color:transparent;padding:12px 14px;display:flex;align-items:center;gap:12px}.nav button.active{background:#2c3324;color:var(--gold);border-color:#455136}.nav-count{margin-left:auto;font:13px var(--mono);opacity:.8}.nav-icon{width:20px;font-size:20px}.side-bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:20px;font-size:14px;color:var(--muted)}.online{color:var(--green)}.sidebar .caption{margin-top:10px;font-size:12px}.workspace{margin-left:226px;min-height:100vh;padding-bottom:190px}.topbar{height:68px;border-bottom:1px solid var(--line);padding:0 34px;display:flex;align-items:center;justify-content:space-between;font-size:14px}.episode{display:flex;gap:13px;align-items:center}.episode b{color:var(--gold);font-family:var(--mono);font-size:12px;letter-spacing:1px;border:1px solid #5d5034;padding:3px 7px}.content{padding:30px 34px}.page-heading{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:24px}.page-heading p{margin-top:8px;color:var(--muted);font-size:14px}.progress-strip{display:flex;gap:24px;align-items:center;padding:17px 20px;background:var(--panel);border:1px solid var(--line);border-radius:6px;margin-bottom:24px}.progress-strip strong{color:var(--green);margin-right:5px}.progress-track{height:5px;flex:1;background:#343c2e;max-width:270px;margin-left:auto}.progress-track span{display:block;height:100%;background:var(--green)}.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}.filters input[type=search]{flex:1;min-width:170px}.filters select{max-width:235px}.toolbar{margin-bottom:16px;font-size:14px;min-height:36px}.toolbar label{display:flex;gap:9px;align-items:center}.toolbar button{font-size:14px;padding:6px 12px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}.card{border:1px solid var(--line);background:var(--panel);border-radius:7px;overflow:hidden;position:relative;transition:transform .15s,border-color .15s}.card:hover{border-color:#74805b;transform:translateY(-2px)}.card.selected{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}.card-open{display:block;text-align:left;border:0;padding:0;width:100%;background:transparent;border-radius:0}.card-open:hover{background:transparent}.thumb{aspect-ratio:16/9;position:relative;overflow:hidden;background:#20271d;background-image:linear-gradient(45deg,#252e2140 25%,transparent 25%,transparent 75%,#252e2140 75%),linear-gradient(45deg,#252e2140 25%,transparent 25%,transparent 75%,#252e2140 75%);background-size:24px 24px;background-position:0 0,12px 12px;display:grid;place-items:center}.thumb img{width:100%;height:100%;object-fit:cover;image-rendering:pixelated}.missing{display:grid;justify-items:center;gap:8px;color:#9ba78b;font-size:14px}.missing svg{width:32px;height:32px;opacity:.65}.card-body{padding:13px 14px}.card-title{font-size:16px;font-family:var(--mono);letter-spacing:.5px}.card-type{font-size:12px;color:var(--muted)}.card-meta{margin-top:9px;display:flex;align-items:center;justify-content:space-between;gap:6px}.badge{font-size:12px;border:1px solid #46503c;border-radius:3px;padding:2px 7px;color:#b8c3aa;background:#283022}.badge.approved{color:var(--green);border-color:#536b3b;background:#2c3a21}.badge.redo{color:var(--red);border-color:#795145;background:#3a2721}.badge.missing{color:#a7afa0;background:#22291e;border-color:#3c4535;display:inline}.clip-mark{font-size:12px;color:var(--muted)}.clip-mark.ready{color:var(--gold)}.card-check{position:absolute;top:10px;left:10px;z-index:1;display:grid;place-items:center;width:28px;height:28px;background:#11190fc9;border:1px solid #526044;border-radius:4px}.card-check input{margin:0}.ui-card{padding:18px;text-align:center;color:var(--gold);font-family:serif;width:85%;border:1px solid #6d6946;font-size:16px;max-height:90%;overflow:hidden}.ui-card small{display:block;font:12px system-ui;margin-top:6px}.empty{padding:70px 20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:6px;grid-column:1/-1}.asset-tabs{margin-bottom:20px}.asset-tabs button{font-size:14px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:20px 0}.stat{padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:6px}.stat strong{display:block;font:32px var(--mono);color:var(--gold);margin-top:8px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:22px}.overview-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.overview-grid dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:14px}.overview-grid dd{margin:0;overflow-wrap:anywhere}.overview-grid dt{color:var(--muted)}
-.log-dock{position:fixed;bottom:0;left:226px;right:0;background:#10160f;border-top:1px solid #48523c;z-index:10;box-shadow:0 -10px 30px #0003}.log-header{height:43px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-size:14px}.log-header button{padding:3px 9px;font-size:12px}.log-body{display:grid;grid-template-columns:290px 1fr;height:115px;border-top:1px solid var(--line)}.queue-list{overflow:auto;border-right:1px solid var(--line);padding:9px 16px;font-size:12px}.queue-item{display:flex;justify-content:space-between;gap:8px;margin-bottom:7px}.queue-item span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.log-output{margin:0;overflow:auto;padding:10px 18px;font:12px/1.65 var(--mono);color:#c0c9b7;white-space:pre-wrap;overflow-wrap:anywhere}.log-dock.collapsed .log-body{display:none}
+.sidebar{position:fixed;inset:0 auto 0 0;width:226px;border-right:1px solid var(--line);padding:30px 20px;background:#141913;display:flex;flex-direction:column;z-index:5}.brand{display:flex;gap:12px;align-items:center;margin-bottom:42px}.seal{width:38px;height:42px;border:2px solid var(--gold);box-shadow:inset 0 0 0 4px #141913,inset 0 0 0 5px #806d45;display:grid;place-items:center;color:var(--gold);font-family:serif;font-size:23px}.brand strong{font-size:16px;letter-spacing:1px}.brand small{display:block;font-size:12px;letter-spacing:2px;margin-top:3px}.nav-label{font-size:12px;letter-spacing:1.7px;color:var(--muted);margin:0 12px 12px}.nav{display:grid;gap:7px}.nav button{text-align:left;background:transparent;border-color:transparent;padding:12px 14px;display:flex;align-items:center;gap:12px}.nav button.active{background:#2c3324;color:var(--gold);border-color:#455136}.nav-count{margin-left:auto;font:13px var(--mono);opacity:.8}.nav-icon{width:20px;font-size:20px}.side-bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:20px;font-size:14px;color:var(--muted)}.online{color:var(--green)}.sidebar .caption{margin-top:10px;font-size:12px}.workspace{margin-left:226px;min-height:100vh;padding-bottom:calc(var(--log-dock-height,159px) + 31px)}.topbar{height:68px;border-bottom:1px solid var(--line);padding:0 34px;display:flex;align-items:center;justify-content:space-between;font-size:14px}.episode{display:flex;gap:13px;align-items:center}.episode b{color:var(--gold);font-family:var(--mono);font-size:12px;letter-spacing:1px;border:1px solid #5d5034;padding:3px 7px}.content{padding:30px 34px}.page-heading{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:24px}.page-heading p{margin-top:8px;color:var(--muted);font-size:14px}.progress-strip{display:flex;gap:24px;align-items:center;padding:17px 20px;background:var(--panel);border:1px solid var(--line);border-radius:6px;margin-bottom:24px}.progress-strip strong{color:var(--green);margin-right:5px}.progress-track{height:5px;flex:1;background:#343c2e;max-width:270px;margin-left:auto}.progress-track span{display:block;height:100%;background:var(--green)}.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}.filters input[type=search]{flex:1;min-width:170px}.filters select{max-width:235px}.toolbar{margin-bottom:16px;font-size:14px;min-height:36px}.toolbar label{display:flex;gap:9px;align-items:center}.toolbar button{font-size:14px;padding:6px 12px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}.card{border:1px solid var(--line);background:var(--panel);border-radius:7px;overflow:hidden;position:relative;transition:transform .15s,border-color .15s}.card:hover{border-color:#74805b;transform:translateY(-2px)}.card.selected{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}.card-open{display:block;text-align:left;border:0;padding:0;width:100%;background:transparent;border-radius:0}.card-open:hover{background:transparent}.thumb{aspect-ratio:16/9;position:relative;overflow:hidden;background:#20271d;background-image:linear-gradient(45deg,#252e2140 25%,transparent 25%,transparent 75%,#252e2140 75%),linear-gradient(45deg,#252e2140 25%,transparent 25%,transparent 75%,#252e2140 75%);background-size:24px 24px;background-position:0 0,12px 12px;display:grid;place-items:center}.thumb img{width:100%;height:100%;object-fit:cover;image-rendering:pixelated}.missing{display:grid;justify-items:center;gap:8px;color:#9ba78b;font-size:14px}.missing svg{width:32px;height:32px;opacity:.65}.card-body{padding:13px 14px}.card-title{font-size:16px;font-family:var(--mono);letter-spacing:.5px}.card-type{font-size:12px;color:var(--muted)}.card-meta{margin-top:9px;display:flex;align-items:center;justify-content:space-between;gap:6px}.badge{font-size:12px;border:1px solid #46503c;border-radius:3px;padding:2px 7px;color:#b8c3aa;background:#283022}.badge.approved{color:var(--green);border-color:#536b3b;background:#2c3a21}.badge.redo{color:var(--red);border-color:#795145;background:#3a2721}.badge.missing{color:#a7afa0;background:#22291e;border-color:#3c4535;display:inline}.clip-mark{font-size:12px;color:var(--muted)}.clip-mark.ready{color:var(--gold)}.card-check{position:absolute;top:10px;left:10px;z-index:1;display:grid;place-items:center;width:28px;height:28px;background:#11190fc9;border:1px solid #526044;border-radius:4px}.card-check input{margin:0}.ui-card{padding:18px;text-align:center;color:var(--gold);font-family:serif;width:85%;border:1px solid #6d6946;font-size:16px;max-height:90%;overflow:hidden}.ui-card small{display:block;font:12px system-ui;margin-top:6px}.empty{padding:70px 20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:6px;grid-column:1/-1}.asset-tabs{margin-bottom:20px}.asset-tabs button{font-size:14px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:20px 0}.stat{padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:6px}.stat strong{display:block;font:32px var(--mono);color:var(--gold);margin-top:8px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:22px}.overview-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.overview-grid dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:14px}.overview-grid dd{margin:0;overflow-wrap:anywhere}.overview-grid dt{color:var(--muted)}
+.log-dock{position:fixed;bottom:0;left:226px;right:0;display:flex;flex-direction:column;max-height:75dvh;background:#10160f;border-top:1px solid #48523c;z-index:10;box-shadow:0 -10px 30px #0003}
+.log-resize{position:absolute;inset:-6px 0 auto;height:12px;display:grid;place-items:center;cursor:row-resize;touch-action:none;user-select:none}
+.log-resize::after{content:"";width:40px;height:3px;border-radius:2px;background:#87916e}
+.log-resize:hover,.log-resize:focus-visible,.log-resize:active{background:#48523c66}
+.log-resize:hover::after,.log-resize:focus-visible::after,.log-resize:active::after{background:var(--gold)}
+.log-header{min-height:43px;flex:none;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:6px 24px;font-size:14px}
+.log-header button{padding:3px 9px;font-size:12px}
+.log-body{display:grid;grid-template-columns:290px minmax(0,1fr);height:var(--log-body-height,115px);min-height:0;border-top:1px solid var(--line)}
+.queue-list{overflow:auto;border-right:1px solid var(--line);padding:9px 16px;font-size:12px}
+.queue-item{display:flex;justify-content:space-between;gap:8px;margin-bottom:7px}
+.queue-item span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.log-output{margin:0;overflow:auto;padding:10px 18px;font:12px/1.65 var(--mono);color:#c0c9b7;white-space:pre-wrap;overflow-wrap:anywhere}
+.log-dock.collapsed :is(.log-body,.log-resize){display:none}
+body > .toast{bottom:calc(var(--log-dock-height,159px) + 21px)}
 dialog{color:var(--ink);background:var(--bg);border:1px solid #596346;border-radius:8px;padding:0;max-height:92vh;box-shadow:0 25px 100px #0008}dialog::backdrop{background:#050905c9;backdrop-filter:blur(4px)}#detail-dialog{width:1180px;max-width:95vw}.dialog-header{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;background:#1c2319;position:sticky;top:0;z-index:2}.dialog-header button{padding:5px 12px}.detail-body{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr);gap:24px;padding:24px}.detail-media{min-width:0}.image-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}.image-tabs button{padding:6px 11px;font:14px var(--mono)}.preview{aspect-ratio:16/9;background:#080d08;border:1px solid var(--line);display:grid;place-items:center;position:relative;overflow:hidden}.preview>img{width:100%;height:100%;object-fit:contain}.preview.pixel>img{image-rendering:pixelated}.preview .ui-card{max-width:450px}.preview-tools{margin:12px 0 20px;justify-content:space-between;font-size:14px}.preview-tools label{display:flex;gap:8px;align-items:center}.refs{display:flex;gap:8px;overflow-x:auto;padding:10px 0 18px}.ref{min-width:104px;max-width:130px;font-size:12px;text-align:center;padding:0;border:1px solid var(--line);overflow:hidden}.ref img{width:100%;height:70px;object-fit:cover;display:block}.ref span{display:block;padding:5px;overflow:hidden;text-overflow:ellipsis}.ref .no-ref{height:70px;display:grid;place-items:center;background:#20271d}.edit-panel{display:grid;gap:18px;align-content:start}.field label{display:block;font-size:14px;margin-bottom:7px;color:var(--muted)}.field textarea{font-size:14px}.field button{margin-top:8px;font-size:14px}.fx-list{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.fx-list label{display:flex;align-items:center;gap:5px;font:12px var(--mono);padding:4px 7px;border:1px solid var(--line);border-radius:3px}.fx-list input{width:14px;height:14px}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{font-size:14px}.section-line{border:0;border-top:1px solid var(--line);margin:4px 0}.history{margin-top:22px}.history select{width:100%;margin:10px 0}.compare-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.compare-pair img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#080d08}.compare-pair figcaption{font-size:12px;color:var(--muted);margin-top:4px}.compare-pair figure{margin:0}.wipe{aspect-ratio:16/9;position:relative;background:#080d08;overflow:hidden}.wipe img{position:absolute;width:100%;height:100%;object-fit:contain;inset:0}.wipe .old{clip-path:inset(0 50% 0 0)}.wipe-line{position:absolute;inset:0 auto 0 50%;width:2px;background:var(--gold)}.history input[type=range]{width:100%;padding:8px 0;accent-color:var(--gold)}video{width:100%;max-height:360px;background:#080d08;border:1px solid var(--line);margin-top:10px}.shortcut-bar{border-top:1px solid var(--line);padding:12px 24px;font-size:12px;color:var(--muted);display:flex;gap:18px;flex-wrap:wrap}kbd{font-family:var(--mono);color:var(--ink);border:1px solid #4d5742;border-radius:3px;padding:1px 4px;margin-right:4px}.used-by{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.used-by button{font:12px var(--mono);padding:4px 8px}#confirm-dialog{width:520px;max-width:92vw;padding:26px}.confirm-cost{font:34px var(--mono);color:var(--gold);margin:12px 0}.confirm-ids{max-height:110px;overflow:auto;font:13px/1.7 var(--mono);background:var(--panel);padding:12px;border:1px solid var(--line);margin:12px 0}.warning{font-size:14px;color:var(--red);background:#382820;padding:12px;border:1px solid #68473a;margin:10px 0}.confirm-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}.toast{position:fixed;bottom:180px;left:50%;transform:translateX(-50%);z-index:100;background:#35442b;border:1px solid #a3bb7d;border-radius:6px;padding:12px 20px;box-shadow:0 8px 35px #0007;max-width:90vw}.toast.error{background:#462c24;border-color:var(--red)}
-@media(min-width:1600px){.grid{grid-template-columns:repeat(5,1fr)}}@media(max-width:1050px){.sidebar{width:190px;padding:25px 12px}.workspace{margin-left:190px}.log-dock{left:190px}.content{padding:24px}.detail-body{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.overview-grid{grid-template-columns:1fr}.progress-strip{gap:12px;font-size:14px}.progress-track{display:none}}@media(max-width:700px){.sidebar{position:static;width:100%;padding:12px 16px;border-right:0;border-bottom:1px solid var(--line)}.brand{margin-bottom:14px}.brand small,.nav-label,.side-bottom{display:none}.nav{display:flex}.nav button{padding:8px 11px;font-size:14px;flex:1}.nav-icon{display:none}.nav-count{display:none}.workspace{margin-left:0}.topbar{padding:0 18px;height:54px}.topbar>span{display:none}.content{padding:22px 16px}.page-heading{align-items:flex-start;flex-direction:column}.page-heading h1{font-size:27px}.progress-strip{flex-wrap:wrap;padding:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card-body{padding:10px}.card-title{font-size:14px}.card-meta{align-items:flex-start;flex-direction:column}.log-dock{left:0}.log-body{grid-template-columns:150px 1fr}.log-header{padding:0 12px}.detail-body{padding:16px;gap:18px}.dialog-header{padding:14px 16px}.dialog-header h2{font-size:18px}.stats{gap:10px}.stat{padding:16px}.filters select{flex:1;max-width:100%;min-width:130px}.toast{bottom:176px}.shortcut-bar{display:none}}
+@media(min-width:1600px){.grid{grid-template-columns:repeat(5,1fr)}}@media(max-width:1050px){.sidebar{width:190px;padding:25px 12px}.workspace{margin-left:190px}.log-dock{left:190px}.content{padding:24px}.detail-body{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.overview-grid{grid-template-columns:1fr}.progress-strip{gap:12px;font-size:14px}.progress-track{display:none}}@media(max-width:700px){.sidebar{position:static;width:100%;padding:12px 16px;border-right:0;border-bottom:1px solid var(--line)}.brand{margin-bottom:14px}.brand small,.nav-label,.side-bottom{display:none}.nav{display:flex}.nav button{padding:8px 11px;font-size:14px;flex:1}.nav-icon{display:none}.nav-count{display:none}.workspace{margin-left:0}.topbar{padding:0 18px;height:54px}.topbar>span{display:none}.content{padding:22px 16px}.page-heading{align-items:flex-start;flex-direction:column}.page-heading h1{font-size:27px}.progress-strip{flex-wrap:wrap;padding:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card-body{padding:10px}.card-title{font-size:14px}.card-meta{align-items:flex-start;flex-direction:column}.log-dock{left:0}.log-body{grid-template-columns:150px minmax(0,1fr)}.log-header{padding-inline:12px}.detail-body{padding:16px;gap:18px}.dialog-header{padding:14px 16px}.dialog-header h2{font-size:18px}.stats{gap:10px}.stat{padding:16px}.filters select{flex:1;max-width:100%;min-width:130px}.toast{bottom:176px}.shortcut-bar{display:none}}
 
 #confirm-dialog{max-height:90dvh}
 .model-picker{display:grid;gap:8px;margin:16px 0}
@@ -21,6 +34,16 @@ dialog{color:var(--ink);background:var(--bg);border:1px solid #596346;border-rad
 .model-price-form{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .model-price-form input{width:140px}
 .model-price-form button{font-size:14px}
+.episode-picker{display:flex;align-items:center;gap:10px;min-width:0}
+.episode-picker select{min-width:0;max-width:min(52vw,420px);color:var(--gold)}
+.episode-actions,.heading-actions{flex-wrap:wrap;justify-content:flex-end}
+.episode-form{display:grid;gap:12px;margin:14px 0}
+.episode-form label{display:grid;gap:5px}
+.episode-form textarea{width:100%;min-height:90px;resize:vertical}
+.episode-form fieldset{margin:0;border:1px solid var(--line);border-radius:5px}
+.episode-form .character-choices{display:flex;flex-wrap:wrap;gap:8px 16px;max-height:140px;overflow:auto}
+.episode-form .character-choices label{display:flex;align-items:center;gap:5px;font-size:14px}
+@media(max-width:640px){.episode-picker label{display:none}.episode-picker select{max-width:100%}.episode-actions,.heading-actions{justify-content:flex-start}.workspace>.topbar{height:auto;flex-wrap:wrap;gap:8px;padding-top:10px;padding-bottom:10px}}
 </style>
 </head>
 <body>
@@ -35,9 +58,13 @@ dialog{color:var(--ink);background:var(--bg);border:1px solid #596346;border-rad
   <div class="side-bottom"><span id="connection" class="online">Đang kết nối…</span><p class="caption">BÀN DỰNG CỤC BỘ · v1.0</p></div>
 </aside>
 <main class="workspace">
-  <header class="topbar"><div class="episode"><b>TẬP 01</b><span>Cái giếng nuốt người</span></div><span class="muted">Ảnh · Duyệt · Dựng phim</span></header>
+  <header class="topbar">
+    <div class="episode-picker"><label for="episode-select" class="muted">Tập phim</label><select id="episode-select" aria-label="Chọn tập phim" disabled><option>Tập 01 · Cái giếng nuốt người</option></select></div>
+    <div class="row episode-actions"><button id="narration-button">Tải lời kể MP3</button><button id="add-episode">+ Tạo tập</button></div>
+    <input id="narration-file" type="file" class="hidden" accept=".mp3,audio/mpeg" aria-label="Tệp lời kể MP3">
+  </header>
   <div class="content">
-    <div class="page-heading"><div><h1 id="page-title">Bảng phân cảnh</h1><p id="page-subtitle">Từ từng khung hình đến một câu chuyện hoàn chỉnh.</p></div><button id="roughcut-button" class="primary">▸ &nbsp;Dựng bản nháp toàn tập</button></div>
+    <div class="page-heading"><div><h1 id="page-title">Bảng phân cảnh</h1><p id="page-subtitle">Từ từng khung hình đến một câu chuyện hoàn chỉnh.</p></div><div class="row heading-actions"><button id="add-scene">+ Thêm cảnh</button><button id="roughcut-button" class="primary">▸ &nbsp;Dựng bản nháp toàn tập</button></div></div>
     <div id="progress" class="progress-strip"></div>
     <section id="browse-view" aria-label="Thư viện">
       <div id="asset-tabs" class="asset-tabs row hidden"><button data-kind="char" class="active">Nhân vật</button><button data-kind="loc">Địa điểm</button><button data-kind="view">Góc cận</button><button data-kind="prop">Đạo cụ</button></div>
@@ -54,8 +81,9 @@ dialog{color:var(--ink);background:var(--bg);border:1px solid #596346;border-rad
   </div>
 </main>
 <section class="log-dock" id="log-dock" aria-label="Hàng đợi và nhật ký">
-  <div class="log-header"><div class="row"><strong>Hàng đợi & nhật ký</strong><span id="queue-count" class="badge">0 tác vụ</span></div><div class="row"><button id="dry-run-button">Chạy thử miễn phí</button><button id="toggle-log" aria-expanded="true">Thu gọn</button></div></div>
-  <div class="log-body"><div id="queue-list" class="queue-list muted">Chưa có tác vụ. Các lệnh sẽ chạy lần lượt.</div><pre id="log-output" class="log-output" role="log" aria-live="off">Sẵn sàng. Chọn một cảnh để bắt đầu duyệt.</pre></div>
+  <div id="log-resize" class="log-resize" role="separator" tabindex="0" aria-label="Điều chỉnh chiều cao hàng đợi và nhật ký" aria-orientation="horizontal" aria-controls="log-body"></div>
+  <div class="log-header"><div class="row"><strong>Hàng đợi & nhật ký</strong><span id="queue-count" class="badge">0 tác vụ</span></div><div class="row"><button id="dry-run-button">Chạy thử miễn phí</button><button id="toggle-log" aria-expanded="true" aria-controls="log-body">Thu gọn</button></div></div>
+  <div id="log-body" class="log-body"><div id="queue-list" class="queue-list muted">Chưa có tác vụ. Các lệnh sẽ chạy lần lượt.</div><pre id="log-output" class="log-output" role="log" aria-live="off">Sẵn sàng. Chọn một cảnh để bắt đầu duyệt.</pre></div>
 </section>
 <dialog id="detail-dialog" aria-labelledby="detail-title">
   <div class="dialog-header"><div class="row"><h2 id="detail-title">Chi tiết cảnh</h2><span id="detail-badge"></span></div><div class="row"><button id="previous" aria-label="Cảnh trước">Trước</button><button id="next" aria-label="Cảnh tiếp theo">Tiếp</button><button id="close-detail" aria-label="Đóng chi tiết">✕</button></div></div>
@@ -78,12 +106,39 @@ const kindNames = {char:'Nhân vật',loc:'Địa điểm',view:'Góc cận',pro
 const taskNames = {pending:'Chờ chạy',running:'Đang chạy',done:'Hoàn tất',failed:'Có lỗi'};
 const state = {catalog:{scenes:[],assets:[],fx:[]},overview:{},page:'scenes',kind:'char',selected:new Set(),visible:[],detail:null,image:null,pixel:false,plan:null,confirmAction:null,detailRequest:0,dirty:false};
 let toastTimer,refreshTimer,confirmVersion=0;
+const episodeId = new URLSearchParams(location.search).get('episode') || 'ep01';
+function apiUrl(path) {
+  const url = new URL('/api' + path, location.origin);
+  if (episodeId !== 'ep01' && path !== '/episodes') url.searchParams.set('episode', episodeId);
+  return url.pathname + url.search;
+}
+function selectEpisode(id) {
+  const url = new URL(location.href);
+  if (id === 'ep01') url.searchParams.delete('episode');
+  else url.searchParams.set('episode', id);
+  location.assign(url);
+}
+async function loadEpisodes() {
+  const episodes = await api('/episodes');
+  if (!episodes.some(episode => episode.id === episodeId)) {
+    selectEpisode('ep01');
+    return false;
+  }
+  const select = $('#episode-select');
+  select.replaceChildren(...episodes.map(episode => new Option(
+    `Tập ${episode.id.slice(2)} · ${episode.title}`, episode.id
+  )));
+  select.value = episodeId;
+  select.disabled = false;
+  return true;
+}
 function toast(message,error=false){const el=$('#toast');const host=$('#confirm-dialog').open?$('#confirm-dialog'):$('#detail-dialog').open?$('#detail-dialog'):document.body;host.appendChild(el);el.textContent=message;el.className='toast'+(error?' error':'');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.add('hidden'),5500);}
 async function api(path, method = 'GET', body) {
-  const response = await fetch('/api' + path, {
+  const file = body instanceof Blob;
+  const response = await fetch(apiUrl(path), {
     method,
-    headers: body === undefined ? {} : {'Content-Type': 'application/json'},
-    body: body === undefined ? undefined : JSON.stringify(body)
+    headers: body === undefined ? {} : {'Content-Type': file ? 'audio/mpeg' : 'application/json'},
+    body: file ? body : body === undefined ? undefined : JSON.stringify(body)
   });
   if (response.ok) return response.json();
   if (response.status === 404 && path.startsWith('/image-models')) {
@@ -108,8 +163,8 @@ function renderGrid(){let items=state.page==='scenes'?state.catalog.scenes:state
 }
 function updateSelection(){const n=state.selected.size;$('#selection-count').textContent=n?`Đã chọn ${n}`:'';$('#bulk-button').disabled=!n;$('#clear-selection').classList.toggle('hidden',!n);const available=state.visible.filter(i=>idsFor(i).length);$('#select-all').checked=available.length>0&&available.every(i=>state.selected.has(i.id));$('#select-all').indeterminate=available.some(i=>state.selected.has(i.id))&&!$('#select-all').checked;}
 function renderOverview(){const o=state.overview;$('#overview-view').innerHTML=`<div class="stats"><div class="stat"><small>Ảnh đã có</small><strong>${o.existing_images}/${o.total_images}</strong></div><div class="stat"><small>Ảnh còn thiếu</small><strong>${o.total_images-o.existing_images}</strong></div><div class="stat"><small>Cảnh đạt / cần làm lại</small><strong>${o.approved} / ${o.redo}</strong></div><div class="stat"><small>Clip đã dựng</small><strong>${o.clips}/${o.scene_count}</strong></div></div><div class="overview-grid"><div class="panel"><div class="row between"><h3>Nhà cung cấp & chi phí</h3><button type="button" data-model-settings>Cài đặt tạo ảnh</button></div><dl><dt>Nhà cung cấp</dt><dd class="mono">${escapeHTML(o.provider)}</dd><dt>Model tạo ảnh mặc định</dt><dd class="mono">${escapeHTML(o.model)}</dd><dt>Đơn giá dự kiến</dt><dd>${o.unit_price == null ? 'Chưa có giá' : money(o.unit_price)+'/ảnh'}</dd><dt>Lượt tạo được ghi lại</dt><dd>${o.logged_generations}</dd><dt>Thành công / lỗi</dt><dd>${o.successful_generations} / ${o.errors}</dd><dt>Chi phí ước tính</dt><dd class="good">${money(o.estimated_cost)}</dd></dl><p class="small">Nhật ký chỉ ghi kết quả cuối của mỗi việc, không ghi từng lần gọi lại API. Dự toán cộng đơn giá từng ảnh thành công. Nhật ký cũ dùng đơn giá mặc định trong cấu hình.</p></div><div class="panel stack"><h3>Bản nháp toàn tập</h3>${o.roughcut?`<video controls preload="metadata" src="${escapeHTML(o.roughcut)}"></video>`:'<p class="muted">Chưa có bản nháp. Duyệt hình ảnh, dựng các clip rồi ghép tập phim tại đây.</p>'}<p class="small">Ảnh nền được thu về lưới 320 × 180, sau đó phóng lên 1920 × 1080. Giọng đọc lấy từ đường dẫn trong cấu hình.</p><button data-roughcut class="primary">Dựng bản nháp toàn tập</button></div></div>`;}
-async function refresh(){const [catalog,overview]=await Promise.all([api('/catalog'),api('/overview')]);state.catalog=catalog;state.overview=overview;$('#scene-nav-count').textContent=catalog.scenes.length;$('#asset-nav-count').textContent=catalog.assets.length;for(const [selector,values,label] of [['#type-filter',[...new Set(catalog.scenes.map(s=>s.type))],'Tất cả loại cảnh'],['#base-filter',[...new Set(catalog.scenes.flatMap(s=>s.bases))].sort(),'Tất cả địa điểm gốc']]){const select=$(selector),old=select.value;select.innerHTML=`<option value="">${label}</option>`+values.map(v=>`<option value="${escapeHTML(v)}">${escapeHTML(types[v]||v)}</option>`).join('');select.value=old;}renderProgress();if(state.page==='overview')renderOverview();else renderGrid();}
-function setPage(page){state.page=page;state.selected.clear();$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('#page-title').textContent={scenes:'Bảng phân cảnh',assets:'Thư viện tài sản',overview:'Tổng quan sản xuất'}[page];$('#page-subtitle').textContent={scenes:'Từ từng khung hình đến một câu chuyện hoàn chỉnh.',assets:'Giữ nhân vật, bối cảnh và đạo cụ nhất quán trong từng cảnh.',overview:'Theo dõi tiến độ, lượt tạo ảnh và bản dựng của tập phim.'}[page];$('#browse-view').classList.toggle('hidden',page==='overview');$('#overview-view').classList.toggle('hidden',page!=='overview');$('#asset-tabs').classList.toggle('hidden',page!=='assets');$('#type-filter').classList.toggle('hidden',page!=='scenes');$('#base-filter').classList.toggle('hidden',page!=='scenes');page==='overview'?renderOverview():renderGrid();}
+async function refresh(){const [catalog,overview]=await Promise.all([api('/catalog'),api('/overview')]);state.catalog=catalog;state.overview=overview;$('#narration-button').textContent=overview.has_narration?'Đổi lời kể MP3':'Tải lời kể MP3';$('#roughcut-button').disabled=!catalog.scenes.length;$('#scene-nav-count').textContent=catalog.scenes.length;$('#asset-nav-count').textContent=catalog.assets.length;for(const [selector,values,label] of [['#type-filter',[...new Set(catalog.scenes.map(s=>s.type))],'Tất cả loại cảnh'],['#base-filter',[...new Set(catalog.scenes.flatMap(s=>s.bases))].sort(),'Tất cả địa điểm gốc']]){const select=$(selector),old=select.value;select.innerHTML=`<option value="">${label}</option>`+values.map(v=>`<option value="${escapeHTML(v)}">${escapeHTML(types[v]||v)}</option>`).join('');select.value=old;}renderProgress();if(state.page==='overview')renderOverview();else renderGrid();}
+function setPage(page){state.page=page;$('#add-scene').classList.toggle('hidden',page!=='scenes');state.selected.clear();$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('#page-title').textContent={scenes:'Bảng phân cảnh',assets:'Thư viện tài sản',overview:'Tổng quan sản xuất'}[page];$('#page-subtitle').textContent={scenes:'Từ từng khung hình đến một câu chuyện hoàn chỉnh.',assets:'Giữ nhân vật, bối cảnh và đạo cụ nhất quán trong từng cảnh.',overview:'Theo dõi tiến độ, lượt tạo ảnh và bản dựng của tập phim.'}[page];$('#browse-view').classList.toggle('hidden',page==='overview');$('#overview-view').classList.toggle('hidden',page!=='overview');$('#asset-tabs').classList.toggle('hidden',page!=='assets');$('#type-filter').classList.toggle('hidden',page!=='scenes');$('#base-filter').classList.toggle('hidden',page!=='scenes');page==='overview'?renderOverview():renderGrid();}
 function canLeave(){return !state.dirty||window.confirm('Bạn có thay đổi chưa lưu. Bỏ thay đổi và tiếp tục?')}
 async function openDetail(id,imageId=null,force=false){if(!force&&!canLeave())return;const request=++state.detailRequest;const scene=state.catalog.scenes.find(s=>s.id===id);const asset=state.catalog.assets.find(a=>a.id===id);if(!scene&&!asset)return;state.detail={id,scene,asset};state.image=imageId||(scene?scene.images[0]?.id:id)||null;state.dirty=false;const dialog=$('#detail-dialog');if(!dialog.open)dialog.showModal();$('#detail-title').textContent=scene?`Cảnh ${id}`:id;$('#detail-badge').innerHTML=badge(scene||asset);$('#previous').hidden=!scene;$('#next').hidden=!scene;$('#detail-content').innerHTML='<div class="empty">Đang mở hồ sơ…</div>';const data=state.image?await api('/images/'+encodeURIComponent(state.image)):null;if(request!==state.detailRequest)return;state.detail.data=data;renderDetail();}
 function renderDetail(){const {scene,asset,data}=state.detail;const ui=scene?.ui;const ids=scene?scene.images.map(i=>i.id):[asset.id];const image=data?.url;const refs=data?.references||[];
@@ -328,10 +383,98 @@ async function confirmGeneration(ids, include = false, model, reload = false, ba
 }
 
 async function enqueue(kind,scene){await api('/queue','POST',{kind,scene});await loadQueue();toast('Đã thêm tác vụ vào hàng đợi.');}
-function confirmRoughcut(){showConfirm('Dựng bản nháp toàn tập','<p>Dựng các clip còn thiếu rồi ghép với giọng đọc. Các cảnh thiếu ảnh sẽ được báo trong nhật ký; bản nháp có thể chưa đủ cảnh.</p>',()=>enqueue('roughcut'),'Xếp hàng dựng bản nháp');}
+function confirmRoughcut(){showConfirm('Dựng bản nháp toàn tập','<p>Dựng các clip còn thiếu rồi ghép với lời kể của tập này. Cảnh thiếu ảnh sẽ được báo trong nhật ký.</p>',()=>enqueue('roughcut'),'Xếp hàng dựng bản nháp');}
 async function loadQueue(){const tasks=await api('/queue');const active=tasks.filter(t=>['running','pending'].includes(t.status)).length;$('#queue-count').textContent=active?`${active} đang chạy / chờ`:`${tasks.length} tác vụ`;$('#queue-list').innerHTML=tasks.length?[...tasks].reverse().map(t=>`<div class="queue-item"><span title="${escapeHTML([t.model,...t.images].filter(Boolean).join(' · '))}">${escapeHTML(t.label)} ${escapeHTML(t.scene||'')}${t.images.length?' · '+t.images.length+' ảnh':''}${t.model?' · '+escapeHTML(t.model):''}</span><span class="${t.status==='failed'?'danger':t.status==='done'?'good':'muted'}">${taskNames[t.status]}</span></div>`).join(''):'Chưa có tác vụ. Các lệnh sẽ chạy lần lượt.';}
 function navigate(delta){const list=state.catalog.scenes;const index=list.findIndex(s=>s.id===state.detail?.id);if(index>=0&&list[index+delta])return openDetail(list[index+delta].id);}
 function closeDetail(){if(canLeave()){state.detailRequest++;$('#detail-dialog').close();state.detail=null;state.image=null;state.dirty=false;}}
+function openEpisodeForm() {
+  showConfirm('Tạo tập mới', `<div class="episode-form">
+    <label>Tên tập<input id="episode-title" maxlength="120" placeholder="Tên câu chuyện" required></label>
+  </div>`, async () => {
+    const title = $('#episode-title').value.trim();
+    if (!title) throw new Error('Nhập tên tập.');
+    const episode = await api('/episodes', 'POST', {title});
+    selectEpisode(episode.id);
+  }, 'Tạo tập');
+  $('#episode-title').focus();
+}
+function openSceneForm() {
+  const {assets, scenes} = state.catalog;
+  const baseIds = new Set([...assets.map(asset => asset.id), ...scenes.flatMap(scene => scene.images.map(image => image.id))]);
+  const choices = [...baseIds].sort().map(id => `<option value="${escapeHTML(id)}">${escapeHTML(id)}</option>`).join('');
+  const characters = assets.filter(asset => asset.kind === 'char' && asset.id.startsWith('CHAR_'))
+    .map(asset => `<label><input type="checkbox" name="character" value="${escapeHTML(asset.id.slice(5))}">${escapeHTML(asset.id.slice(5))}</label>`).join('');
+  const typeOptions = Object.entries(types).filter(([id]) => id !== 'UI')
+    .map(([id, label]) => `<option value="${id}">${label}</option>`).join('');
+  showConfirm('Thêm cảnh', `<form id="scene-form" class="episode-form">
+    <label>Nội dung<select name="mode">
+      <option value="image">Tạo ảnh từ prompt</option>
+      <option value="reuse">Dùng ảnh có sẵn</option>
+      <option value="card">Thẻ chữ</option>
+    </select></label>
+    <label>Thời lượng (giây)<input name="duration" type="number" min="0.01" max="3600" step="any" value="6" required></label>
+    <label data-media>Loại cảnh<select name="type">${typeOptions}</select></label>
+    <label data-media>Ảnh nền<select name="base"><option value="">Chọn nếu cần</option>${choices}</select></label>
+    ${characters ? `<fieldset data-generated><legend>Nhân vật tham chiếu</legend><div class="character-choices">${characters}</div></fieldset>` : ''}
+    <label data-generated>Prompt ảnh<textarea name="prompt" maxlength="100000" placeholder="Mô tả bối cảnh, hành động và chi tiết cần giữ"></textarea></label>
+    <label data-generated>Prompt khung cuối <small class="muted">Tùy chọn. Hai ảnh chia đều thời lượng.</small>
+      <textarea name="end_prompt" maxlength="100000" placeholder="Mô tả thay đổi so với khung đầu"></textarea></label>
+    <label data-text class="hidden">Tiêu đề thẻ<input name="title" maxlength="120"></label>
+    <label data-text class="hidden">Nội dung thẻ<textarea name="text" maxlength="2000"></textarea></label>
+  </form>`, async () => {
+    const form = $('#scene-form');
+    if (!form.reportValidity()) throw new Error('Kiểm tra lại các trường của cảnh.');
+    const fields = new FormData(form);
+    const scene = await api('/scenes', 'POST', {
+      mode: fields.get('mode'),
+      type: fields.get('type'),
+      duration: Number(fields.get('duration')),
+      base: fields.get('base') || null,
+      prompt: fields.get('prompt'),
+      end_prompt: fields.get('end_prompt'),
+      chars: fields.getAll('character'),
+      title: fields.get('title'),
+      text: fields.get('text')
+    });
+    await refresh();
+    await openDetail(scene.id);
+  }, 'Thêm cảnh');
+  const form = $('#scene-form');
+  form.onsubmit = event => {
+    event.preventDefault();
+    $('#accept-confirm').click();
+  };
+  const updateMode = () => {
+    const mode = form.elements.mode.value;
+    $$('[data-media]', form).forEach(el => el.classList.toggle('hidden', mode === 'card'));
+    $$('[data-generated]', form).forEach(el => el.classList.toggle('hidden', mode !== 'image'));
+    $$('[data-text]', form).forEach(el => el.classList.toggle('hidden', mode !== 'card'));
+    form.elements.prompt.required = mode === 'image';
+    form.elements.base.required = mode === 'reuse';
+    form.elements.title.required = mode === 'card';
+  };
+  form.elements.mode.onchange = updateMode;
+  updateMode();
+}
+$('#add-episode').onclick = openEpisodeForm;
+$('#episode-select').onchange = event => selectEpisode(event.target.value);
+$('#add-scene').onclick = openSceneForm;
+$('#narration-button').onclick = () => $('#narration-file').click();
+$('#narration-file').onchange = action(async event => {
+  const input = event.target;
+  const [file] = input.files;
+  if (!file) return;
+  const button = $('#narration-button');
+  button.disabled = true;
+  try {
+    await api('/narration', 'PUT', file);
+    await refresh();
+    toast('Đã lưu lời kể cho tập này.');
+  } finally {
+    button.disabled = false;
+    input.value = '';
+  }
+});
 $$('[data-page]').forEach(b=>b.onclick=()=>setPage(b.dataset.page));
 $$('[data-kind]').forEach(b=>b.onclick=()=>{state.kind=b.dataset.kind;$$('[data-kind]').forEach(t=>t.classList.toggle('active',t===b));renderGrid()});
 ['#search','#type-filter','#status-filter','#base-filter'].forEach(id=>$(id).addEventListener('input',renderGrid));
@@ -348,17 +491,78 @@ $('#overview-view').onclick = action(async event => {
   if (event.target.closest('[data-model-settings]')) await openImageSettings();
 });
 $('#dry-run-button').onclick=action(()=>enqueue('dry-run'));
-$('#toggle-log').onclick=()=>{const collapsed=$('#log-dock').classList.toggle('collapsed');$('#toggle-log').textContent=collapsed?'Mở nhật ký':'Thu gọn';$('#toggle-log').setAttribute('aria-expanded',String(!collapsed))};
+const logDock = $('#log-dock');
+const logHeader = $('.log-header', logDock);
+const logBody = $('#log-body');
+const logResize = $('#log-resize');
+const logOutput = $('#log-output');
+const toggleLog = $('#toggle-log');
+let logDrag;
+let previousLogHeight = logOutput.clientHeight;
+
+function logBodyLimits() {
+  const dockLimit = parseFloat(getComputedStyle(logDock).maxHeight);
+  const max = Math.max(0, Math.floor(dockLimit - logHeader.offsetHeight - logDock.clientTop));
+  return {min: Math.min(60, max), max};
+}
+
+function setLogHeight(height) {
+  const {min, max} = logBodyLimits();
+  logDock.style.setProperty('--log-body-height', `${Math.max(min, Math.min(max, height))}px`);
+}
+
+function syncLogLayout() {
+  const height = logOutput.clientHeight;
+  if (height > 0 && height < previousLogHeight && logOutput.scrollTop + previousLogHeight >= logOutput.scrollHeight - 30) {
+    logOutput.scrollTop = logOutput.scrollHeight;
+  }
+  previousLogHeight = height;
+  document.documentElement.style.setProperty('--log-dock-height', `${logDock.offsetHeight}px`);
+  const {min, max} = logBodyLimits();
+  logResize.setAttribute('aria-valuemin', min);
+  logResize.setAttribute('aria-valuemax', max);
+  logResize.setAttribute('aria-valuenow', logBody.offsetHeight);
+}
+
+const logObserver = new ResizeObserver(syncLogLayout);
+logObserver.observe(logDock);
+window.addEventListener('resize', syncLogLayout);
+
+logResize.addEventListener('pointerdown', event => {
+  if (!event.isPrimary || event.button !== 0 || logDrag) return;
+  logDrag = {pointerId: event.pointerId, y: event.clientY, height: logBody.offsetHeight};
+  logResize.setPointerCapture(event.pointerId);
+});
+logResize.addEventListener('pointermove', event => {
+  if (logDrag?.pointerId !== event.pointerId) return;
+  setLogHeight(logDrag.height + logDrag.y - event.clientY);
+});
+logResize.addEventListener('lostpointercapture', event => {
+  if (logDrag?.pointerId === event.pointerId) logDrag = null;
+});
+logResize.addEventListener('keydown', event => {
+  const {min, max} = logBodyLimits();
+  const height = logBody.offsetHeight;
+  const sizes = {ArrowUp: height + 24, ArrowDown: height - 24, Home: min, End: max};
+  if (!Object.hasOwn(sizes, event.key)) return;
+  event.preventDefault();
+  setLogHeight(sizes[event.key]);
+});
+toggleLog.onclick = () => {
+  const collapsed = logDock.classList.toggle('collapsed');
+  toggleLog.textContent = collapsed ? 'Mở nhật ký' : 'Thu gọn';
+  toggleLog.setAttribute('aria-expanded', String(!collapsed));
+};
 $('#cancel-confirm').onclick=()=>{confirmVersion++;$('#confirm-dialog').close()};
 $('#confirm-dialog').addEventListener('cancel',()=>confirmVersion++);
 for(const selector of ['#confirm-dialog','#detail-dialog']){$(selector).addEventListener('close',()=>{const el=$('#toast');if(el.parentElement===$(selector)){const host=$('#detail-dialog').open?$('#detail-dialog'):document.body;host.appendChild(el);}})}
 $('#accept-confirm').onclick=action(async()=>{const button=$('#accept-confirm');button.disabled=true;try{await state.confirmAction();$('#confirm-dialog').close()}finally{button.disabled=false}});
 document.addEventListener('keydown',action(async e=>{if(!$('#detail-dialog').open||$('#confirm-dialog').open||e.target.matches('input,textarea,select')||e.ctrlKey||e.metaKey||e.altKey)return;const key=e.key.toLowerCase();if(['arrowleft','arrowright','a','r','p'].includes(key))e.preventDefault();if(key==='arrowleft')await navigate(-1);if(key==='arrowright')await navigate(1);if(key==='a'&&!$('#approve').disabled)await saveReview('approved');if(key==='r')await saveReview('redo');if(key==='p'&&!$('#pixel-toggle').disabled){$('#pixel-toggle').checked=!state.pixel;togglePixel()}}));
 window.addEventListener('beforeunload',e=>{if(state.dirty){e.preventDefault();e.returnValue=''}});
-const stream=new EventSource('/api/events');stream.onopen=()=>{$('#connection').textContent='● Đã kết nối cục bộ';$('#connection').className='online'};stream.onerror=()=>{$('#connection').textContent='Đang kết nối lại…';$('#connection').className='danger'};
+const stream=new EventSource(apiUrl('/events'));stream.onopen=()=>{$('#connection').textContent='● Đã kết nối cục bộ';$('#connection').className='online'};stream.onerror=()=>{$('#connection').textContent='Đang kết nối lại…';$('#connection').className='danger'};
 stream.addEventListener('log',e=>{const data=JSON.parse(e.data),el=$('#log-output');const bottom=el.scrollTop+el.clientHeight>=el.scrollHeight-30;el.textContent=(el.textContent+'\n'+data.text).split('\n').slice(-700).join('\n');if(bottom)el.scrollTop=el.scrollHeight});
 stream.addEventListener('queue',action(loadQueue));stream.addEventListener('refresh',()=>{clearTimeout(refreshTimer);refreshTimer=setTimeout(action(async()=>{await refresh();if($('#detail-dialog').open&&!state.dirty&&!$('#confirm-dialog').open)await openDetail(state.detail.id,state.image,true)}),250)});
-action(async()=>{await refresh();await loadQueue()})();
+action(async()=>{if(await loadEpisodes()){await refresh();await loadQueue()}})();
 </script>
 </body>
 </html>

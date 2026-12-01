@@ -1,0 +1,550 @@
+{
+  "fps": 12,
+  "scenes": [
+    {
+      "scene": "S01",
+      "label": "Gian thờ tối, đèn dầu vặn nhỏ",
+      "type": "NỀN",
+      "fx": [
+        "lights"
+      ],
+      "seq": [
+        [
+          "S01",
+          1
+        ]
+      ],
+      "motion_note": "Lửa đèn lay nhẹ",
+      "duration": 10
+    },
+    {
+      "scene": "S02",
+      "label": "Vợ Tâm châm hương",
+      "type": "HĐ",
+      "fx": [
+        "lights",
+        "smoke"
+      ],
+      "seq": [
+        [
+          "S02",
+          1
+        ]
+      ],
+      "motion_note": "Khói hương bốc",
+      "duration": 10
+    },
+    {
+      "scene": "S03",
+      "label": "Ảnh thờ mở mắt",
+      "type": "CẬN",
+      "fx": [
+        "lights"
+      ],
+      "seq": [
+        [
+          "S03",
+          1
+        ]
+      ],
+      "motion_note": "Lửa chập chờn, không cử động mắt",
+      "continuity_note": "SAU của S01",
+      "duration": 15
+    },
+    {
+      "scene": "S04",
+      "label": "Bảng manh mối nhà Khang, đồng xu thứ nhất",
+      "type": "NỀN",
+      "fx": [
+        "drip",
+        "lights"
+      ],
+      "seq": [
+        [
+          "S04",
+          1
+        ]
+      ],
+      "motion_note": "Mưa ngoài cửa sổ",
+      "continuity_note": "TRƯỚC của S30",
+      "duration": 15
+    },
+    {
+      "scene": "S04_HOSO",
+      "label": "Ngày trên màn hồ sơ",
+      "type": "UI",
+      "ui": {
+        "style": "card",
+        "title": "HỒ SƠ SỐ 02",
+        "lines": [
+          "Vụ án: Ảnh thờ mở mắt",
+          "26 tháng 7 năm Giáp Tuất (1994)",
+          "Địa điểm: Làng Đông Lũy"
+        ]
+      },
+      "fx": [],
+      "duration": 10
+    },
+    {
+      "scene": "S05",
+      "label": "Bà Nhàn dựng xe trước cổng",
+      "type": "NỀN",
+      "fx": [
+        "drip"
+      ],
+      "seq": [
+        [
+          "S05",
+          1
+        ]
+      ],
+      "motion_note": "Mưa rơi",
+      "duration": 30
+    },
+    {
+      "scene": "S06",
+      "label": "Cub chết máy ở cổng làng",
+      "type": "HĐ",
+      "fx": [
+        "sway"
+      ],
+      "seq": [
+        [
+          "S06",
+          1
+        ]
+      ],
+      "motion_note": "Đi bộ ngang khung",
+      "duration": 30
+    },
+    {
+      "scene": "S07",
+      "label": "Thầy Tự gấp khăn đỏ trong sân",
+      "type": "NỀN",
+      "fx": [
+        "smoke"
+      ],
+      "seq": [
+        [
+          "S07",
+          1
+        ]
+      ],
+      "motion_note": "Khói hương",
+      "duration": 20
+    },
+    {
+      "scene": "S08",
+      "label": "Thầy Tự khuất sau rặng tre",
+      "type": "HĐ",
+      "fx": [
+        "sway"
+      ],
+      "seq": [
+        [
+          "S08",
+          1
+        ]
+      ],
+      "motion_note": "Đi xa dần",
+      "duration": 10
+    },
+    {
+      "scene": "S09",
+      "label": "Cận ảnh thờ thật: mắt híp, vệt ố",
+      "type": "CẬN",
+      "fx": [],
+      "seq": [
+        [
+          "S09",
+          1
+        ]
+      ],
+      "motion_note": "Tĩnh",
+      "continuity_note": "TRƯỚC của S03",
+      "duration": 10
+    },
+    {
+      "scene": "S10",
+      "label": "Quán chè bà Nhàn (hồi tưởng)",
+      "type": "NỀN",
+      "fx": [
+        "smoke"
+      ],
+      "seq": [
+        [
+          "S10",
+          1
+        ]
+      ],
+      "motion_note": "Hơi nước bốc",
+      "duration": 20
+    },
+    {
+      "scene": "S11",
+      "label": "Tâm ngồi bệt dưới hiên",
+      "type": "NỀN",
+      "fx": [],
+      "seq": [
+        [
+          "S11",
+          1
+        ]
+      ],
+      "motion_note": "Tĩnh",
+      "duration": 40
+    },
+    {
+      "scene": "S12",
+      "label": "Dream đỏ đỗ trước cổng",
+      "type": "HĐ",
+      "fx": [],
+      "seq": [
+        [
+          "S12",
+          1
+        ]
+      ],
+      "motion_note": "Bánh xe dừng",
+      "duration": 20
+    },
+    {
+      "scene": "S13",
+      "label": "Hai anh em cãi nhau trước bàn thờ",
+      "type": "HĐ",
+      "fx": [
+        "smoke"
+      ],
+      "seq": [
+        [
+          "S13",
+          1
+        ]
+      ],
+      "motion_note": "Khói, tay chỉ",
+      "duration": 10
+    },
+    {
+      "scene": "S14",
+      "label": "Đèn pin soi vệt bụi",
+      "type": "CẬN",
+      "fx": [
+        "lights"
+      ],
+      "seq": [
+        [
+          "S14",
+          1
+        ]
+      ],
+      "motion_note": "Vệt đèn quét",
+      "duration": 50
+    },
+    {
+      "scene": "S15",
+      "label": "Bà Lựu nằm sập gụ",
+      "type": "NỀN",
+      "fx": [],
+      "seq": [
+        [
+          "S15",
+          1
+        ]
+      ],
+      "motion_note": "Ngực thở nhẹ",
+      "duration": 20
+    },
+    {
+      "scene": "S16",
+      "label": "Gà rũ quanh máng cạnh giếng",
+      "type": "NỀN",
+      "fx": [],
+      "seq": [
+        [
+          "S16",
+          1
+        ]
+      ],
+      "motion_note": "Gà lắc lư",
+      "duration": 20
+    },
+    {
+      "scene": "S17",
+      "label": "Mận rót nước từ phích hoa",
+      "type": "NỀN",
+      "fx": [],
+      "seq": [
+        [
+          "S17",
+          1
+        ]
+      ],
+      "motion_note": "Nước chảy",
+      "duration": 35
+    },
+    {
+      "scene": "S18",
+      "label": "Chó vàng nằm ngoài sân",
+      "type": "NỀN",
+      "fx": [],
+      "seq": [
+        [
+          "S18",
+          1
+        ]
+      ],
+      "motion_note": "Tai giật nhẹ",
+      "duration": 25
+    },
+    {
+      "scene": "S19",
+      "label": "Lành nhắm mắt trước bàn thờ",
+      "type": "NỀN",
+      "fx": [
+        "lights"
+      ],
+      "seq": [
+        [
+          "S19",
+          1
+        ]
+      ],
+      "motion_note": "Tóc lay nhẹ",
+      "duration": 50
+    },
+    {
+      "scene": "S20",
+      "label": "Tay Quế dâng hương, vết màu ở móng",
+      "type": "CẬN",
+      "fx": [
+        "smoke"
+      ],
+      "seq": [
+        [
+          "S20",
+          1
+        ]
+      ],
+      "motion_note": "Khói hương",
+      "duration": 30
+    },
+    {
+      "scene": "S21",
+      "label": "Hiệu ảnh Quang Minh",
+      "type": "NỀN",
+      "fx": [],
+      "seq": [
+        [
+          "S21",
+          1
+        ]
+      ],
+      "motion_note": "Quạt trần quay",
+      "duration": 90
+    },
+    {
+      "scene": "S22",
+      "label": "Album thiếu một ảnh",
+      "type": "CẬN",
+      "fx": [],
+      "seq": [
+        [
+          "S22",
+          1
+        ]
+      ],
+      "motion_note": "Tĩnh",
+      "duration": 20
+    },
+    {
+      "scene": "S23",
+      "label": "Khang vẽ dấu phấn sau khung ảnh",
+      "type": "HĐ",
+      "fx": [
+        "lights"
+      ],
+      "seq": [
+        [
+          "S23",
+          1
+        ]
+      ],
+      "motion_note": "Tay vẽ",
+      "duration": 30
+    },
+    {
+      "scene": "S24",
+      "label": "Nấp sau bồ thóc",
+      "type": "TƯ THẾ",
+      "fx": [
+        "lights"
+      ],
+      "seq": [
+        [
+          "S24",
+          1
+        ]
+      ],
+      "motion_note": "Đèn xa lay",
+      "duration": 25
+    },
+    {
+      "scene": "S25",
+      "label": "Màn hỏi khán giả",
+      "type": "UI",
+      "ui": {
+        "style": "card",
+        "title": "BẠN ĐÃ ĐỦ MANH MỐI",
+        "lines": [
+          "Ai đã khiến cụ Cẩn mở mắt?"
+        ]
+      },
+      "fx": [],
+      "post_notes": "Dừng 3 giây sau khi câu hỏi hiện đủ.",
+      "duration": 5
+    },
+    {
+      "scene": "S25_CHO",
+      "label": "Chó vàng không sủa khi có người vào",
+      "type": "NỀN",
+      "fx": [],
+      "seq": [
+        [
+          "S18",
+          1
+        ]
+      ],
+      "duration": 5
+    },
+    {
+      "scene": "S26",
+      "label": "Bóng người tráo ảnh",
+      "type": "HĐ",
+      "fx": [
+        "lights"
+      ],
+      "seq": [
+        [
+          "S26",
+          1
+        ]
+      ],
+      "motion_note": "Động tác tráo",
+      "continuity_note": "TRƯỚC của S27",
+      "duration": 15
+    },
+    {
+      "scene": "S27",
+      "label": "Đèn pin rọi mặt Quế",
+      "type": "HĐ",
+      "fx": [
+        "lights",
+        "shake"
+      ],
+      "seq": [
+        [
+          "S27",
+          1
+        ]
+      ],
+      "motion_note": "Vệt đèn rung",
+      "continuity_note": "SAU của S26",
+      "duration": 30
+    },
+    {
+      "scene": "S28",
+      "label": "Hai bức ảnh đặt cạnh nhau",
+      "type": "CẬN",
+      "fx": [],
+      "seq": [
+        [
+          "S28",
+          1
+        ]
+      ],
+      "motion_note": "Tĩnh",
+      "duration": 80
+    },
+    {
+      "scene": "S29",
+      "label": "Đồng xu sau khung ảnh giả",
+      "type": "CẬN",
+      "fx": [
+        "lights"
+      ],
+      "seq": [
+        [
+          "S29",
+          1
+        ]
+      ],
+      "motion_note": "Sợi chỉ lay",
+      "duration": 60
+    },
+    {
+      "scene": "S31",
+      "label": "Giấy chuyển nhượng có con dấu",
+      "type": "CẬN",
+      "fx": [],
+      "seq": [
+        [
+          "S31",
+          1
+        ]
+      ],
+      "motion_note": "Tĩnh",
+      "duration": 30
+    },
+    {
+      "scene": "S30",
+      "label": "Bảng có hai đồng xu, chữ \"Một thầy?\"",
+      "type": "NỀN",
+      "fx": [
+        "drip",
+        "lights"
+      ],
+      "seq": [
+        [
+          "S30",
+          1
+        ]
+      ],
+      "motion_note": "Mưa ngoài cửa sổ",
+      "continuity_note": "SAU của S04",
+      "post_notes": "Thêm chữ viết tay “Một thầy?” lên tờ giấy sau khi tạo ảnh.",
+      "duration": 70
+    },
+    {
+      "scene": "S32",
+      "label": "Người áo the đen khuất sau lũy tre",
+      "type": "NỀN",
+      "fx": [
+        "mist",
+        "sway"
+      ],
+      "seq": [
+        [
+          "S32",
+          1
+        ]
+      ],
+      "motion_note": "Sương trôi",
+      "duration": 10
+    },
+    {
+      "scene": "S33",
+      "label": "Tuyên bố hư cấu",
+      "type": "UI",
+      "ui": {
+        "style": "end",
+        "title": "HẾT TẬP 02",
+        "lines": [
+          "Câu chuyện hoàn toàn hư cấu. Mọi nhân vật, địa danh và sự kiện đều không có thật.",
+          "Một số chi tiết được lấy cảm hứng từ văn hóa dân gian."
+        ]
+      },
+      "fx": [],
+      "duration": 10
+    }
+  ]
+}

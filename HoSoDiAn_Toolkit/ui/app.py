@@ -23,7 +23,7 @@ from pathlib import Path
 from typing import Literal
 from urllib.parse import urlparse
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response, StreamingResponse
 from pydantic import BaseModel, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
@@ -32,6 +32,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
+from episode import EPISODE_ID, Episode
 import shopaikey
 import z_image
 
@@ -43,6 +44,7 @@ FX = ["lights", "mist", "smoke", "dust", "sway", "sway2", "drip", "ripple",
       "ripple3", "glint", "cold", "grain", "dim", "shake", "shake_cut"]
 ID_RE = re.compile(r"[A-Za-z0-9_]+\Z")
 IMAGE_PREFERENCES = "out/image_model_settings.json"
+SHARED_FILES = {"config.json", IMAGE_PREFERENCES, "out/image_model_prices.json"}
 UNAVAILABLE_MODEL_NOTICE = "ShopAIKey vừa báo model này không có kênh trong gói của key. Hãy chọn model khác trong danh sách của key."
 
 
@@ -92,10 +94,27 @@ class RestoreRequest(BaseModel):
     filename: str
 
 
+class EpisodeCreate(BaseModel):
+    title: str = Field(min_length=1, max_length=120)
+
+
+class SceneCreate(BaseModel):
+    mode: Literal["image", "reuse", "card"] = "image"
+    type: Literal["NỀN", "HĐ", "TƯ THẾ", "LD", "CẬN"] = "NỀN"
+    duration: float = Field(gt=0, le=3600, allow_inf_nan=False)
+    prompt: str = Field(default="", max_length=100000)
+    end_prompt: str = Field(default="", max_length=100000)
+    base: str | None = None
+    chars: list[str] = Field(default_factory=list, max_length=20)
+    title: str = Field(default="", max_length=120)
+    text: str = Field(default="", max_length=2000)
+
+
 class Desk:
-    def __init__(self, root):
+    def __init__(self, root, episode_id="ep01", lock=None):
         self.root = Path(root).resolve()
-        self.lock = threading.RLock()
+        self.episode = Episode(self.root, episode_id)
+        self.lock = lock if lock is not None else threading.RLock()
         self.pending = queue.Queue()
         self.tasks = []
         self.events = deque(maxlen=2000)
@@ -109,10 +128,24 @@ class Desk:
         self.model_rechecks = {}
 
     def path(self, relative):
-        path = (self.root / relative).resolve()
-        if not path.is_relative_to(self.root):
+        home = self.episode.home
+        if relative == "jobs_ep01.json":
+            path = self.episode.jobs
+        elif relative == "effects_ep01.json":
+            path = self.episode.effects
+        elif relative in SHARED_FILES or relative.startswith("assets/"):
+            home = self.root
+            path = home / relative
+        else:
+            path = home / relative
+        path = path.resolve()
+        if not path.is_relative_to(home) or not path.is_relative_to(self.root):
             raise HTTPException(400, "Đường dẫn không hợp lệ.")
         return path
+
+    def media_url(self, path, file):
+        suffix = f"&episode={self.episode.id}" if self.episode.id != "ep01" else ""
+        return f"/api/{path}?v={file.stat().st_mtime_ns}{suffix}"
 
     def read(self, name, fallback=None):
         p = self.path(name)
@@ -144,6 +177,9 @@ class Desk:
 
     def jobs(self):
         data = self.read("jobs_ep01.json")
+        if self.episode.id != "ep01":
+            shared = json.loads((self.root / "jobs_ep01.json").read_text(encoding="utf-8"))
+            data["assets"] = shared["assets"] + data["assets"]
         return {j["id"]: j for j in data["assets"] + data["scenes"]}
 
     def effects(self):
@@ -170,13 +206,12 @@ class Desk:
         return {"id": image_id, "exists": bool(path), "url": self.image_url(image_id, path),
                 "status": review.get("status", "unreviewed"), "note": review.get("note", "")}
 
-    @staticmethod
-    def image_url(image_id, path):
-        return f"/api/images/{image_id}/file?v={path.stat().st_mtime_ns}" if path else None
+    def image_url(self, image_id, path):
+        return self.media_url(f"images/{image_id}/file", path) if path else None
 
     def clip_url(self, scene):
         p = self.path(f"out/clips/{scene}.mp4")
-        return f"/api/clips/{scene}?v={p.stat().st_mtime_ns}" if p.is_file() else None
+        return self.media_url(f"clips/{scene}", p) if p.is_file() else None
 
     @staticmethod
     def refs(job):
@@ -247,7 +282,7 @@ class Desk:
         history = []
         for p in sorted(self.path("out/images/_history").glob(f"{image_id}_*.png"), reverse=True):
             if re.fullmatch(re.escape(image_id) + r"_\d{8}-\d{6}(?:-\d+)?\.png", p.name):
-                history.append({"filename": p.name, "url": f"/api/images/{image_id}/history/{p.name}?v={p.stat().st_mtime_ns}"})
+                history.append({"filename": p.name, "url": self.media_url(f"images/{image_id}/history/{p.name}", p)})
         return {**self.image_info(image_id), "job": job,
                 "references": [self.image_info(i) for i in self.refs(job)] if job else [],
                 "dependents": sorted(dependent_ids), "used_by": used_by, "history": history}
@@ -264,6 +299,8 @@ class Desk:
         h = hashlib.sha256()
         for name in ["config.json", "jobs_ep01.json"]:
             h.update(self.path(name).read_bytes())
+        if self.episode.id != "ep01":
+            h.update((self.root / "jobs_ep01.json").read_bytes())
         return h.hexdigest()
 
     def refresh_models(self, force=False):
@@ -532,6 +569,8 @@ class Desk:
                         command += ["make_video.py", "--scenes", task["scene"]]
                     else:
                         command += ["make_video.py", "--roughcut"]
+                    if self.episode.id != "ep01":
+                        command += ["--episode", self.episode.id]
                     self.emit("log", task_id=task["id"], text=f"Bắt đầu: {task['label']} {task['scene'] or ''}")
                     env = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUNBUFFERED": "1"}
                     self.process = subprocess.Popen(command, cwd=self.root, env=env, stdout=subprocess.PIPE,
@@ -599,7 +638,8 @@ class Desk:
                 detail = None
             unit_price = shopaikey.price_number(detail.get("unit_price")) if isinstance(detail, dict) else None
             total_cost += fallback_price if unit_price is None else unit_price
-        roughcut = self.path("out/roughcut_ep01.mp4")
+        roughcut = self.path(f"out/{self.episode.draft.name}")
+        narration = self.episode.narration(cfg)
         return {"total_images": len(all_images), "existing_images": sum(i["exists"] for i in all_images.values()),
                 "approved": sum(s["status"] == "approved" for s in catalog["scenes"]),
                 "redo": sum(s["status"] == "redo" for s in catalog["scenes"]),
@@ -607,33 +647,80 @@ class Desk:
                 "logged_generations": ok + errors, "successful_generations": ok, "errors": errors,
                 "estimated_cost": round(total_cost, 6),
                 "provider": selection.get("provider"), "model": model, "unit_price": selection.get("unit_price"),
-                "roughcut": f"/api/roughcut?v={roughcut.stat().st_mtime_ns}" if roughcut.exists() else None}
+                "roughcut": self.media_url("roughcut", roughcut) if roughcut.is_file() else None,
+                "has_narration": narration.is_file()}
 
 
 def create_app(root=ROOT):
-    desk = Desk(root)
+    first = Desk(root)
+    root = first.root
+    episodes_dir = first.path("episodes")
+    desks = {"ep01": first}
+    running = False
     # Serve the HTML loaded with this process's API routes, even during edits.
     index_html = (STATIC / "index.html").read_bytes()
 
+    def episode_desk(episode: str = "ep01"):
+        if not EPISODE_ID.fullmatch(episode):
+            raise HTTPException(404, "Không tìm thấy tập.")
+        with first.lock:
+            if episode not in desks:
+                desk = Desk(root, episode, lock=first.lock)
+                if not desk.path("episode.json").is_file():
+                    raise HTTPException(404, "Không tìm thấy tập.")
+                if running:
+                    desk.start()
+                desks[episode] = desk
+            return desks[episode]
+
+    def list_episodes():
+        title = next((scene["ui"].get("sub", "").partition(": ")[2] for scene in first.effects()
+                      if scene.get("ui", {}).get("style") == "title"), "") or "Cái giếng nuốt người"
+        items = [{"id": "ep01", "title": title}]
+        for home in episodes_dir.glob("ep*"):
+            if home.name == "ep01" or not EPISODE_ID.fullmatch(home.name) or home.is_symlink():
+                continue
+            metadata = home / "episode.json"
+            if metadata.is_file():
+                items.append({"id": home.name, "title": json.loads(metadata.read_text(encoding="utf-8"))["title"]})
+        return sorted(items, key=lambda item: int(item["id"][2:]))
+
+    def asset_busy(desk, image_id, job):
+        path = desk.image_path(image_id) if job is None else None
+        shared = job["kind"] != "scene" if job else path and path.is_relative_to(root / "assets")
+        if not shared:
+            return desk.busy_image(image_id)
+        return any(other.busy_image(image_id) for other in desks.values())
+
     @asynccontextmanager
     async def lifespan(app):
-        desk.start()
+        nonlocal running
+        running = True
+        for desk in desks.values():
+            desk.start()
         try:
             yield
         finally:
-            desk.stop()
+            with first.lock:
+                running = False
+                active_desks = list(desks.values())
+            for desk in active_desks:
+                desk.stop()
 
     app = FastAPI(title="Hồ Sơ Dị Án", lifespan=lifespan, docs_url=None, redoc_url=None)
-    app.state.desk = desk
+    app.state.desk = first
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
 
     @app.middleware("http")
     async def local_only(request, call_next):
         if request.method not in ("GET", "HEAD", "OPTIONS"):
             origin = request.headers.get("origin")
+            content_type = request.headers.get("content-type", "").partition(";")[0].lower()
+            audio_upload = (request.method == "PUT" and request.url.path == "/api/narration"
+                            and content_type in {"audio/mpeg", "audio/mp3", "application/octet-stream"})
             if ((origin and urlparse(origin).netloc != request.headers.get("host"))
                     or request.headers.get("sec-fetch-site") == "cross-site"
-                    or not request.headers.get("content-type", "").startswith("application/json")):
+                    or (content_type != "application/json" and not audio_upload)):
                 return JSONResponse({"detail": "Chỉ chấp nhận yêu cầu từ giao diện cục bộ."}, status_code=403)
         response = await call_next(request)
         response.headers["X-Content-Type-Options"] = "nosniff"
@@ -646,25 +733,134 @@ def create_app(root=ROOT):
     def index():
         return HTMLResponse(index_html, headers={"Cache-Control": "no-store"})
 
+    @app.get("/api/episodes")
+    def episodes():
+        with first.lock:
+            return list_episodes()
+
+    @app.post("/api/episodes", status_code=201)
+    def add_episode(body: EpisodeCreate):
+        title = body.title.strip()
+        if not title:
+            raise HTTPException(400, "Nhập tên tập.")
+        with first.lock:
+            episodes_dir.mkdir(exist_ok=True)
+            taken = [int(path.name[2:]) for path in episodes_dir.glob("ep*")
+                     if EPISODE_ID.fullmatch(path.name)]
+            episode_id = f"ep{max([1, *taken]) + 1:02d}"
+            episode = Episode(root, episode_id)
+            parent = first.read("jobs_ep01.json")
+            jobs = {"roles": parent.get("roles", {}), "assets": [], "scenes": []}
+            effects = {"fps": first.read("effects_ep01.json").get("fps", 12), "scenes": []}
+            with tempfile.TemporaryDirectory(prefix=".new-episode-", dir=episodes_dir) as temp:
+                home = Path(temp) / episode_id
+                home.mkdir()
+                for name, data in (("episode.json", {"title": title}), ("jobs.json", jobs), ("effects.json", effects)):
+                    (home / name).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                home.rename(episode.home)
+            return {"id": episode_id, "title": title}
+
+    @app.put("/api/narration")
+    async def upload_narration(request: Request, desk: Desk = Depends(episode_desk)):
+        if request.headers.get("content-type", "").partition(";")[0].lower() == "application/json":
+            raise HTTPException(415, "Chọn tệp lời kể MP3.")
+        target = desk.episode.narration(desk.read("config.json"))
+        if not target.resolve().is_relative_to(desk.episode.home):
+            raise HTTPException(400, "Đường dẫn lời kể phải nằm trong thư mục tập.")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix=".narration-", dir=target.parent) as temp:
+            uploaded = Path(temp) / "narration.mp3"
+            with uploaded.open("wb") as output:
+                async for chunk in request.stream():
+                    output.write(chunk)
+            try:
+                probe = await asyncio.create_subprocess_exec(
+                    "ffprobe", "-v", "error", "-select_streams", "a:0",
+                    "-show_entries", "stream=codec_name:format=duration", "-of", "json", str(uploaded),
+                    stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.DEVNULL,
+                )
+                result, _ = await probe.communicate()
+            except FileNotFoundError:
+                raise HTTPException(503, "Cần FFmpeg (ffprobe) để kiểm tra tệp lời kể.") from None
+            info = json.loads(result) if probe.returncode == 0 else {}
+            stream = next(iter(info.get("streams", [])), {})
+            duration = info.get("format", {}).get("duration")
+            if stream.get("codec_name") != "mp3" or not duration or duration == "N/A":
+                raise HTTPException(400, "Tệp lời kể phải là MP3 hợp lệ.")
+            with desk.lock:
+                if any(t["kind"] == "roughcut" and t["status"] in {"pending", "running"} for t in desk.tasks):
+                    raise HTTPException(409, "Chờ bản nháp dựng xong trước khi thay lời kể.")
+                uploaded.replace(target)
+                desk.emit("refresh")
+            return {"duration": float(duration)}
+
+    @app.post("/api/scenes", status_code=201)
+    def add_scene(body: SceneCreate, desk: Desk = Depends(episode_desk)):
+        with desk.lock:
+            spec = desk.read("effects_ep01.json")
+            jobs = desk.read("jobs_ep01.json")
+            all_jobs = desk.jobs()
+            used_ids = set(all_jobs) | {scene["scene"] for scene in spec["scenes"]}
+            numbers = [int(match[1]) for name in used_ids if (match := re.fullmatch(r"S(\d+)(?:_.*)?", name))]
+            number = max(numbers, default=0) + 1
+            scene_id = f"S{number:02d}"
+            while desk.image_path(scene_id) or desk.image_path(scene_id + "_end"):
+                number += 1
+                scene_id = f"S{number:02d}"
+            scene = {"scene": scene_id, "type": body.type, "duration": body.duration, "fx": []}
+            if body.mode == "card":
+                if not body.title.strip():
+                    raise HTTPException(400, "Nhập tiêu đề thẻ chữ.")
+                scene.update(type="UI", ui={"style": "card", "title": body.title.strip(),
+                                            "lines": [line.strip() for line in body.text.splitlines() if line.strip()]})
+            else:
+                if body.base and body.base not in all_jobs and not desk.image_path(body.base):
+                    raise HTTPException(400, "Ảnh nền không có trong tập hoặc thư viện.")
+                if body.mode == "reuse":
+                    if not body.base:
+                        raise HTTPException(400, "Chọn ảnh có sẵn cho cảnh.")
+                    scene["seq"] = [[body.base, 1]]
+                else:
+                    if not body.prompt.strip():
+                        raise HTTPException(400, "Nhập prompt cho cảnh.")
+                    for char in body.chars:
+                        ref = f"CHAR_{char}"
+                        if ref not in all_jobs and not desk.image_path(ref):
+                            raise HTTPException(400, "Không tìm thấy ảnh tham chiếu nhân vật.")
+                    chars = list(dict.fromkeys(body.chars))
+                    jobs["scenes"].append({"id": scene_id, "kind": "scene", "base": body.base,
+                                           "refs": [], "chars": chars, "prompt": body.prompt.strip()})
+                    scene["seq"] = [[scene_id, 1]]
+                    if body.end_prompt.strip():
+                        end_id = scene_id + "_end"
+                        jobs["scenes"].append({"id": end_id, "kind": "scene", "base": scene_id,
+                                               "refs": [], "chars": chars, "prompt": body.end_prompt.strip()})
+                        scene["seq"] = [[scene_id, 0.5], [end_id, 0.5]]
+                    desk.write("jobs_ep01.json", jobs)
+            spec["scenes"].append(scene)
+            desk.write("effects_ep01.json", spec)
+            desk.emit("refresh")
+            return {"id": scene_id}
+
     @app.get("/api/catalog")
-    def catalog():
+    def catalog(desk: Desk = Depends(episode_desk)):
         with desk.lock:
             return desk.catalog()
 
     @app.get("/api/overview")
-    def overview():
+    def overview(desk: Desk = Depends(episode_desk)):
         with desk.lock:
             return desk.overview()
 
     @app.get("/api/image-models")
-    def image_models(refresh: bool = False, cached_only: bool = False):
+    def image_models(refresh: bool = False, cached_only: bool = False, desk: Desk = Depends(episode_desk)):
         if refresh or not cached_only:
             desk.refresh_models(force=refresh)
         with desk.lock:
             return desk.models()
 
     @app.put("/api/image-models/default")
-    def set_default_image_model(body: DefaultImageModel):
+    def set_default_image_model(body: DefaultImageModel, desk: Desk = Depends(episode_desk)):
         with desk.lock:
             model = desk.get_model(body.model)
             if model["unavailable"]:
@@ -673,7 +869,7 @@ def create_app(root=ROOT):
             return desk.models()
 
     @app.put("/api/image-models/{model_id}/price")
-    def image_model_price(model_id: str, body: ModelPrice):
+    def image_model_price(model_id: str, body: ModelPrice, desk: Desk = Depends(episode_desk)):
         with desk.lock:
             if not desk.get_model(model_id)["provider"].startswith("shopaikey_"):
                 raise HTTPException(400, "Chỉ áp dụng đơn giá riêng cho model ShopAIKey.")
@@ -687,12 +883,12 @@ def create_app(root=ROOT):
             return desk.models()
 
     @app.get("/api/images/{image_id}")
-    def detail(image_id: str):
+    def detail(image_id: str, desk: Desk = Depends(episode_desk)):
         with desk.lock:
             return desk.details(image_id)
 
     @app.get("/api/images/{image_id}/file")
-    def image_file(image_id: str, pixel: bool = False):
+    def image_file(image_id: str, pixel: bool = False, desk: Desk = Depends(episode_desk)):
         path = desk.image_path(image_id)
         if not path:
             raise HTTPException(404, "Chưa có ảnh.")
@@ -710,7 +906,7 @@ def create_app(root=ROOT):
             return Response(buf.getvalue(), media_type="image/png")
         return FileResponse(path)
 
-    def history_path(image_id, filename):
+    def history_path(desk, image_id, filename):
         desk.require_id(image_id)
         if not re.fullmatch(re.escape(image_id) + r"_\d{8}-\d{6}(?:-\d+)?\.png", filename):
             raise HTTPException(400, "Tên phiên bản không hợp lệ.")
@@ -720,15 +916,15 @@ def create_app(root=ROOT):
         return p
 
     @app.get("/api/images/{image_id}/history/{filename}")
-    def history_file(image_id: str, filename: str):
-        return FileResponse(history_path(image_id, filename))
+    def history_file(image_id: str, filename: str, desk: Desk = Depends(episode_desk)):
+        return FileResponse(history_path(desk, image_id, filename))
 
     @app.post("/api/images/{image_id}/restore")
-    def restore(image_id: str, body: RestoreRequest):
+    def restore(image_id: str, body: RestoreRequest, desk: Desk = Depends(episode_desk)):
         with desk.lock:
-            if desk.busy_image(image_id):
+            if asset_busy(desk, image_id, desk.jobs().get(image_id)):
                 raise HTTPException(409, "Ảnh đang nằm trong hàng đợi. Chờ tác vụ kết thúc trước khi khôi phục.")
-            source = history_path(image_id, body.filename)
+            source = history_path(desk, image_id, body.filename)
             target = desk.image_path(image_id)
             if target is None:
                 target = desk.output_path(desk.jobs()[image_id])
@@ -750,10 +946,15 @@ def create_app(root=ROOT):
             return desk.details(image_id)
 
     @app.put("/api/images/{image_id}/prompt")
-    def save_prompt(image_id: str, body: PromptEdit):
+    def save_prompt(image_id: str, body: PromptEdit, desk: Desk = Depends(episode_desk)):
         with desk.lock:
             data = desk.read("jobs_ep01.json")
             job = next((j for j in data["assets"] + data["scenes"] if j["id"] == image_id), None)
+            owner = desk
+            if job is None and desk.episode.id != "ep01":
+                data = first.read("jobs_ep01.json")
+                job = next((j for j in data["assets"] if j["id"] == image_id), None)
+                owner = first
             if job is None:
                 path = desk.image_path(image_id)
                 kind = next((k for k, directory in ASSET_DIRS.items()
@@ -763,11 +964,11 @@ def create_app(root=ROOT):
                 job = {"id": image_id, "kind": kind, "base": None, "refs": [], "chars": []}
                 data["assets"].append(job)
             job["prompt"] = body.prompt
-            desk.write("jobs_ep01.json", data)
+            owner.write("jobs_ep01.json", data)
             return {"saved": True}
 
     @app.put("/api/scenes/{scene_id}/effects")
-    def save_effects(scene_id: str, body: EffectEdit):
+    def save_effects(scene_id: str, body: EffectEdit, desk: Desk = Depends(episode_desk)):
         if any(fx not in FX for fx in body.fx):
             raise HTTPException(400, "Hiệu ứng không được hỗ trợ.")
         with desk.lock:
@@ -780,7 +981,7 @@ def create_app(root=ROOT):
             return {"saved": True}
 
     @app.put("/api/review/{image_id}")
-    def save_review(image_id: str, body: ReviewEdit):
+    def save_review(image_id: str, body: ReviewEdit, desk: Desk = Depends(episode_desk)):
         with desk.lock:
             if image_id not in {s["scene"] for s in desk.effects() if s.get("ui")}:
                 desk.require_id(image_id)
@@ -792,12 +993,12 @@ def create_app(root=ROOT):
             return statuses[image_id]
 
     @app.post("/api/generation/preview")
-    def preview(body: GeneratePreview):
+    def preview(body: GeneratePreview, desk: Desk = Depends(episode_desk)):
         with desk.lock:
             return desk.plan(body)
 
     @app.post("/api/generation/confirm")
-    def confirm(body: GenerateConfirm):
+    def confirm(body: GenerateConfirm, desk: Desk = Depends(episode_desk)):
         with desk.lock:
             plan = desk.plans.get(body.token)
             if not plan or plan["expires"] < time.time() or plan["fingerprint"] != desk.fingerprint():
@@ -815,25 +1016,28 @@ def create_app(root=ROOT):
                 raise HTTPException(409, "Đơn giá đã thay đổi. Tính lại dự toán trước khi xếp hàng.")
             if plan["unit_price"] is None:
                 raise HTTPException(400, "Cần đặt đơn giá cho model trước khi tạo ảnh.")
-            if any(desk.busy_image(i) for i in plan["ids"]):
+            if any(asset_busy(desk, job["id"], job) for job in plan["jobs"]):
                 raise HTTPException(409, "Một số ảnh đã có trong hàng đợi.")
             del desk.plans[body.token]
             return desk.enqueue("generate", plan=plan)
 
     @app.post("/api/queue")
-    def add_task(body: RenderRequest):
+    def add_task(body: RenderRequest, desk: Desk = Depends(episode_desk)):
         with desk.lock:
-            if body.kind == "clip" and body.scene not in {e["scene"] for e in desk.effects()}:
+            scenes = {e["scene"] for e in desk.effects()}
+            if body.kind == "clip" and body.scene not in scenes:
                 raise HTTPException(404, "Không tìm thấy cảnh.")
+            if body.kind == "roughcut" and not scenes:
+                raise HTTPException(400, "Thêm ít nhất một cảnh trước khi dựng bản nháp.")
             return desk.enqueue(body.kind, body.scene)
 
     @app.get("/api/queue")
-    def tasks():
+    def tasks(desk: Desk = Depends(episode_desk)):
         with desk.lock:
             return [dict(t) for t in desk.tasks]
 
     @app.get("/api/events")
-    async def events(request: Request):
+    async def events(request: Request, desk: Desk = Depends(episode_desk)):
         try:
             cursor = int(request.headers.get("last-event-id", "0"))
         except ValueError:
@@ -858,7 +1062,7 @@ def create_app(root=ROOT):
         return StreamingResponse(stream(), media_type="text/event-stream", headers={"X-Accel-Buffering": "no"})
 
     @app.get("/api/clips/{scene_id}")
-    def clip(scene_id: str):
+    def clip(scene_id: str, desk: Desk = Depends(episode_desk)):
         if scene_id not in {e["scene"] for e in desk.effects()}:
             raise HTTPException(404, "Không tìm thấy cảnh.")
         p = desk.path(f"out/clips/{scene_id}.mp4")
@@ -867,8 +1071,8 @@ def create_app(root=ROOT):
         return FileResponse(p, media_type="video/mp4")
 
     @app.get("/api/roughcut")
-    def roughcut():
-        p = desk.path("out/roughcut_ep01.mp4")
+    def roughcut(desk: Desk = Depends(episode_desk)):
+        p = desk.path(f"out/{desk.episode.draft.name}")
         if not p.is_file():
             raise HTTPException(404, "Chưa có bản nháp.")
         return FileResponse(p, media_type="video/mp4")
