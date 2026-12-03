@@ -160,6 +160,16 @@
       "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Cork board with village map, well sketch, one bronze coin with red thread pinned, rain on window, oil lamp. Set the board in the established room from Image 1. Use Image 2 for the exact board layout and Image 3 for the coin. Pin just one small bronze square-holed coin with frayed red thread. Keep the red strings, papers and oil lamp."
     },
     {
+      "id": "S04_KHANG_DIEU_CAY",
+      "kind": "scene",
+      "base": "S04",
+      "refs": [],
+      "chars": [
+        "KHANG"
+      ],
+      "prompt": "Edit input 1 as a new 16:9 frame for Hồ Sơ Dị Án Episode 02, rural northern Vietnam 1994. It is the same exact room in Khang's house at night: worn yellow plaster, red-thread case board, old papers and photos, wooden desk, small amber oil lamp on it, barred window with light rain outside. Keep this setting, slightly closer and framed from a natural side angle. Put only Khang (input 2) on the existing low wooden chair beside the desk, clearly sitting and seriously thinking as he takes a draw from his familiar Vietnamese điếu cày. Show a traditional long simple bamboo tobacco water pipe tilted comfortably toward him, mostly one straight piece of dark bamboo with a shallow ordinary side bowl near the lower end. The bottom rests close to the floor next to his sandal, the open TOP of the hollow bamboo tube is actually against his lips, and one anatomically normal hand steadies the tube midway up. His other hand rests loosely on his own thigh. Quiet shoulders, normal bent arm lengths, naturally relaxed seated profile in the oil lamp glow. No extra pipe, chemical gear, huge smoke cloud or glowing ember. Face, short black hair, lean build, light olive rolled-sleeve shirt and light khaki trousers must match the plain adult character sheet. Indicate dim rain at the window, the clues stay behind him. Match the muted existing pixel art deliberately using hard square pixel clusters and earthy warm and blue shadows. No captions, no logos or watermark."
+    },
+    {
       "id": "S05",
       "kind": "scene",
       "base": "LOC_01A",
@@ -168,6 +178,30 @@
         "BA_NHAN"
       ],
       "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Old woman in khan mo quai headscarf parking bicycle at gate of small tiled house, light rain. Use the exact yellow plaster house, red roof, gate and surrounding foliage of Image 1. Add bà Nhàn with a bicycle outside during light rain. Keep the northern Vietnamese lane and door placements."
+    },
+    {
+      "id": "S05_TRONG_NHA",
+      "kind": "scene",
+      "base": "S04",
+      "refs": [],
+      "chars": [
+        "BA_NHAN",
+        "KHANG"
+      ],
+      "prompt": "Create one 16:9 narrative frame for the Vietnamese 16-bit pixel-art mystery \"Hồ Sơ Dị Án\", rural northern Vietnam, 1994. Reference 1 is the exact interior of Khang's home as rendered in the previous shot. Reframe it as an intimate medium-wide conversation, preserving the dark yellow plaster, red-thread clue board, worn wooden table, amber oil lamp and the blue rain outside the barred window. Reference 2 is bà Nhàn's character sheet. Reference 3 is Khang's character sheet. Use exactly one natural three-quarter figure from each, preserving their faces, clothing, age and silhouettes. A short elderly Vietnamese woman wears the same charcoal khăn mỏ quạ and brown buttoned blouse, damp from cycling in the light rain, black trousers. She is urgently telling Khang that the portrait of cụ Cẩn opened its eyes, turned toward him with a subtle open-hand gesture and anxious expression. Khang is a tall, lean Vietnamese man with short black hair, rolled-sleeve light olive army shirt and pale khaki trousers. He listens skeptically, leaning near the edge of his table with one hand loosely holding the long bamboo điếu cày down beside the table leg. Their faces and eyelines clearly face each other, both visible in warm lamplight; the rest of the room is dark blue and brown. Keep the clue board recognizable in the background. Frame them waist-up or in a medium three-quarter shot, comfortably inside the center 16:9 crop. Authentic hand-pixeled 16-bit adventure-game background like the reference, crisp aligned square pixel clusters, restrained earth tones, readable at 320×180, no digital airbrush or antialiasing. Exactly two people. One continuous scene, no sheet panels, no caption, no legible lettering, no frame border, no watermarks."
+    },
+    {
+      "id": "S06_CHO",
+      "kind": "scene",
+      "base": "LOC_02",
+      "refs": [
+        "S06"
+      ],
+      "chars": [
+        "KHANG",
+        "LANH"
+      ],
+      "prompt": "Create one 16:9 narrative frame for the Vietnamese 16-bit pixel-art mystery \"Hồ Sơ Dị Án\", rural northern Vietnam, 1994. Reference 1 establishes the exact rural market lane: weathered wooden stalls, simple corrugated awnings, tea bench, dirt lane in receding perspective. Keep that recognizable layout and the dim, soft overcast daylight. Reference 2 is the next scene at the village gate and establishes the two leads and their old Honda Cub. Use its matching faded dark green body, cream step-through leg shield, single round headlamp and modest period wheels; do not copy the gate or well from that shot into the market. References 3 and 4 are the exact character sheets for Khang and Lành. Show Khang (tall lean Vietnamese man, short black hair, rolled-sleeve light olive shirt, pale khaki trousers, black sandals) having pulled up at the market, one foot on the ground, holding the handlebar of his stopped Cub. Lành (small young Vietnamese woman, single long black braid, woven nón lá, brown blouse, black trousers) approaches him at the rear of the Cub in the act of being picked up. She still has a slender bamboo carrying pole with a small wrapped bundle of incense sticks on one end and a few tea packets in a little woven basket on the other. Show Khang looking at her and Lành turning toward him, clearly meeting before riding away. Medium-wide three-quarter view with two recognizable full figures and one motorcycle prominent in the middle of the lane, readable faces and clear silhouettes against the slightly misty market. Place essential details inside the central 16:9 safe area. Hand-pixeled retro 16-bit game still matching the reference palette and hard square edges, muted earth tones and soft cool daylight. One continuous scene, exactly two people, no modern storefronts, no captions, no legible lettering, no watermarks."
     },
     {
       "id": "S06",
@@ -189,6 +223,28 @@
         "THAY_TU"
       ],
       "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Elderly man in black ao the folding red cloth in brick courtyard, incense smoke drifting, family kneeling in background. Show the brick courtyard of the house in Image 1 in soft daytime. Keep the original architecture around the doorway and leave the altar room in the background."
+    },
+    {
+      "id": "S07_CHAO",
+      "kind": "scene",
+      "base": "S07",
+      "refs": [],
+      "chars": [
+        "THAY_TU",
+        "KHANG"
+      ],
+      "prompt": "Make one 16:9 narrative frame for Hồ Sơ Dị Án Episode 02, rural northern Vietnam 1994, immediately after reference 1. Lock the exact location, red-tile house, wood posts, brick courtyard, visible carved altar, wicker basket, well at right, and soft overcast day from image 1. The folded red ritual cloth is now neatly resting in the low woven tray by Thầy Tự's feet. Reference 2 is Thầy Tự, the short stooped Vietnamese elder with pointed white beard, black khăn xếp, long plain black áo the and dark trousers. Keep him standing on the right in the courtyard, turned toward the visitor. Show him lifting both empty hands and joining his palms in front of his chest, with a small polite bow and mild greeting expression, clearly greeting Khang personally. Reference 3 is Khang, tall lean Vietnamese man with short black hair in rolled-sleeve light olive shirt, light khaki trousers and dark rubber sandals. He has just reached the courtyard and stands facing Thầy Tự on the left, one pace away, acknowledging the greeting with a slight nod and relaxed open stance. Clear two-person eye line; Thầy Tự's palms together naturally at chest level, normal fingers, no long limbs. Keep the family seen from behind far inside the altar room, as in source, if any are visible. Medium-wide, respectful and quiet, exactly these two foreground characters, soft natural diffuse daylight and a small incense wisp only at the altar. Match the hand-pixeled 16-bit hard square clusters and earthy palette, legible at 320×180, no dialogue bubbles, new readable letters or watermark."
+    },
+    {
+      "id": "S07_NOI_CHUYEN",
+      "kind": "scene",
+      "base": "S07",
+      "refs": [],
+      "chars": [
+        "THAY_TU",
+        "KHANG"
+      ],
+      "prompt": "Make one 16:9 narrative frame for Hồ Sơ Dị Án Episode 02, rural northern Vietnam, 1994, the very next moment after Thầy Tự greets Khang. Reference 1 is the exact established brick courtyard at the ancestral house, red tiles, carved altar in the background, wicker grain basket and same gray soft natural daytime. Keep the red ritual cloth fully folded and in its woven tray, with light incense smoke in the shaded background. Same courtyard side and positions: Khang at left, Thầy Tự at right. Use a slightly closer eye-level two-shot from the same side of their conversation, both STANDING and both faces in clear three-quarter profile, visibly looking at one another. Thầy Tự from reference 2 is a short elderly man with a slim pointed white beard, black khăn xếp, long plain black áo the and dark trousers. He has already lowered his greeting hands. Now he is speaking gently to Khang, lips slightly open, one hand making a small low natural palm-up gesture near his own belt, the other relaxed. Khang from reference 3 is a taller younger adult man with short black hair, a rolled-sleeve olive shirt and pale khaki trousers. He keeps his arms relaxed, watching and listening attentively to the elder. Natural human proportions and forearms, physically grounded stances, full or three-quarter figures and quiet realistic gesture. Use same overcast daylight, deep wood, muted earthy colors, traditional Vietnamese lintel and tiled threshold. Matching hard square authentic 16-bit adventure game pixel art, readable at 320×180. No speech bubbles, captions, new readable letters, or watermark."
     },
     {
       "id": "S08",
@@ -229,6 +285,44 @@
       "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Tired farmer man 50 sitting on porch step, red eyes, grey short shirt, mourning headband. Move to the porch of the same house. Use its exact brick, timber posts and doorway language. Tâm sits low under the awning in a grey short shirt and mourning headband."
     },
     {
+      "id": "S11_NGOI_HIEN_NGAY",
+      "kind": "scene",
+      "base": "S11",
+      "refs": [
+        "S13"
+      ],
+      "chars": [
+        "TAM",
+        "KHANG"
+      ],
+      "prompt": "Edit the first image as a new 16:9 16-bit pixel-art still for Hồ Sơ Dị Án Episode 02, rural northern Vietnam, 1994. Preserve its exact rural family house across the brick courtyard, altar, timber doorway, solid wood posts, old brick textured walls, porch steps, and low stone well at right. Relight it clearly to the same soft ordinary morning DAYLIGHT in image 2, replacing the night sky with a soft blue or overcast sky and green foliage. Image 2 is a lighting and house reference only. No moon or night imagery. Retain Tâm seated exhausted on the lowest threshold step as in input 1, matching image 3's weathered face, graying short hair, white mourning headband, gray short-sleeved shirt and brown trousers. His hands rest near his knees, he has begun to tell Khang what happened. Add Khang from image 4 in a light olive army shirt with sleeves rolled, pale khaki trousers, and black rubber sandals with short black hair. Khang stands a short pace to Tâm's right, quietly listening, his head turned toward seated Tâm. Only these two people, no tea table, no new props or place. Match simple lowered gestures and proportions, real restrained daylight in the courtyard with the altar softly shaded, hard square pixel clusters, warm brown timbers and readable figures at 320x180. No added letters, captions or watermark."
+    },
+    {
+      "id": "S11_TAM_KE",
+      "kind": "scene",
+      "base": "S11",
+      "refs": [
+        "S13"
+      ],
+      "chars": [
+        "TAM",
+        "KHANG"
+      ],
+      "prompt": "Create the next continuous story still for Hồ Sơ Dị Án Episode 02, rural northern Vietnam, 1994, 16:9 hand-pixeled 16-bit. Image 1 sets the exact house of cụ Cẩn, carved altar inside, brick courtyard, timber posts, low steps, house tiles and well at right. Keep that architecture. Image 2 gives the exact same house with soft DAYLIGHT. Use that daylight, softly lit green bamboo and visible blue gray morning sky, no moon, no night. Tâm, image 3, white mourning headband, weathered tan face, short graying hair, dark gray short-sleeve work shirt and brown trousers, has stood up. He is on the left facing Khang, now STANDING and speaking, telling him what the family saw. One hand makes a small low palm-up gesture, his other relaxed, sober tired expression. Khang is from image 4, tall and slim with short black hair, recognizable light olive rolled-sleeve shirt, pale khakis, black sandals. Khang is STANDING at right, a pace away, facing Tâm and listening intently. Both faces visible and eyelines meet. Two distinct characters in a quiet medium-wide two-shot, no sitting and no one else in the courtyard, no motorcycle or table. Just a faint background trace of incense; daytime exterior predominates. Use the crisp square pixel art, realistic scale, muted colors of the source. No dialogue bubbles, no new readable lettering, no watermark."
+    },
+    {
+      "id": "S11_SAN",
+      "kind": "scene",
+      "base": "S13",
+      "refs": [],
+      "chars": [
+        "TAM",
+        "VO_TAM",
+        "BA_LUU"
+      ],
+      "prompt": "Create one 16:9 hand-pixeled 16-bit flashback frame for Hồ Sơ Dị Án Episode 02, rural northern Vietnam, 1994. Use image 1 for the exact house of cụ Cẩn, brick courtyard, roof, posts, side well and carved altar inside, retaining those shapes. Replace the two men in image 1 with exactly THESE THREE family members standing close together just outside the threshold, anxious after seeing the portrait and about to call neighbors. Tâm, image 2, fifty-year-old Vietnamese elder son, gray work shirt, brown trousers and white mourning band, stands on the left near the steps looking toward the lane, one hand loosely raised as he calls out. His wife from image 3 stands beside him near the front and glances outward. Use her plain dark burnt-brown blouse, black trousers, black hair in a LOW KNOT and white mourning band. Bà Lựu, his elderly mother from image 4, stands a little farther back at the wood jamb, visibly older and short with gray hair tied into a low bun, pale white mourning band and simple dark brown blouse. She rests one hand on the post for support. All three are visibly standing, no duplication. Gentle early daylight just after dawn, not a night scene, clear enough to see the three faces while the altar softly glows behind them. Family tension natural and restrained. Match the same square-pixel craft, costume identities, Vietnamese rural architecture and grounded palette, legible at 320x180. No other people, no Khang or Bảo in this flashback, no legible text, no caption or watermark."
+    },
+    {
       "id": "S12",
       "kind": "scene",
       "base": "LOC_CAN_EP02",
@@ -237,6 +331,17 @@
         "BAO"
       ],
       "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Red Honda Dream motorbike parked at rural gate, man in tucked white shirt and gold watch stepping off. Show the entrance of the same house in daytime. A plum-red Honda Dream stops on the dirt. Bảo is the man stepping off, as shown by his character reference."
+    },
+    {
+      "id": "S12_THAY_BAO_DEN",
+      "kind": "scene",
+      "base": "S12",
+      "refs": [],
+      "chars": [
+        "TAM",
+        "KHANG"
+      ],
+      "prompt": "Edit image 1 with only one narrative addition for Hồ Sơ Dị Án Episode 02, 1994, while keeping the exact 16:9 daytime gate shot, plum-red Honda Dream, parked position, young adult Bảo already getting off the bike at the gate, his white shirt, dark navy trousers, brown shoes, side-parted black hair and gold wristwatch, original brick courtyard and roof. In the MIDGROUND INSIDE the courtyard, beyond the open gate and closer to the house, add Tâm from image 2 and Khang from image 3. They were standing talking and both now turn their heads toward Bảo arriving. Tâm at left inside the yard is identifiable by his white mourning headband, gray short-sleeved shirt and dark brown trousers. Khang stands next to him on the right wearing his familiar light olive rolled-sleeve shirt and pale khaki trousers. Put both visibly through the open left half of the gate, beside one another clear of Bảo and the motorcycle silhouettes, with their legs grounded on the brick paving and correct slightly smaller perspective size compared to where Bảo stands in the foreground. Their faces read as they look toward the gate. Bảo is still the only man by the motorcycle. Exactly three adults, same daylight, houses, tiled roof, physical doorway and scale. Maintain the original hand-pixeled hard square clusters and muted rural colors, readable at 320x180. No extra objects, captions, new legible words, or watermark."
     },
     {
       "id": "S13",
@@ -248,6 +353,16 @@
         "BAO"
       ],
       "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Two men arguing in front of ancestral altar, pointing, incense smoke between them, side view. Keep the existing altar and room design. Both adult brothers remain clearly distinguishable. Use soft normal daylight with shared incense smoke."
+    },
+    {
+      "id": "S13_CO_KHANG",
+      "kind": "scene",
+      "base": "S13",
+      "refs": [],
+      "chars": [
+        "KHANG"
+      ],
+      "prompt": "Edit image 1 as the same 16:9 story frame for Hồ Sơ Dị Án Episode 02, rural northern Vietnam, 1994. Preserve the exact ancestral house, daylight and brick courtyard, carved altar in the doorway, furniture, incense wisp, and the two existing brothers in their exact identities and positions. Tâm with white mourning cloth and gray shirt is in a tense argument with Bảo in a white shirt, dark trousers and gold wristwatch. Keep the dispute readable as they turn toward each other, with normal arms and fingers. Add only Khang from reference 2. He stands a little apart beside them, in the right third of the frame at the inner edge of the wooden post near the altar, enough open space to see him as a distinct fully visible third person without overlapping Bảo. He is a lean, tall dark-haired Vietnamese adult in his usual light olive rolled-sleeve shirt, pale khaki trousers and black rubber sandals. He is not arguing. He is quiet nearby and glances toward the altar tabletop as the brothers speak. Hands relaxed, no flashlight yet. Keep visible causal staging: brothers arguing, Khang right there but absorbed by the altar. Use the same pixel-art palette, daylight and exact courtyard, with believable perspective and full human figures. No additional people or props, no signs, subtitles or watermarks."
     },
     {
       "id": "S14",
@@ -278,6 +393,16 @@
       "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Backyard stone well, wooden water trough, sick chickens with ruffled feathers standing still, grey sky. Show the courtyard side of the same house. Frame the circular stone well and plain wooden trough. Add a few yellow-brown village chickens by the trough and no people."
     },
     {
+      "id": "S16_LANH",
+      "kind": "scene",
+      "base": "S16",
+      "refs": [],
+      "chars": [
+        "LANH"
+      ],
+      "prompt": "Edit the first image into one 16:9 scene for Episode 02 of the rural northern Vietnamese mystery Hồ Sơ Dị Án, set in 1994. Keep this exact backyard, red-tile roof, exposed old brick, wood rail fence, overcast daylight, mossy circular stone well at right, wooden crossbeam and rope, wooden water trough and the three visibly lethargic chickens at left. Add only Lành from reference 2. She is a petite young Vietnamese woman, exact tan-brown long-sleeved blouse, loose black trousers, black flat sandals, a single long black braid and a woven nón lá. Show her distinctly and at natural human scale beside the stone rim in the right-center of the existing frame, her feet grounded on the brick yard. In a side-on three-quarter view, she leans slightly forward to look down into the dark opening of the well, chin and gaze directed into the opening, one hand resting lightly on the stone rim. She is thoughtful and a little uneasy. Both her recognizable braid and conical hat stay clearly visible. Preserve the complete well mouth and frame her in the open space directly to the left of the well so she does not obscure the trough or the chickens. Match her shadows, apparent scale, perspective, muted gray light and hard square pixel clusters to input 1. Classic hand-pixeled 16-bit adventure-game aesthetic, detail readable at 320×180. No additional people, no ghost or supernatural glow, no inserted lettering, no border, no watermarks. Preserve the existing widescreen composition."
+    },
+    {
       "id": "S17",
       "kind": "scene",
       "base": "LOC_CAN_EP02",
@@ -286,6 +411,38 @@
         "MAN"
       ],
       "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Woman in floral blouse pouring water from flower-pattern thermos into small cups, low table. Match the house interior. Show Mận with the flower-pattern thermos over a low table in soft normal daylight."
+    },
+    {
+      "id": "S17_BAN_NUOC",
+      "kind": "scene",
+      "base": "S17",
+      "refs": [],
+      "chars": [
+        "MAN",
+        "KHANG",
+        "TAM"
+      ],
+      "prompt": "Recompose the first image as a 16:9 group conversation around the low tea table in the shaded front room of the same rural northern Vietnamese ancestral house, 1994, for Episode 02 of Hồ Sơ Dị Án. Input 1 is the exact episode's setting and props: old timber posts, warm dark ancestral altar behind, red tiles, small weathered low rectangular wooden table, woven serving tray, blue-and-white ceramic cups and teapot, cream flower-decorated vacuum flask. Set the gathering just under the roof at the house threshold, with soft natural daylight across the faces and the warm altar in the background. Reference 2 is Mận: petite Vietnamese adult woman in the same mustard-brown floral blouse, black trousers, hair in a low bun and white mourning headband. Seat Mận at left, leaning toward the guests and pouring a clear thin stream from the cream flower-painted family thermos into a blue-and-white cup on the table while speaking. Reference 3 is Khang: tall, lean Vietnamese man, distinctive short black hair, rolled-sleeve light olive army shirt, pale khaki trousers, black sandals, bare head. Seat Khang at right near the front, holding a separate small cup low in his hand, listening with a thoughtful look and leaving the cup away from his mouth. Reference 4 is Tâm, her eldest brother, a tired-looking Vietnamese middle-aged man with short dark hair, white mourning headband, dark gray short-sleeved shirt, brown trousers. Seat Tâm at the far side of the same table, clearly visible between the other two and turned toward the conversation. Exactly these three people in a natural triangle, visible eyelines and restrained gestures. The frame should read instantly as Mận serving two people who are at the table with her. Keep all three faces and the pouring action legible at 320×180. Keep the proportions of the people and the low stools realistic. Match the reference's hand-pixeled 16-bit game art, crisp square pixel clusters, dusty earthy palette and warm wood tones. No extra people, no modern objects, no legible text, no borders or watermarks."
+    },
+    {
+      "id": "S16_VE_BAN_NUOC",
+      "kind": "scene",
+      "base": "S17_BAN_NUOC",
+      "refs": [],
+      "chars": [
+        "LANH"
+      ],
+      "prompt": "Edit image 1 into one 16:9 pixel-art shot for Hồ Sơ Dị Án Episode 02, northern Vietnam, 1994. Keep the exact daytime house, brick courtyard, carved altar, three wooden pillars, blue sky, and the stone well at frame right. Keep the same low wooden tea table and preserve Mận in her floral blouse at left, Tâm in his gray shirt and white mourning cloth in the middle, and Khang in his olive shirt and khaki trousers at right, seated around it. Mận has the cream flower thermos upright in front of her, just about to pour. Khang holds his cup low. Add only Lành from image 2 as she leaves the well and walks toward their tea table. Put her in the clear open walkway to the right of Khang, BETWEEN the table and the well, in a natural three-quarter full-body mid-step walking left toward the seated group. Both legs and feet visible, recognizable tan-brown blouse, long single black braid, loose black trousers, flat black sandals, woven nón lá and tiny silver bracelet. She is moving toward the people, no longer leaning toward the well, and has not yet sat down. Keep enough separation between her and seated Khang so this action reads clearly. The stone well itself remains visible just behind her to the right. Same soft daylight, earth tones, hard square pixel clusters, natural proportions and hand-pixeled 16-bit story-game style, readable at 320×180. Exactly four humans, single uninterrupted shot, no caption, no lettering, no watermark."
+    },
+    {
+      "id": "S17_HOI",
+      "kind": "scene",
+      "base": "S17_BAN_NUOC",
+      "refs": [],
+      "chars": [
+        "LANH"
+      ],
+      "prompt": "Edit the exact daytime tea-table scene in reference 1 into the next moment of Hồ Sơ Dị Án Episode 02, rural northern Vietnam, 1994. Keep the same camera side, daylight blue sky and sun, brick veranda of cụ Cẩn's house, dark timber pillars, tiled roof, well, same low rectangular tea table, cream floral flask, blue-and-white teapot and cups. Keep Mận on her stool in her mustard floral blouse with white mourning band, Khang on his stool in the olive rolled-sleeve shirt and khaki trousers, and Tâm at the far side with slate gray shirt and white mourning headband. Mận has finished pouring and set the floral flask upright on the table. Khang holds his cup low without drinking and listens. Add only Lành from reference 2, petite young Vietnamese woman in her recognizable tan-brown blouse, long black braid, black trousers, woven nón lá and small silver bracelet. Lành has joined the SAME group on a low stool on the near or side edge of the table, facing Tâm with an unobstructed three-quarter face and a small inquisitive hand gesture as she asks him if the dog barked. Tâm visibly turns to meet Lành's gaze, looking surprised by the question. Mận and Khang remain seated at that same table, quietly listening. Include exactly four people, all four present around the SAME table, with naturally spaced silhouettes and intentional conversational eyelines. No dog or other added elements in this shot. Use slightly wider framing if needed so none of the four people is cut out. Preserve the original scene's soft daytime light, crisp hard square 16-bit pixel clusters and restrained earthy palette, 16:9, readable at the game's 320×180. One continuous frame, no subtitles, no captions, no legible lettering, no watermark."
     },
     {
       "id": "S18",
@@ -308,14 +465,50 @@
       "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Young woman with long braid standing before altar, eyes closed, hands together, warm normal colors, no ghost. Use the same altar and keep natural warm amber colors on Lành, a long single black braid, brown blouse and silver bracelet. No cold blue switch, apparition, supernatural light or glow."
     },
     {
+      "id": "S19_GIAN_THO_NGAY",
+      "kind": "scene",
+      "base": "S19",
+      "refs": [
+        "S17_BAN_NUOC",
+        "PROP_ANHTHO_A"
+      ],
+      "chars": [],
+      "prompt": "Create a wide continuous 16:9 daytime shot for Hồ Sơ Dị Án Episode 02, rural northern Vietnam, 1994. Reference 1 sets the exact ancestor altar architecture and Lành's quiet pose, but ONLY take the interior, brick floor, carved altar, main timber posts, red lacquer hangings, and Lành from it. The TIME AND LIGHTING for this new image are the clear natural DAYTIME of reference 2, with blue sky, bright green foliage, and softly lit courtyard bricks. Reference 2 also fixes the three people and exact low tea table, low stools, blue-and-white tea set, cream floral thermos, and the location of the group outside the altar room. Shoots from an angle in the courtyard, wide enough to see the two spaces in one normal camera view and a timber post or raised step clearly separating outside from inside. IN THE FOREGROUND or left open veranda/courtyard, Mận in her mustard floral blouse and white mourning cloth, Tâm in his gray shirt and white mourning band, and Khang in his olive shirt and khaki trousers are all still SEATED at the SAME tea table seen in image 2. Tâm and Mận can sip or hold cups naturally. Khang holds his cup lowered and can quietly look into the room, staying seated. INSIDE the roofed altar room beyond the threshold, Lành stands ALONE in front of the carved altar, her hands together and eyes closed, recognizable nón lá, long black braid and tan blouse. She is the only one to have left the tea table. Frame her full figure and the altar clearly in their own open space, not occluded behind the people at the table. Put one small framed portrait from reference 3, authentic elderly Cẩn with narrow eyes, above the altar. Warm lamplight is a small interior accent in the shaded room while normal bright daylight outside dominates the frame. No twilight, no moon, no dark blue night, no supernatural effects, nobody else standing. Exactly four living figures total. Crisp hand-pixeled square edges, grounded muted colors, original game style readable at 320×180, no split panel, no subtitles, no lettering or watermark."
+    },
+    {
+      "id": "S19_CHIEU",
+      "kind": "scene",
+      "base": "S17_BAN_NUOC",
+      "refs": [],
+      "chars": [
+        "QUE",
+        "LANH"
+      ],
+      "prompt": "Use input 1 as the exact cast, tea table and setting for a new 16:9 moment in Hồ Sơ Dị Án Episode 02, a northern Vietnamese folk mystery set in 1994. It is now late afternoon at cụ Cẩn's house, amber evening light from the open brick courtyard with the same red tile roof, wooden pillars, altar, grain basket, and well at the edge. Make a medium-wide shot showing the characters gathered at the same low wooden tea table with blue-and-white cups and the cream floral flask standing upright. Tâm (gray short-sleeved shirt and white mourning band) already has a tea cup raised, Mận (mustard floral blouse, white mourning band, low bun) turns to look at the entrance, and Khang (short black hair, rolled-sleeve light olive shirt, pale khaki trousers) still holds his own cup down and looks toward the arrival. Add Lành from reference 3, the petite woman in a tan blouse and black trousers with a single long black braid, sitting unobtrusively near the tea table and also glancing toward the entrance. Do not duplicate anyone. In the clear open space by the right-side post, Quế from reference 2 has JUST arrived from outside and taken one step into the porch, body facing the group, greeting them with a small polite nod and relaxed hands. Make him clearly distinct from Khang: Quế is the slim man with slightly tousled black hair and gray temples, long gentle face, worn taupe overshirt open over a cream undershirt, plain dark olive trousers and worn dark sandals. He is standing and has not taken a cup or sat down. Make the arrival the main visual beat, with five clear natural poses and eyelines, all in the same single frame. Use reference-matched hand-pixeled 16-bit art, hard square edges, earthy amber palette, no intense supernatural lighting, readable at 320×180. No captions, no legible lettering, no watermark."
+    },
+    {
       "id": "S20",
       "kind": "scene",
-      "base": null,
-      "refs": [],
+      "base": "S19",
+      "refs": [
+        "S17_BAN_NUOC",
+        "PROP_ANHTHO_A"
+      ],
       "chars": [
         "QUE"
       ],
-      "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Close-up of thin man's hands holding incense sticks, reddish-brown paint stains under fingernails. Use the character sheet for the adult man and matching clothing. Frame only hands and incense. Keep the small muted red-brown paint detail clear."
+      "prompt": "Create a single 16:9 medium-wide narrative still for Hồ Sơ Dị Án Episode 02, rural northern Vietnam, 1994. Input 1 fixes the exact house interior, brick floor, carved ancestor altar, lamps, wooden pillars and warm wood palette. Change the viewpoint to a clear oblique view from inside the threshold so the viewer can see the altar, Quế, and the standing witnesses behind him, with enough room to read all of their faces and poses at 320×180. It is late afternoon turning to evening, with soft warm lamplight, not a dramatic blue midnight mood. Image 2 fixes the exact identities of Khang, eldest brother Tâm and Mận. Image 3 is the genuine narrow-eyed elderly portrait on the altar. Use the small frame at its normal place above the incense bowl. Image 4 gives Quế: the lean, slightly gray-templed Vietnamese man in a faded taupe rolled-sleeve overshirt over a cream undershirt, dark olive trousers and worn sandals. Show Quế standing one step away from the altar in profile or from behind at a three-quarter angle, respectfully lighting or placing three slim incense sticks, a fine wisp of smoke drifting above the sticks. Make Khang visibly stand directly behind Quế, just one step back, dressed in his familiar light olive army shirt and pale khaki trousers, paying quiet close attention. Tâm (gray work shirt and white mourning cloth), Mận (mustard-brown floral blouse and white mourning cloth, empty hands), and Lành from input 1 (tan blouse, long black braid and familiar nón lá) also stand quietly a little farther behind, all facing Quế and the altar. No one is seated. The image is about Quế making the offering in front of everyone. Use natural full or three-quarter human figures, hands at normal scale as part of the scene, no close-up or inset of fingers, no emphasized red marks, and no extra portrait, ghost, subtitles, lettering, panel lines or watermark. Keep the hard square pixel clusters, restrained earth tones and storytelling style of the reference frames."
+    },
+    {
+      "id": "S20_TAM",
+      "kind": "scene",
+      "base": "S11",
+      "refs": [],
+      "chars": [
+        "TAM",
+        "VO_TAM"
+      ],
+      "prompt": "Edit image 1 into one 16:9 continuity frame from Hồ Sơ Dị Án Episode 02, rural northern Vietnam 1994. This is the quiet evening after the offering. Keep the same house of cụ Cẩn, brick courtyard, low stone front steps, timber posts, tiled roof, carved altar inside, window-side stone well, and the same blue night and softly warm oil-lamp light from the interior. Reframe a little closer if necessary to show a natural conversation between only two people seated on the same broad stone step under the veranda roof, with their faces and hands visible in the lamp glow. Keep Tâm seated, on the left of the pair, matching image 2, a weathered middle-aged Vietnamese man with a white mourning band, graying short hair, slate gray short-sleeved work shirt, loose dark brown trousers, sandals. Turn his face toward his wife and show a modest open palm and slightly parted lips as he casually tells her that Quế has been visiting a fortune teller in the next village. His wife from image 3 is a middle-aged Vietnamese woman with a white mourning band, dark hair tied low, plain dark burnt-brown buttoned blouse and black trousers. She sits immediately beside him on his right at the same step height, body turned toward him, meeting his gaze with a quiet concerned expression, hands naturally resting in her lap. Natural sitting proportions and arm lengths, no exaggerated gestures. The shared seating and eyelines show that he is talking to his wife. Exactly those two people, no other character or depicted fortune teller, no props or furniture added. Hard square 16-bit pixel clusters and restrained subdued earth tones, readable at 320x180, one continuous scene, no dialogue balloons, captions, readable lettering or watermark."
     },
     {
       "id": "S21",
@@ -326,6 +519,19 @@
         "ONG_QUANG"
       ],
       "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Small town portrait painting shop, walls covered with framed hand-painted portraits, old man with reading glasses and paint apron. Use the existing hand-painted portrait shop in Image 1. Add ông Quang at a table near the easel. Keep the existing walls and framed photos, with warm afternoon light."
+    },
+    {
+      "id": "S21_KHANG_GAP_QUANG",
+      "kind": "scene",
+      "base": "S21",
+      "refs": [
+        "PROP_ANHTHO_A"
+      ],
+      "chars": [
+        "KHANG",
+        "ONG_QUANG"
+      ],
+      "prompt": "Edit image 1 into one 16:9 continuity shot for Hồ Sơ Dị Án Episode 02, district town in northern Vietnam, 1994. Keep the exact Quang Minh portrait painting shop: old wooden door opened to the sunlit street with the post office opposite, red tiled floor, warm pale wall covered with framed painted portraits, familiar easel on the left, original ceiling fan and paint jars on the worktable to the right. Soft late-morning light. Frame a medium-wide two-shot in that same shop with both living men standing and their clear three-quarter profiles and natural eyelines visible. Add Khang from image 3 standing to the left of ông Quang near the worktable. Khang is a lean tall young Vietnamese man with short dark hair, light olive rolled-sleeve shirt and khaki trousers. He is explicitly in conversation with ông Quang, looking at him and holding up one small unframed paper reproduction of an old ancestor portrait at chest height, turned slightly so the painter can examine it. The reproduction is of the elderly narrow-eyed man with black khăn xếp and gray goatee from reference 2. Ông Quang from image 4 stands facing him at the existing worktable, wears the same neat gray hair, small round glasses, blue-gray shirt and paint-stained tan apron. He has paused work, quietly looking at the portrait Khang has brought, engaged in conversation rather than painting. Natural human arm lengths and relaxed gestures; one hand at his glasses or at the table. The two living characters must be readily distinguishable from painted faces on the walls. No one else in the room, no more than one loose print, no large new foreground object, no speech bubbles, legible text, captions or watermark. Match the same earthy palette and crisp square 16-bit hand-pixeled style, legible at 320x180."
     },
     {
       "id": "S22",
@@ -359,6 +565,16 @@
       "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Two figures hiding behind woven bamboo rice bin in dark house, only altar lamp glowing in distance. Keep the same altar room. Use the woven rice bin in the dark foreground while the existing altar lamp reads in the distance."
     },
     {
+      "id": "S25_QUE_VAO",
+      "kind": "scene",
+      "base": "S18",
+      "refs": [],
+      "chars": [
+        "QUE"
+      ],
+      "prompt": "Edit image 1 into a single 16:9 shot for the northern Vietnamese folk mystery Hồ Sơ Dị Án, Episode 02, rural 1994. Preserve the exact camera, family altar room, tiled roof, timber posts, brick floor, warm small altar lamps surrounded by darkness, steps, and stone well far to the right from image 1. Preserve the native golden dog lying calmly on the courtyard bricks in the lower left; it can raise its head quietly with its mouth shut. Add only Quế from image 2, the lean Vietnamese man with short uneven black hair, worn taupe rolled-sleeved overshirt over a cream undershirt and dark olive trousers. He is barefoot in this scene, with both uncropped feet visibly bare and anatomically readable. Place him on the middle steps and threshold, halfway through taking a careful natural step INTO the altar room, body and eyes turned toward the altar, shown mostly from behind at a three-quarter angle. Let the small warm lamps catch his shoulders and the outline of his bare heel, but his face is quiet in shadow since the audience has not yet seen the reveal. Leave enough separation between the dog's silhouette and the man's feet. His hands are empty and he has not touched the portrait yet. Dark, restrained earthy colors with cool nighttime edges, hard square 16-bit pixel-art clusters, scene readable at 320×180. One man and one dog only, no captions, no lettering, no watermarks."
+    },
+    {
       "id": "S26",
       "kind": "scene",
       "base": "LOC_CAN_EP02",
@@ -381,6 +597,19 @@
       "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Flashlight beam hitting startled thin man holding rolled portrait, wide-eyed portrait on altar behind him. Start with the exact room and figure placement from Image 1. A small handheld flashlight beam now reveals Quế’s face and the genuine portrait he holds, with a small chalk mark on the back. Use Image 2 for the false portrait displayed behind him."
     },
     {
+      "id": "S27_CA_NHA",
+      "kind": "scene",
+      "base": "S27",
+      "refs": [],
+      "chars": [
+        "MAN",
+        "TAM",
+        "KHANG",
+        "VO_TAM"
+      ],
+      "prompt": "Create the immediately following family reaction shot for Episode 02 of Hồ Sơ Dị Án, a northern Vietnamese mystery set in 1994. One 16:9 pixel-art narrative still. Input 1 is the precise timing, style, timber-and-brick ancestral room, nighttime and altar from the previous shot. Keep the open main entrance, altar's carved wood, small oil lamps, red hangings and framed portrait of cụ Cẩn. Compose a readable medium-wide shot from just inside at a slight angle, with the altar visible in the rear and the entrance and pillar visible at the right. Keep Quế, the thin barefoot man in the taupe overshirt and dark olive pants, on the altar side still holding the genuine portrait frame down at his waist, startled now that he has been caught. Khang from image 4, olive rolled-sleeve shirt and pale khaki trousers, is offset left of Quế, his unlit or lowered handheld flashlight aimed at the floor. Tâm from image 3 in a slate gray shirt and white mourning band, his wife from image 5 in a dark brown blouse and white mourning band, and Bảo, a clean-shaven Vietnamese man with slick side-parted hair in his white shirt and dark trousers have just rushed in and turned toward Quế. Most importantly Mận from image 2 is visibly frozen at the right-hand doorway, standing apart from the group, visibly gripping the timber jamb with one hand, her face stunned as she recognizes Quế. Her recognizable mustard-brown floral blouse, black trousers, white mourning cloth and low bun are clearly visible against the blue night beyond the threshold. Keep the characters human-scaled and separate enough to read at 320×180. Dim amber lamp light on faces, cool blue at the doorway, restrained expressions, rural hardware and clothing. Preserve exact character identities and crisp hard square pixel art, widescreen. No visual exclamation marks, bubbles, captions, panels, readable text or watermark. Quế's two feet are visibly bare. Mận's free hand is empty, with no thermos. Everyone else keeps their usual footwear."
+    },
+    {
       "id": "S28",
       "kind": "scene",
       "base": "PROP_ANHTHO_A",
@@ -391,12 +620,38 @@
       "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Two nearly identical ancestor portraits side by side on table, left with squinting eyes and water stain, right with wide clean eyes. Use both artwork references exactly as received. Put the authentic portrait on the left, with the stain and squint. Put the altered one on the right, with open eyes and no stain. Same artist, face and proportions."
     },
     {
+      "id": "S28_QUE_QUY",
+      "kind": "scene",
+      "base": "S27",
+      "refs": [
+        "S28"
+      ],
+      "chars": [
+        "QUE",
+        "MAN",
+        "TAM",
+        "KHANG"
+      ],
+      "prompt": "One 16:9 narrative still for the rural northern Vietnamese mystery Hồ Sơ Dị Án, Episode 02, 1994. Use the exact ancestral room at night in input 1: open timber pillars, tile floor, carved wood altar, red hangings, warm oil lamps and framed ancestral portraits, cool blue night outside. Show the quiet admission after the two portraits have already been set down. Quế, from image 3, is visibly ON BOTH KNEES in the center foreground on the brick floor, barefoot, thin build, tousled black hair, taupe rolled-sleeve overshirt over a cream undershirt, dark olive trousers. Show him from the side or a rear three-quarter angle so his bent knees on the floor and both feet behind him are unmistakable. He is facing the altar, not the camera, with head slightly bowed and his empty hands resting on his thighs. The framed altar should be clearly in the direction he is facing. The household stands watching in a quiet shallow semicircle behind and beside him, protecting his silhouette and the altar's sight line: Mận, image 4, anxious young woman in a mustard floral blouse and white mourning cloth, near the doorway; Tâm, image 5, slate-gray shirt and white mourning band; Tâm's wife, a Vietnamese middle-aged woman with black hair tied low, in dark brown and a white mourning band; Bảo, a clean-shaven Vietnamese man with slick side-parted hair in a white shirt and dark trousers. Khang from image 6 stands slightly apart in olive shirt and khakis, his flashlight lowered. Nobody else is kneeling. Show a natural unobstructed composition and the full kneeling pose. Muted earthy colors, warm oil-lamp light, crisp retro 16-bit pixel clusters, readable at 320×180. No captions, symbols, readable lettering, watermark or scene panels. Reference 2 is the exact elderly portrait pair on the altar. Position its two small dark-wood frames side by side, with narrow eyes and the water stain on the genuine portrait at left, and open eyes on the otherwise nearly identical forgery at right."
+    },
+    {
       "id": "S29",
       "kind": "scene",
       "base": "PROP_COIN",
       "refs": [],
       "chars": [],
       "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Close-up of back of wooden portrait frame, old bronze coin tied with red thread in corner, flashlight. Use the existing square-holed coin design. Show the rear corner of the false wooden frame and the short red thread holding the coin under a narrow flashlight beam."
+    },
+    {
+      "id": "S29_QUE_KHANG",
+      "kind": "scene",
+      "base": "LOC_05",
+      "refs": [],
+      "chars": [
+        "QUE",
+        "KHANG"
+      ],
+      "prompt": "Create a single 16:9 narrative scene for the 16-bit pixel-art rural Vietnamese mystery Hồ Sơ Dị Án, Episode 02, set in northern Vietnam in 1994. Use image 1 as the actual village gate and damp dirt lane, matching its mossy brick gate with amber lantern, bamboo and stone well. The sky is cool blue-gray just before dawn, dim but bright enough to read faces. Frame a natural medium-wide group around the gate and a modest period boxy dark olive police utility vehicle waiting in the background. Quế, from image 2, is a thin local Vietnamese man with tousled black hair, muted taupe rolled-sleeve overshirt, cream undershirt and dark olive trousers; he is being escorted by two commune officers and has stopped before boarding. Show both officers visibly in period olive-khaki commune police uniforms with peaked caps and small generic red details, not the same khaki and green clothing Khang wears. One officer holds Quế's upper arm lightly and the other waits by the vehicle. Quế is clearly turned toward and speaking to Khang (image 3), looking at him and quietly confessing; Khang stands opposite a pace away, tall, short dark hair, light olive rolled-sleeve civilian army shirt, pale khaki trousers and no cap, meeting his gaze, hands down. Four readable figures, late blue shadows with subdued lantern light, serious expressions and restrained poses. Hand-pixeled hard square edges and the same muted palette, a full frame readable at 320×180. No violence, no weapons, no modern emergency lights, no captions, no legible text and no watermarks."
     },
     {
       "id": "S31",
@@ -417,12 +672,56 @@
       "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Same cork board, two bronze coins connected by red string, handwritten question note below, rain. Use S04 as the exact scene and keep its 16:9 composition, oil lamp, rain and papers. Add one matching old bronze coin next to the original and connect them with a single thin red string. Leave a small clear paper below the coins for the handwritten note in post-production."
     },
     {
+      "id": "S30_GHIM_XU",
+      "kind": "scene",
+      "base": "S04_XU",
+      "refs": [
+        "PROP_COIN"
+      ],
+      "chars": [
+        "KHANG"
+      ],
+      "prompt": "Make a very restrained continuity edit of image 1, the EXACT finished evidence-board close-up from Episode 01. This is a single 16:9 still for Hồ Sơ Dị Án Episode 02, rural northern Vietnam, 1994. Preserve the same dark wood wall, rectangular frame, lamp on the lower right, original map and original sepia pinned images and strings with the EXACT arrangement, muted illumination, and all the established worn textures. In particular preserve the original small square-hole coin exactly where it is near the center of the original board. Add a second old square-hole bronze coin based on reference 2 immediately to its right, about one and a half coin diameters apart, at the same small physical scale as the original coin, against the left edge of the map. A single short, slack faded red thread connects them. Show the second coin being pinned by Khang (reference 3) standing directly next to the board. Tight framing from just behind his shoulder; only let his olive rolled-sleeve cuff and a SHORT segment of his near forearm and natural right hand enter the image, with an elbow naturally bent and mostly hidden by the foreground framing. Like a real person's hand pressing a small tack above a small coin, proportionate to the coin, the fingers lightly pinch and press the little tack while the new coin hangs from its faded red loop. Keep the hand unobtrusive, ordinary five-finger anatomy, wrist straight, no elongated or stretched limb reaching across the board, no large face or body covering the map. The board is the main subject and stays visually identical to the reference. The lighting is subdued, real amber oil lamplight, not saturated orange. No new labels, no added text, no watermarks. Preserve hard, square, 16-bit pixel art at the exact tone of input 1."
+    },
+    {
+      "id": "S30_MOT_THAY",
+      "kind": "scene",
+      "base": "S04_XU",
+      "refs": [
+        "PROP_COIN"
+      ],
+      "chars": [],
+      "prompt": "Make a minimal 16:9 edit of image 1, the exact established evidence board from Hồ Sơ Dị Án Episode 01. Preserve the EXACT framing, relative positions of every existing photo and note, the same map, original red threads, original old bronze coin near the middle, dark wall and amber oil lamp at the lower right. Do not restyle, crop tighter, move the board or increase exposure. Make only two small narrative changes for Episode 02. First, add one small square-holed bronze coin like reference 2 to the immediate right of the original coin, spaced roughly one and a half diameters apart, same height and same diameter as the original, leaning flat against the left edge of the map. Hang it from a small dark tack on a loop of aged red cotton. Link the two finished coins with a single short slightly slack dark-red cotton thread. Second, put a small unobstructed HORIZONTAL rectangular scrap of light beige paper hanging just under the bottom wood rail, horizontally centered in the clear space left of the long hanging newspaper sheet, around 57 percent across the frame and 93 percent down. The paper must be large enough for a short handwritten note, about 15 percent of frame width, facing straight toward camera and fully inside the frame. It is BLANK, for exact Vietnamese lettering to be added after rendering. Leave the rest of the source essentially identical, including the restrained dark palette, scale of the objects, real warm lamplight and hard square 16-bit pixel art. No people, hands, no additional readable lettering or watermark."
+    },
+    {
+      "id": "S30_HIEN",
+      "kind": "scene",
+      "base": "LOC_01A",
+      "refs": [],
+      "chars": [
+        "LANH",
+        "KHANG"
+      ],
+      "prompt": "Create a single 16:9 medium-wide narrative still in the exact yellow-plaster tile-roof house from image 1 for Hồ Sơ Dị Án Episode 02, rural northern Vietnam, 1994. Reframe closer at the house's original wood doorway and low stone threshold, under the roof of the small hiên, while still showing light rain falling from the edge of the red tiles into its dark wet brick yard. Night sky, soft warm amber oil light from the open door and cool blue-black outside, as in the reference. Lành from image 2 sits on the stone step, her long black braid and tan brown blouse, black trousers and silver bracelet visible; her woven conical hat rests at her side, not hiding her face. Lành turns slightly from the rain toward Khang, quietly asking what the two cases have in common. Khang from image 3 sits a little behind her on the same sheltered threshold, short dark hair, rolled-sleeve olive shirt, khaki trousers, holding his familiar dark bamboo điếu cày angled down next to his knee. He stays thoughtful and listens, making eye contact with Lành. Clear natural quiet conversation between exactly these two people with matching identities. Keep characteristic doorway, worn yellow plaster and amber lamplight, low covered porch, wet yard, and rain outdoors as visual cues. Pixel art like the original game with hard square edges, restrained earthy blue and amber palette, human figures readable at 320×180. No extra characters, no speech bubbles, no readable text, no logos or watermark."
+    },
+    {
       "id": "S32",
       "kind": "scene",
       "base": "LOC_05",
       "refs": [],
       "chars": [],
       "prompt": "Authentic retro 16-bit pixel art for a Vietnamese folk mystery set in rural northern Vietnam in 1994. Widescreen 16:9, hard square pixels, restrained earth, moss and charcoal colors, readable at 320×180, no anti-aliasing, photorealism, legible text or watermark. Wide misty dawn view of village, tiny figure in black robe disappearing behind bamboo at end of dirt road. Reuse the gate, tree line and dirt path geography of Image 1 in pale early dawn mist. A distant adult in a plain black áo the disappears behind the same bamboo. His face is indistinguishable."
+    },
+    {
+      "id": "S32_NHA_CAN",
+      "kind": "scene",
+      "base": "S15",
+      "refs": [],
+      "chars": [
+        "BA_LUU",
+        "TAM"
+      ],
+      "prompt": "Edit the exact bedroom of image 1 into one 16:9 scene for the ending of Hồ Sơ Dị Án Episode 02, rural northern Vietnam, 1994. Keep bà Lựu's dark gụ wood platform bed (sập gụ), the small barred window at left, timber cabinet, brick floor, straw mat and plaster walls from image 1. Early morning, soft daylight from the window; gentle relief after illness. Bà Lựu from image 2, thin elderly Vietnamese mother with deeply wrinkled face, gray hair in a low bun, white mourning band and plain dark brown blouse, has now SAT UP on the same platform bed. Her back is nearly upright, supported lightly with a rolled mat or pillow, her hands relaxed and her face slightly brighter. Tâm from image 3, her eldest son with short salt-and-pepper hair, slate-gray shirt, brown trousers and white mourning headband, sits right beside her on the edge of the bed or a low stool facing her, visibly feeding her plain rice porridge. Show him holding one small ceramic bowl of soft white rice porridge in his left hand and lifting one small ordinary spoon toward her lips with his right hand. She looks toward the spoon, accepting the first bite. Both faces calm and recognizable, natural hands and clear body positions. Exactly mother and son, no other people. A medium-wide view legible at 320×180, hard square 16-bit pixel-art edges and subdued, warm earthy palette matching the same house. No medical equipment, no captions, no legible text or watermark."
     }
   ]
 }

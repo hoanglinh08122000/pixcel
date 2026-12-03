@@ -29,7 +29,9 @@
     "status": "unreviewed"
   },
   "LOC_01A_SANG": {
-    "status": "unreviewed"
+    "status": "unreviewed",
+    "note": "giữ nguyên hình cảnh của ảnh tham chiếu LOC_01A",
+    "updated": "2026-12-01T13:26:54"
   },
   "LOC_02": {
     "status": "unreviewed"
@@ -236,6 +238,15 @@
     "status": "unreviewed"
   },
   "S65": {
+    "status": "unreviewed"
+  },
+  "S14": {
+    "status": "unreviewed"
+  },
+  "S55": {
+    "status": "unreviewed"
+  },
+  "S57": {
     "status": "unreviewed"
   }
 }

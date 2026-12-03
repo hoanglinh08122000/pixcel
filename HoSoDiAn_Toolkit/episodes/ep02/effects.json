@@ -1,5 +1,6 @@
 {
   "fps": 12,
+  "copy_narration": true,
   "scenes": [
     {
       "scene": "S01",
@@ -15,7 +16,7 @@
         ]
       ],
       "motion_note": "Lửa đèn lay nhẹ",
-      "duration": 10
+      "duration": 11.666667
     },
     {
       "scene": "S02",
@@ -32,7 +33,7 @@
         ]
       ],
       "motion_note": "Khói hương bốc",
-      "duration": 10
+      "duration": 12.666667
     },
     {
       "scene": "S03",
@@ -49,25 +50,49 @@
       ],
       "motion_note": "Lửa chập chờn, không cử động mắt",
       "continuity_note": "SAU của S01",
-      "duration": 15
+      "duration": 9.083333
+    },
+    {
+      "scene": "S03_DEN",
+      "label": "Cắt đen sau tiếng hét",
+      "type": "UI",
+      "ui": {
+        "style": "black",
+        "title": "Cắt đen"
+      },
+      "fx": [],
+      "duration": 6.083333
     },
     {
       "scene": "S04",
-      "label": "Bảng manh mối nhà Khang, đồng xu thứ nhất",
-      "type": "NỀN",
+      "label": "Khang ngồi rít thuốc lào trong phòng",
+      "type": "HĐ",
       "fx": [
         "drip",
         "lights"
       ],
       "seq": [
         [
-          "S04",
+          "S04_KHANG_DIEU_CAY",
           1
         ]
       ],
       "motion_note": "Mưa ngoài cửa sổ",
       "continuity_note": "TRƯỚC của S30",
-      "duration": 15
+      "duration": 9.333333
+    },
+    {
+      "scene": "S04_XU",
+      "label": "Đồng xu thứ nhất trên bảng manh mối (S64 tập 1)",
+      "type": "NỀN",
+      "fx": [],
+      "seq": [
+        [
+          "S04_XU",
+          1
+        ]
+      ],
+      "duration": 11.583333
     },
     {
       "scene": "S04_HOSO",
@@ -83,7 +108,7 @@
         ]
       },
       "fx": [],
-      "duration": 10
+      "duration": 5.5
     },
     {
       "scene": "S05",
@@ -99,7 +124,35 @@
         ]
       ],
       "motion_note": "Mưa rơi",
-      "duration": 30
+      "duration": 5.5
+    },
+    {
+      "scene": "S05_TRONG_NHA",
+      "label": "Trong nhà Khang, bà Nhàn kể chuyện nhà cụ Cẩn",
+      "type": "HĐ",
+      "fx": [
+        "lights"
+      ],
+      "seq": [
+        [
+          "S05_TRONG_NHA",
+          1
+        ]
+      ],
+      "duration": 16.416667
+    },
+    {
+      "scene": "S06_CHO",
+      "label": "Khang ghé chợ đón Lành",
+      "type": "HĐ",
+      "fx": [],
+      "seq": [
+        [
+          "S06_CHO",
+          1
+        ]
+      ],
+      "duration": 7.916667
     },
     {
       "scene": "S06",
@@ -115,23 +168,46 @@
         ]
       ],
       "motion_note": "Đi bộ ngang khung",
-      "duration": 30
+      "duration": 13.916667
+    },
+    {
+      "scene": "S06_NHA_CAN",
+      "label": "Nhà cụ Cẩn cuối xóm",
+      "type": "NỀN",
+      "fx": [
+        "lights"
+      ],
+      "seq": [
+        [
+          "LOC_CAN_EP02",
+          1
+        ]
+      ],
+      "duration": 6.0
     },
     {
       "scene": "S07",
-      "label": "Thầy Tự gấp khăn đỏ trong sân",
-      "type": "NỀN",
+      "label": "Thầy Tự gấp khăn, chào và nói chuyện với Khang",
+      "type": "HĐ",
       "fx": [
         "smoke"
       ],
       "seq": [
         [
           "S07",
-          1
+          0.32515337423312884
+        ],
+        [
+          "S07_CHAO",
+          0.25766871165644173
+        ],
+        [
+          "S07_NOI_CHUYEN",
+          0.4171779141104294
         ]
       ],
       "motion_note": "Khói hương",
-      "duration": 20
+      "duration": 13.583333
     },
     {
       "scene": "S08",
@@ -147,7 +223,22 @@
         ]
       ],
       "motion_note": "Đi xa dần",
-      "duration": 10
+      "duration": 4.333333
+    },
+    {
+      "scene": "S08_GIAN_THO",
+      "label": "Khang bước vào gian thờ",
+      "type": "NỀN",
+      "fx": [
+        "lights"
+      ],
+      "seq": [
+        [
+          "LOC_CAN_EP02",
+          1
+        ]
+      ],
+      "duration": 2.333333
     },
     {
       "scene": "S09",
@@ -162,7 +253,7 @@
       ],
       "motion_note": "Tĩnh",
       "continuity_note": "TRƯỚC của S03",
-      "duration": 10
+      "duration": 13.916667
     },
     {
       "scene": "S10",
@@ -178,51 +269,103 @@
         ]
       ],
       "motion_note": "Hơi nước bốc",
-      "duration": 20
+      "duration": 9.833333
     },
     {
       "scene": "S11",
-      "label": "Tâm ngồi bệt dưới hiên",
-      "type": "NỀN",
-      "fx": [],
-      "seq": [
-        [
-          "S11",
-          1
-        ]
-      ],
-      "motion_note": "Tĩnh",
-      "duration": 40
-    },
-    {
-      "scene": "S12",
-      "label": "Dream đỏ đỗ trước cổng",
+      "label": "Tâm ngồi dưới hiên ban ngày, Khang đứng nghe",
       "type": "HĐ",
       "fx": [],
       "seq": [
         [
-          "S12",
+          "S11_NGOI_HIEN_NGAY",
+          1
+        ]
+      ],
+      "motion_note": "Tĩnh",
+      "duration": 7.75
+    },
+    {
+      "scene": "S11_HOI_TUONG",
+      "label": "Tâm đứng trong sân kể chuyện cho Khang",
+      "type": "HĐ",
+      "fx": [],
+      "seq": [
+        [
+          "S11_TAM_KE",
+          1
+        ]
+      ],
+      "duration": 4.333333
+    },
+    {
+      "scene": "S11_SAN",
+      "label": "Hồi tưởng Tâm, vợ và bà Lựu đứng ngoài sân",
+      "type": "HĐ",
+      "fx": [],
+      "seq": [
+        [
+          "S11_SAN",
+          1
+        ]
+      ],
+      "duration": 7.0
+    },
+    {
+      "scene": "S11_MAT_HIP",
+      "label": "Đôi mắt cụ Cẩn híp lại như cũ",
+      "type": "NỀN",
+      "fx": [],
+      "seq": [
+        [
+          "S09",
+          1
+        ]
+      ],
+      "duration": 2.833333
+    },
+    {
+      "scene": "S11_DAT",
+      "label": "Tâm nói với Khang về đất hương hỏa",
+      "type": "HĐ",
+      "fx": [],
+      "seq": [
+        [
+          "S11_TAM_KE",
+          1
+        ]
+      ],
+      "duration": 4.083333
+    },
+    {
+      "scene": "S12",
+      "label": "Bảo đến bằng Dream đỏ, Tâm và Khang nhìn ra cổng",
+      "type": "HĐ",
+      "fx": [],
+      "seq": [
+        [
+          "S12_THAY_BAO_DEN",
           1
         ]
       ],
       "motion_note": "Bánh xe dừng",
-      "duration": 20
+      "duration": 11.583333
     },
     {
       "scene": "S13",
-      "label": "Hai anh em cãi nhau trước bàn thờ",
+      "label": "Tâm và Bảo cãi nhau trước bàn thờ, Khang đứng bên",
       "type": "HĐ",
       "fx": [
         "smoke"
       ],
       "seq": [
         [
-          "S13",
+          "S13_CO_KHANG",
           1
         ]
       ],
       "motion_note": "Khói, tay chỉ",
-      "duration": 10
+      "duration": 13.333333
     },
     {
       "scene": "S14",
@@ -238,7 +381,7 @@
         ]
       ],
       "motion_note": "Vệt đèn quét",
-      "duration": 50
+      "duration": 19.083333
     },
     {
       "scene": "S15",
@@ -252,35 +395,61 @@
         ]
       ],
       "motion_note": "Ngực thở nhẹ",
-      "duration": 20
+      "duration": 9.583333
     },
     {
       "scene": "S16",
-      "label": "Gà rũ quanh máng cạnh giếng",
-      "type": "NỀN",
+      "label": "Lành nhìn xuống giếng ngoài sân sau",
+      "type": "HĐ",
       "fx": [],
       "seq": [
         [
-          "S16",
+          "S16_LANH",
           1
         ]
       ],
       "motion_note": "Gà lắc lư",
-      "duration": 20
+      "duration": 11.25
+    },
+    {
+      "scene": "S16_VE_BAN_NUOC",
+      "type": "HĐ",
+      "fx": [],
+      "duration": 2.75,
+      "seq": [
+        [
+          "S16_VE_BAN_NUOC",
+          1
+        ]
+      ],
+      "label": "Lành rời giếng, bước về bàn nước"
     },
     {
       "scene": "S17",
-      "label": "Mận rót nước từ phích hoa",
-      "type": "NỀN",
+      "label": "Mận rót nước mời Khang và anh Tâm",
+      "type": "HĐ",
       "fx": [],
       "seq": [
         [
-          "S17",
+          "S17_BAN_NUOC",
           1
         ]
       ],
       "motion_note": "Nước chảy",
-      "duration": 35
+      "duration": 18.416667
+    },
+    {
+      "scene": "S17_HOI",
+      "label": "Lành hỏi anh Tâm về tiếng chó sủa tại bàn trà",
+      "type": "HĐ",
+      "fx": [],
+      "seq": [
+        [
+          "S17_HOI",
+          1
+        ]
+      ],
+      "duration": 9.5
     },
     {
       "scene": "S18",
@@ -294,28 +463,43 @@
         ]
       ],
       "motion_note": "Tai giật nhẹ",
-      "duration": 25
+      "duration": 4.5
     },
     {
       "scene": "S19",
-      "label": "Lành nhắm mắt trước bàn thờ",
-      "type": "NỀN",
+      "label": "Lành trước bàn thờ, mọi người vẫn uống trà ngoài hiên ban ngày",
+      "type": "HĐ",
       "fx": [
         "lights"
       ],
       "seq": [
         [
-          "S19",
+          "S19_GIAN_THO_NGAY",
           1
         ]
       ],
       "motion_note": "Tóc lay nhẹ",
-      "duration": 50
+      "duration": 26.333333
+    },
+    {
+      "scene": "S19_CHIEU",
+      "label": "Quế về lúc mọi người đang uống trà",
+      "type": "HĐ",
+      "fx": [
+        "lights"
+      ],
+      "seq": [
+        [
+          "S19_CHIEU",
+          1
+        ]
+      ],
+      "duration": 11.75
     },
     {
       "scene": "S20",
-      "label": "Tay Quế dâng hương, vết màu ở móng",
-      "type": "CẬN",
+      "label": "Quế thắp hương, Khang và mọi người đứng phía sau",
+      "type": "HĐ",
       "fx": [
         "smoke"
       ],
@@ -326,21 +510,88 @@
         ]
       ],
       "motion_note": "Khói hương",
-      "duration": 30
+      "duration": 8.916667
     },
     {
-      "scene": "S21",
-      "label": "Hiệu ảnh Quang Minh",
-      "type": "NỀN",
+      "scene": "S20_TAM",
+      "label": "Buổi tối, Tâm ngồi kể với vợ chuyện Quế đi xem số",
+      "type": "HĐ",
       "fx": [],
       "seq": [
         [
-          "S21",
+          "S20_TAM",
+          1
+        ]
+      ],
+      "duration": 8.75
+    },
+    {
+      "scene": "S21",
+      "label": "Khang đứng nói chuyện với ông Quang trong hiệu ảnh",
+      "type": "HĐ",
+      "fx": [],
+      "seq": [
+        [
+          "S21_KHANG_GAP_QUANG",
           1
         ]
       ],
       "motion_note": "Quạt trần quay",
-      "duration": 90
+      "duration": 10.833333
+    },
+    {
+      "scene": "S21_DI_ANH",
+      "label": "Ông Quang nhận ra bức truyền thần",
+      "type": "NỀN",
+      "fx": [],
+      "seq": [
+        [
+          "S09",
+          1
+        ]
+      ],
+      "duration": 2.416667
+    },
+    {
+      "scene": "S21_LOI_KE",
+      "label": "Ông Quang kể với Khang về người mua màu và khung",
+      "type": "HĐ",
+      "fx": [],
+      "seq": [
+        [
+          "S21_KHANG_GAP_QUANG",
+          1
+        ]
+      ],
+      "duration": 13.416667
+    },
+    {
+      "scene": "S21_BAO",
+      "label": "Khang hỏi thêm về Bảo",
+      "type": "NỀN",
+      "fx": [],
+      "seq": [
+        [
+          "S12",
+          1
+        ]
+      ],
+      "duration": 14.166667
+    },
+    {
+      "scene": "S22_ALBUM",
+      "label": "Album của gia đình cụ Cẩn",
+      "type": "NỀN",
+      "fx": [
+        "lights"
+      ],
+      "seq": [
+        [
+          "PROP_ALBUM",
+          1
+        ]
+      ],
+      "duration": 5.25
     },
     {
       "scene": "S22",
@@ -354,7 +605,22 @@
         ]
       ],
       "motion_note": "Tĩnh",
-      "duration": 20
+      "duration": 11.583333
+    },
+    {
+      "scene": "S22_BAY",
+      "label": "Buổi tối ở sân nhà cụ Cẩn",
+      "type": "NỀN",
+      "fx": [
+        "lights"
+      ],
+      "seq": [
+        [
+          "LOC_CAN_EP02",
+          1
+        ]
+      ],
+      "duration": 11.083333
     },
     {
       "scene": "S23",
@@ -370,7 +636,7 @@
         ]
       ],
       "motion_note": "Tay vẽ",
-      "duration": 30
+      "duration": 5.5
     },
     {
       "scene": "S24",
@@ -386,7 +652,7 @@
         ]
       ],
       "motion_note": "Đèn xa lay",
-      "duration": 25
+      "duration": 9.166667
     },
     {
       "scene": "S25",
@@ -397,11 +663,42 @@
         "title": "BẠN ĐÃ ĐỦ MANH MỐI",
         "lines": [
           "Ai đã khiến cụ Cẩn mở mắt?"
-        ]
+        ],
+        "text_delay": 4.583333
       },
       "fx": [],
       "post_notes": "Dừng 3 giây sau khi câu hỏi hiện đủ.",
-      "duration": 5
+      "duration": 10.0
+    },
+    {
+      "scene": "S25_CANH_TU",
+      "label": "Canh tư ngoài sân nhà cụ Cẩn",
+      "type": "NỀN",
+      "fx": [
+        "lights"
+      ],
+      "seq": [
+        [
+          "LOC_CAN_EP02",
+          1
+        ]
+      ],
+      "duration": 4.0
+    },
+    {
+      "scene": "S25_GIAN_THO",
+      "label": "Quế đi chân đất vào gian thờ, chó vàng nằm bên",
+      "type": "HĐ",
+      "fx": [
+        "lights"
+      ],
+      "seq": [
+        [
+          "S25_QUE_VAO",
+          1
+        ]
+      ],
+      "duration": 3.083333
     },
     {
       "scene": "S25_CHO",
@@ -410,11 +707,11 @@
       "fx": [],
       "seq": [
         [
-          "S18",
+          "S25_QUE_VAO",
           1
         ]
       ],
-      "duration": 5
+      "duration": 4.666667
     },
     {
       "scene": "S26",
@@ -431,7 +728,7 @@
       ],
       "motion_note": "Động tác tráo",
       "continuity_note": "TRƯỚC của S27",
-      "duration": 15
+      "duration": 6.5
     },
     {
       "scene": "S27",
@@ -449,7 +746,37 @@
       ],
       "motion_note": "Vệt đèn rung",
       "continuity_note": "SAU của S26",
-      "duration": 30
+      "duration": 7.5
+    },
+    {
+      "scene": "S27_ANH_GIA",
+      "label": "Ảnh giả trên bàn thờ mở to mắt",
+      "type": "NỀN",
+      "fx": [
+        "lights"
+      ],
+      "seq": [
+        [
+          "S03",
+          1
+        ]
+      ],
+      "duration": 4.166667
+    },
+    {
+      "scene": "S27_NHA_CAN",
+      "label": "Cả nhà chạy vào, Mận đứng sững ở cửa",
+      "type": "HĐ",
+      "fx": [
+        "lights"
+      ],
+      "seq": [
+        [
+          "S27_CA_NHA",
+          1
+        ]
+      ],
+      "duration": 3.916667
     },
     {
       "scene": "S28",
@@ -463,7 +790,63 @@
         ]
       ],
       "motion_note": "Tĩnh",
-      "duration": 80
+      "duration": 16.916667
+    },
+    {
+      "scene": "S28_MAU_VE",
+      "label": "Hồi tưởng lúc Quế thắp hương",
+      "type": "NỀN",
+      "fx": [
+        "smoke"
+      ],
+      "seq": [
+        [
+          "S20",
+          1
+        ]
+      ],
+      "duration": 6.083333
+    },
+    {
+      "scene": "S28_CHO_QUEN",
+      "label": "Con chó quen người vào gian thờ",
+      "type": "NỀN",
+      "fx": [],
+      "seq": [
+        [
+          "S18",
+          1
+        ]
+      ],
+      "duration": 8.333333
+    },
+    {
+      "scene": "S28_PHICH",
+      "label": "Chiếc phích nước mang từ nhà Quế",
+      "type": "NỀN",
+      "fx": [],
+      "seq": [
+        [
+          "S17",
+          1
+        ]
+      ],
+      "duration": 4.916667
+    },
+    {
+      "scene": "S28_QUE",
+      "label": "Quế quỳ trước gia đình, hướng về bàn thờ",
+      "type": "HĐ",
+      "fx": [
+        "lights"
+      ],
+      "seq": [
+        [
+          "S28_QUE_QUY",
+          1
+        ]
+      ],
+      "duration": 3.5
     },
     {
       "scene": "S29",
@@ -479,7 +862,52 @@
         ]
       ],
       "motion_note": "Sợi chỉ lay",
-      "duration": 60
+      "duration": 7.75
+    },
+    {
+      "scene": "S29_TROI_SOM",
+      "label": "Trời chưa sáng ở lối ra làng",
+      "type": "NỀN",
+      "fx": [
+        "mist"
+      ],
+      "seq": [
+        [
+          "LOC_05",
+          1
+        ]
+      ],
+      "duration": 4.333333
+    },
+    {
+      "scene": "S29_LOI_KHAI",
+      "label": "Công an xã giữ Quế, Quế nói chuyện với Khang trước khi lên xe",
+      "type": "HĐ",
+      "fx": [
+        "lights"
+      ],
+      "seq": [
+        [
+          "S29_QUE_KHANG",
+          1
+        ]
+      ],
+      "duration": 14.583333
+    },
+    {
+      "scene": "S29_HOI",
+      "label": "Câu hỏi về ông thầy",
+      "type": "NỀN",
+      "fx": [
+        "mist"
+      ],
+      "seq": [
+        [
+          "S29_QUE_KHANG",
+          1
+        ]
+      ],
+      "duration": 5.5
     },
     {
       "scene": "S31",
@@ -493,26 +921,123 @@
         ]
       ],
       "motion_note": "Tĩnh",
-      "duration": 30
+      "duration": 20.333333
+    },
+    {
+      "scene": "S31_MUA",
+      "label": "Đêm mưa ngoài nhà Khang",
+      "type": "NỀN",
+      "fx": [
+        "drip"
+      ],
+      "seq": [
+        [
+          "LOC_01A",
+          1
+        ]
+      ],
+      "duration": 2.5
     },
     {
       "scene": "S30",
-      "label": "Bảng có hai đồng xu, chữ \"Một thầy?\"",
-      "type": "NỀN",
+      "label": "Khang ghim đồng xu thứ hai lên bảng manh mối",
+      "type": "HĐ",
       "fx": [
         "drip",
         "lights"
       ],
       "seq": [
         [
-          "S30",
+          "S30_GHIM_XU",
           1
         ]
       ],
       "motion_note": "Mưa ngoài cửa sổ",
       "continuity_note": "SAU của S04",
-      "post_notes": "Thêm chữ viết tay “Một thầy?” lên tờ giấy sau khi tạo ảnh.",
-      "duration": 70
+      "duration": 10.416667
+    },
+    {
+      "scene": "S30_MOT_THAY",
+      "type": "NỀN",
+      "fx": [
+        "lights"
+      ],
+      "duration": 1.583333,
+      "inscription": {
+        "text": "Một thầy?",
+        "position": [
+          0.558,
+          0.951
+        ],
+        "size": 20,
+        "start": 0
+      },
+      "post_notes": "Hiện chữ “Một thầy?” trên tờ giấy dưới bảng theo lời kể.",
+      "seq": [
+        [
+          "S30_MOT_THAY",
+          1
+        ]
+      ],
+      "label": "Hai đồng xu trên bảng, chữ “Một thầy?” ở dưới"
+    },
+    {
+      "scene": "S30_HIEN",
+      "label": "Lành nói chuyện với Khang dưới hiên nhà",
+      "type": "HĐ",
+      "fx": [
+        "drip"
+      ],
+      "seq": [
+        [
+          "S30_HIEN",
+          1
+        ]
+      ],
+      "duration": 12.083333
+    },
+    {
+      "scene": "S32_TROI_SANG",
+      "label": "Sương sớm ở Đông Lũy",
+      "type": "NỀN",
+      "fx": [
+        "mist"
+      ],
+      "seq": [
+        [
+          "S32",
+          1
+        ]
+      ],
+      "duration": 2.5
+    },
+    {
+      "scene": "S32_NHA_CAN",
+      "label": "Bà Lựu ngồi dậy, anh Tâm đút cháo",
+      "type": "HĐ",
+      "fx": [
+        "lights"
+      ],
+      "seq": [
+        [
+          "S32_NHA_CAN",
+          1
+        ]
+      ],
+      "duration": 5.5
+    },
+    {
+      "scene": "S32_ANH_THAT",
+      "label": "Bức ảnh thật trở về bàn thờ",
+      "type": "NỀN",
+      "fx": [],
+      "seq": [
+        [
+          "S09",
+          1
+        ]
+      ],
+      "duration": 6.083333
     },
     {
       "scene": "S32",
@@ -529,7 +1054,7 @@
         ]
       ],
       "motion_note": "Sương trôi",
-      "duration": 10
+      "duration": 5.666667
     },
     {
       "scene": "S33",
@@ -544,7 +1069,7 @@
         ]
       },
       "fx": [],
-      "duration": 10
+      "duration": 12.25
     }
   ]
 }
